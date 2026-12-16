@@ -1,0 +1,356 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import type { Occurrence } from "./recurring";
+import { getSupabase } from "./supabase/client";
+import type { BudgetLimit, RecurringRule, SavingsGoal, Transaction } from "./types";
+
+/**
+ * Kişisel verilerin tamamı bu dosyadan okunur ve yazılır; bileşenler
+ * Supabase'i doğrudan çağırmaz. Hangi satırların görüneceğine veritabanındaki
+ * RLS karar verir (bkz. supabase/schema.sql).
+ */
+
+export function describeError(error: unknown): string {
+  const { code, message } = (error ?? {}) as { code?: string; message?: string };
+  if (code === "42P01" || code === "42883" || code === "PGRST202" || code === "PGRST205") {
+    return "Veritabanı tabloları bulunamadı. supabase/schema.sql dosyasını Supabase SQL Editor’de çalıştırdın mı?";
+  }
+  if (code === "P0001" && message) return message; // schema.sql'deki Türkçe hata mesajları
+  if (code === "PGRST301" || code === "PGRST303") {
+    return "Oturumun sona ermiş. Sayfayı yenileyip tekrar giriş yap.";
+  }
+  return "Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.";
+}
+
+interface Snapshot<T> {
+  data: T | null;
+  error: string | null;
+}
+
+const resources = new Set<{ refreshIfUsed: () => void }>();
+
+/** Sunucudan gelen tek bir veri kümesi: ilk kullanan bileşenle yüklenir, herkes aynı kopyayı görür. */
+export function createResource<T>(load: () => Promise<T>) {
+  let snapshot: Snapshot<T> = { data: null, error: null };
+  let generation = 0;
+  let started = false;
+  const listeners = new Set<() => void>();
+
+  function publish(next: Snapshot<T>) {
+    snapshot = next;
+    listeners.forEach((l) => l());
+  }
+
+  async function refresh(): Promise<void> {
+    started = true;
+    const mine = ++generation;
+    try {
+      const data = await load();
+      if (mine === generation) publish({ data, error: null });
+    } catch (error) {
+      // Eldeki veri varsa ekranda kalsın; yalnızca hata bildirilsin.
+      if (mine === generation) publish({ data: snapshot.data, error: describeError(error) });
+    }
+  }
+
+  function subscribe(listener: () => void) {
+    listeners.add(listener);
+    if (!started) void refresh();
+    return () => {
+      listeners.delete(listener);
+    };
+  }
+
+  const serverSnapshot: Snapshot<T> = { data: null, error: null };
+  function useSnapshot(): Snapshot<T> {
+    return useSyncExternalStore(
+      subscribe,
+      () => snapshot,
+      () => serverSnapshot,
+    );
+  }
+
+  const resource = {
+    refresh,
+    useSnapshot,
+    /** Henüz yüklenmediyse null. */
+    use: (): T | null => useSnapshot().data,
+    refreshIfUsed: () => {
+      if (started) void refresh();
+    },
+  };
+  resources.add(resource);
+  return resource;
+}
+
+/** Uygulamaya geri dönüldüğünde (başka cihazda değişmiş olabilir) veya "Tekrar dene" ile çağrılır. */
+export function refreshAll() {
+  resources.forEach((r) => r.refreshIfUsed());
+}
+
+/** Bir yazma işlemini çalıştırır; başarısızsa kullanıcıya söyler ve false döner. */
+export async function mutate(action: () => PromiseLike<{ error: unknown }>): Promise<boolean> {
+  try {
+    const { error } = await action();
+    if (error) throw error;
+    return true;
+  } catch (error) {
+    window.alert(describeError(error));
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// İşlemler
+// ---------------------------------------------------------------------------
+
+interface TransactionRow {
+  id: string;
+  type: Transaction["type"];
+  amount: number;
+  category: Transaction["category"];
+  date: string;
+  description: string;
+  created_at: string;
+  recurring_rule_id: string | null;
+  recurring_month: string | null;
+}
+
+const PAGE_SIZE = 1000; // Supabase tek istekte varsayılan olarak en fazla 1000 satır döner.
+
+const transactions = createResource<Transaction[]>(async () => {
+  const rows: TransactionRow[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await getSupabase()
+      .from("transactions")
+      .select("id, type, amount, category, date, description, created_at, recurring_rule_id, recurring_month")
+      .order("date", { ascending: false })
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    rows.push(...(data as TransactionRow[]));
+    if (data.length < PAGE_SIZE) break;
+  }
+  return rows.map((r) => ({
+    id: r.id,
+    type: r.type,
+    amount: r.amount,
+    category: r.category,
+    date: r.date,
+    description: r.description,
+    createdAt: Date.parse(r.created_at),
+    recurringRuleId: r.recurring_rule_id,
+    recurringMonth: r.recurring_month,
+  }));
+});
+
+export const useTransactions = transactions.use;
+export const useTransactionsError = () => transactions.useSnapshot().error;
+
+export async function addTransaction(
+  t: Pick<Transaction, "type" | "amount" | "category" | "date" | "description">,
+): Promise<boolean> {
+  const ok = await mutate(() => getSupabase().from("transactions").insert(t));
+  if (ok) await transactions.refresh();
+  return ok;
+}
+
+export async function removeTransaction(id: string): Promise<boolean> {
+  const ok = await mutate(() => getSupabase().from("transactions").delete().eq("id", id));
+  if (ok) await transactions.refresh();
+  return ok;
+}
+
+export async function restoreTransaction(t: Transaction): Promise<boolean> {
+  const row = {
+    id: t.id,
+    type: t.type,
+    amount: t.amount,
+    category: t.category,
+    date: t.date,
+    description: t.description,
+    created_at: new Date(t.createdAt).toISOString(),
+  };
+  const ok = await mutate(async () => {
+    const table = getSupabase().from("transactions");
+    const result = await table.insert({
+      ...row,
+      recurring_rule_id: t.recurringRuleId ?? null,
+      recurring_month: t.recurringMonth ?? null,
+    });
+    // 23503: bağlı olduğu tekrar kuralı bu arada silinmiş; işlemi bağsız geri koy.
+    return result.error?.code === "23503" ? await table.insert(row) : result;
+  });
+  if (ok) await transactions.refresh();
+  return ok;
+}
+
+export function sortTransactions(items: Transaction[]): Transaction[] {
+  return [...items].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+}
+
+// ---------------------------------------------------------------------------
+// Bütçe limitleri
+// ---------------------------------------------------------------------------
+
+const budgets = createResource<BudgetLimit[]>(async () => {
+  const { data, error } = await getSupabase()
+    .from("budget_limits")
+    .select("category, monthly_limit");
+  if (error) throw error;
+  return (data as { category: BudgetLimit["category"]; monthly_limit: number }[]).map((r) => ({
+    category: r.category,
+    limit: r.monthly_limit,
+  }));
+});
+
+export const useBudgetLimits = budgets.use;
+
+/** Tüm limitleri verilen listeyle değiştirir; listede olmayan kategorinin limiti kalkar. */
+export async function saveBudgetLimits(limits: BudgetLimit[]): Promise<boolean> {
+  const ok = await mutate(() =>
+    getSupabase().rpc("set_budget_limits", {
+      p_limits: limits.map((l) => ({ category: l.category, monthly_limit: l.limit })),
+    }),
+  );
+  if (ok) await budgets.refresh();
+  return ok;
+}
+
+// ---------------------------------------------------------------------------
+// Tekrarlayan işlemler
+// ---------------------------------------------------------------------------
+
+interface RuleRow {
+  id: string;
+  type: RecurringRule["type"];
+  amount: number;
+  category: RecurringRule["category"];
+  description: string;
+  start_date: string;
+  handled: string[];
+}
+
+const recurring = createResource<RecurringRule[]>(async () => {
+  const { data, error } = await getSupabase()
+    .from("recurring_rules")
+    .select("id, type, amount, category, description, start_date, handled")
+    .order("created_at");
+  if (error) throw error;
+  return (data as RuleRow[]).map(({ start_date, ...r }) => ({ ...r, startDate: start_date }));
+});
+
+export const useRecurringRules = recurring.use;
+
+/** Az önce elle kaydedilen işlem kuralın ilk ayıdır; o ay için ayrıca sorulmaz. */
+export async function addRecurringRule(
+  t: Pick<RecurringRule, "type" | "amount" | "category" | "description" | "startDate">,
+): Promise<boolean> {
+  const { startDate, ...fields } = t;
+  const ok = await mutate(() =>
+    getSupabase()
+      .from("recurring_rules")
+      .insert({ ...fields, start_date: startDate, handled: [startDate.slice(0, 7)] }),
+  );
+  if (ok) await recurring.refresh();
+  return ok;
+}
+
+export async function removeRecurringRule(id: string): Promise<boolean> {
+  const ok = await mutate(() => getSupabase().from("recurring_rules").delete().eq("id", id));
+  if (ok) await Promise.all([recurring.refresh(), transactions.refresh()]);
+  return ok;
+}
+
+/** Vadesi gelen tekrarı gerçek bir işleme çevirir. İki kez çağrılsa da tek işlem oluşur. */
+export async function confirmOccurrence({ rule, month, date }: Occurrence): Promise<boolean> {
+  const ok = await mutate(() =>
+    getSupabase().rpc("confirm_recurring", { p_rule: rule.id, p_month: month, p_date: date }),
+  );
+  if (ok) await Promise.all([recurring.refresh(), transactions.refresh()]);
+  return ok;
+}
+
+export async function skipOccurrence({ rule, month }: Occurrence): Promise<boolean> {
+  const ok = await mutate(() =>
+    getSupabase().rpc("skip_recurring", { p_rule: rule.id, p_month: month }),
+  );
+  if (ok) await recurring.refresh();
+  return ok;
+}
+
+/** Onaylamayı veya atlamayı geri alır; kart yeniden görünür. */
+export async function undoOccurrence({ rule, month }: Occurrence): Promise<boolean> {
+  const ok = await mutate(() =>
+    getSupabase().rpc("undo_recurring", { p_rule: rule.id, p_month: month }),
+  );
+  if (ok) await Promise.all([recurring.refresh(), transactions.refresh()]);
+  return ok;
+}
+
+// ---------------------------------------------------------------------------
+// Birikim hedefleri
+// ---------------------------------------------------------------------------
+
+const goals = createResource<SavingsGoal[]>(async () => {
+  const supabase = getSupabase();
+  const [goalResult, depositResult] = await Promise.all([
+    supabase.from("savings_goals").select("id, name, target").order("created_at"),
+    supabase.from("savings_deposits").select("id, goal_id, amount, date").order("created_at"),
+  ]);
+  if (goalResult.error) throw goalResult.error;
+  if (depositResult.error) throw depositResult.error;
+  const deposits = depositResult.data as {
+    id: string;
+    goal_id: string;
+    amount: number;
+    date: string;
+  }[];
+  return (goalResult.data as Omit<SavingsGoal, "deposits">[]).map((g) => ({
+    ...g,
+    deposits: deposits
+      .filter((d) => d.goal_id === g.id)
+      .map(({ id, amount, date }) => ({ id, amount, date })),
+  }));
+});
+
+export const useSavingsGoals = goals.use;
+
+export async function addSavingsGoal(name: string, target: number): Promise<boolean> {
+  const ok = await mutate(() => getSupabase().from("savings_goals").insert({ name, target }));
+  if (ok) await goals.refresh();
+  return ok;
+}
+
+export async function removeSavingsGoal(id: string): Promise<boolean> {
+  const ok = await mutate(() => getSupabase().from("savings_goals").delete().eq("id", id));
+  if (ok) await goals.refresh();
+  return ok;
+}
+
+/** Hedefe para ekler; geri alabilmek için eklenen kaydın kimliğini döner. */
+export async function addDeposit(
+  goalId: string,
+  amount: number,
+  date: string,
+): Promise<string | null> {
+  const inserted: { id: string | null } = { id: null };
+  const ok = await mutate(async () => {
+    const result = await getSupabase()
+      .from("savings_deposits")
+      .insert({ goal_id: goalId, amount, date })
+      .select("id")
+      .single();
+    inserted.id = (result.data as { id: string } | null)?.id ?? null;
+    return result;
+  });
+  if (ok) await goals.refresh();
+  return inserted.id;
+}
+
+export async function removeDeposit(depositId: string): Promise<boolean> {
+  const ok = await mutate(() => getSupabase().from("savings_deposits").delete().eq("id", depositId));
+  if (ok) await goals.refresh();
+  return ok;
+}
