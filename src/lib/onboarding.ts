@@ -33,6 +33,14 @@ interface Metadata {
   tanisma?: { bitti?: boolean; kategoriler?: CategoryId[] };
 }
 
+/**
+ * Eski sürümdeki "Geç" butonu da bitti: true yazıyordu, ama boş kategoriyle.
+ * Soruları bitirmek en az bir kategori gerektirir; kategorisi olmayana tekrar sorulur.
+ */
+function answered(metadata: Metadata): boolean {
+  return !!metadata.tanisma?.bitti && !!metadata.tanisma.kategoriler?.length;
+}
+
 function lastDayOf(year: number, monthIndex: number): number {
   return new Date(year, monthIndex + 1, 0).getDate();
 }
@@ -101,11 +109,11 @@ export async function needsOnboarding(): Promise<boolean> {
   const { auth } = getSupabase();
   const { data } = await auth.getSession();
   if (!data.session) return false;
-  if ((data.session.user.user_metadata as Metadata).tanisma?.bitti) return false;
+  if (answered(data.session.user.user_metadata as Metadata)) return false;
   // Yerel oturum eski olabilir (sorular başka cihazda cevaplanmış olabilir): sunucuya sor.
   const { data: fresh, error } = await auth.getUser();
   if (error || !fresh.user) return false;
-  return !(fresh.user.user_metadata as Metadata).tanisma?.bitti;
+  return !answered(fresh.user.user_metadata as Metadata);
 }
 
 export async function favoriteCategories(): Promise<CategoryId[]> {
