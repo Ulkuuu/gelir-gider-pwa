@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Search, X } from "lucide-react";
+import { Download, Plus, Search, X } from "lucide-react";
+import { useAddTransaction } from "@/components/AppShell";
 import { MonthSelect } from "@/components/MonthSelect";
 import { PageHeader } from "@/components/PageHeader";
 import { TransactionFeed } from "@/components/TransactionFeed";
@@ -14,6 +15,7 @@ const normalize = (s: string) => s.toLocaleLowerCase("tr-TR");
 
 export default function IslemlerPage() {
   const transactions = useTransactions();
+  const add = useAddTransaction();
   const [month, setMonth] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
@@ -47,7 +49,21 @@ export default function IslemlerPage() {
 
   return (
     <>
-      <PageHeader title="İşlemler" />
+      <PageHeader
+        title="İşlemler"
+        description="Girdiğin bütün gelir ve giderler, gün gün."
+        action={
+          <button
+            type="button"
+            onClick={() => add("gider")}
+            aria-label="Yeni işlem ekle"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-marka-600 px-4 text-sm font-semibold text-white transition active:scale-[0.97]"
+          >
+            <Plus className="size-[18px]" />
+            Ekle
+          </button>
+        }
+      />
 
       <div className="space-y-2">
         <div className="flex gap-2">

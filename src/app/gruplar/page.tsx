@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Link2, Plus, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight, Link2, Plus, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { formatTL } from "@/lib/format";
 import { createGroup, extractInviteCode, useGroups } from "@/lib/groups";
@@ -101,7 +101,14 @@ export default function GruplarPage() {
 
   return (
     <>
-      <PageHeader title="Gruplar" />
+      <Link
+        href="/profil"
+        className="-ml-1 flex h-9 w-fit items-center gap-0.5 text-sm font-medium text-marka-600 dark:text-marka-400"
+      >
+        <ChevronLeft className="size-5" />
+        Profil
+      </Link>
+      <PageHeader title="Ortak gruplarım" description="Arkadaşlarınla ortak harcamaları paylaş." />
 
       {error && (
         <p role="alert" className="mb-3 px-1 text-sm text-red-600 dark:text-red-400">

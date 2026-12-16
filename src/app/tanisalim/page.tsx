@@ -212,7 +212,7 @@ export default function TanisalimPage() {
         <span className="size-11" />
       </div>
 
-      <div className="mt-4 rounded-3xl bg-gradient-to-br from-lacivert to-lacivert-acik p-6 text-center text-white shadow-lg shadow-black/10">
+      <div className="mt-4 rounded-3xl bg-marka-600 p-6 text-center text-white shadow-lg shadow-black/10">
         <div className="text-5xl" aria-hidden>
           {emoji}
         </div>

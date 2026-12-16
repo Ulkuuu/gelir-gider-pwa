@@ -5,15 +5,15 @@ Mobil öncelikli PWA. Next.js (App Router), TypeScript, Tailwind CSS, Lucide Rea
 ## Kurallar
 
 1. Tüm arayüz metinleri, butonlar, tarihler ve kategoriler tamamen Türkçe olacak; para birimi formatı Türk Lirası (₺1.250,00) şeklinde gösterilecek.
-2. Tasarım iOS/mobil uygulama hissiyatında, maksimum genişliği mobil ekrana uyumlu (ortalanmış), alt navigasyon çubuklu (Özet, İşlemler, Analiz, Gruplar) ve karanlık mod destekli olacak.
+2. Tasarım iOS/mobil uygulama hissiyatında, maksimum genişliği mobil ekrana uyumlu (ortalanmış), alt navigasyon çubuklu (Özet, İşlemler, Birikim, Analiz, Profil; Gruplar Profil'in içinden açılır) ve karanlık mod destekli olacak.
 3. Kod yazarken asla `// buraya kod gelecek` gibi placeholder bırakma; her bileşeni eksiksiz ve çalışır teslim et.
 
 ## Proje düzeni
 
-- `src/app/` — sayfalar: `/` (Özet), `/islemler`, `/analiz`, `/gruplar`, `/gruplar/detay?id=`, `/davet?kod=`, `/giris`, `/kurulum`
+- `src/app/` — sayfalar: `/` (Özet), `/islemler`, `/birikim`, `/analiz`, `/profil`, `/gruplar`, `/gruplar/detay?id=`, `/davet?kod=`, `/giris`, `/kurulum`
 - `src/proxy.ts` — oturum yenileme ve girişsiz kullanıcıyı `/giris`e yönlendirme (bu Next sürümünde middleware yerine proxy)
 - `supabase/schema.sql` — tablolar, RLS ve RPC fonksiyonları; şema değişikliği önce buraya yazılır, dosya tekrar çalıştırılabilir kalmalı
-- `src/components/` — arayüz bileşenleri (alt menü ve "+" butonu `AppShell.tsx` içinde)
+- `src/components/` — arayüz bileşenleri (alt menü ve işlem ekleme penceresi `AppShell.tsx` içinde)
 - `src/lib/store.ts` (kişisel veriler) ve `src/lib/groups.ts` (gruplar) — Supabase ile konuşan katman; veri `localStorage`da tutulmaz
 - Her yeni tabloda RLS açık olmalı. Grup tablolarına yazma yalnızca RPC ile yapılır
 - `src/lib/debts.ts` — borç sadeleştirme, saf hesaplama

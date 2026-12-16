@@ -53,7 +53,7 @@ export function AcilisEkrani() {
       type="button"
       onClick={() => setPhase("kapaniyor")}
       aria-label="Açılış ekranını kapat"
-      className={`fixed inset-0 z-[60] flex w-full flex-col items-center justify-center bg-gradient-to-br from-lacivert to-lacivert-acik px-6 text-center text-white transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[60] flex w-full flex-col items-center justify-center bg-marka-600 px-6 text-center text-white transition-opacity duration-300 ${
         phase === "kapaniyor" ? "pointer-events-none opacity-0" : ""
       }`}
     >

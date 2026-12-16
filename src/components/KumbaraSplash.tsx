@@ -99,14 +99,14 @@ export function KumbaraResmi() {
           textAnchor="middle"
           fontSize="48"
           fontWeight="800"
-          fill="#091723"
+          fill="#2d2c2b"
         >
           %0
         </text>
 
         {/* delik, göz, burun */}
-        <rect x="93" y="88" width="50" height="9" rx="4.5" fill="#091723" />
-        <circle cx="170" cy="120" r="7" fill="#091723" />
+        <rect x="93" y="88" width="50" height="9" rx="4.5" fill="#2d2c2b" />
+        <circle cx="170" cy="120" r="7" fill="#2d2c2b" />
         <circle cx="172.5" cy="117.5" r="2.4" fill="white" />
         <rect x="190" y="136" width="36" height="42" rx="17" fill="#ffb3ab" stroke="white" strokeWidth="5" />
         <ellipse cx="202" cy="157" rx="3.6" ry="6" fill="#a3261d" />
@@ -148,7 +148,7 @@ export function KumbaraResmi() {
  */
 export default function KumbaraSplash({ onStart }: { onStart: () => void }) {
   return (
-    <div className="fixed inset-0 z-20 overflow-y-auto bg-gradient-to-br from-lacivert to-lacivert-acik text-white">
+    <div className="fixed inset-0 z-20 overflow-y-auto bg-marka-600 text-white">
       <div className="mx-auto flex min-h-full max-w-md flex-col px-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <KumbaraResmi />
@@ -164,7 +164,7 @@ export default function KumbaraSplash({ onStart }: { onStart: () => void }) {
         <button
           type="button"
           onClick={onStart}
-          className="kumbara-yazi mt-6 h-14 w-full rounded-2xl bg-white text-base font-semibold text-lacivert shadow-lg transition active:scale-[0.99] [animation-delay:0.6s]"
+          className="kumbara-yazi mt-6 h-14 w-full rounded-2xl bg-white text-base font-semibold text-marka-700 shadow-lg transition active:scale-[0.99] [animation-delay:0.6s]"
         >
           Başlayalım
         </button>

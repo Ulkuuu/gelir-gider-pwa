@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#091723",
+  themeColor: "#f04033",
 };
 
 // Sayfa boyanmadan önce çalışır; karanlık modda beyaz parlamayı önler.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { toISODate } from "./format";
 import type { Occurrence } from "./recurring";
 import { getSupabase } from "./supabase/client";
 import type { BudgetLimit, RecurringRule, SavingsGoal, Transaction } from "./types";
@@ -257,6 +258,39 @@ export async function addRecurringRule(
   return ok;
 }
 
+/**
+ * Profil ekranından sabit gelir/gider ekler (`existing` null) veya günceller. Ayın günü
+ * başlangıç tarihinde saklanır; başlangıç ayında o gün yoksa (31 gibi) tarih geriye
+ * alınır ve aradaki aylar işlenmiş sayılır.
+ */
+export async function saveRecurringRule(
+  existing: RecurringRule | null,
+  t: Pick<RecurringRule, "type" | "amount" | "category" | "description"> & { day: number },
+  today: string,
+): Promise<boolean> {
+  const { day, ...fields } = t;
+  const base = existing?.startDate ?? today;
+  const year = Number(base.slice(0, 4));
+  let monthIndex = Number(base.slice(5, 7)) - 1;
+  const skipped: string[] = [];
+  while (new Date(year, monthIndex + 1, 0).getDate() < day) {
+    monthIndex--;
+    skipped.push(toISODate(new Date(year, monthIndex, 1)).slice(0, 7));
+  }
+  const start_date = toISODate(new Date(year, monthIndex, day));
+  const handled = [...new Set([...(existing?.handled ?? []), ...skipped])];
+  const ok = await mutate(() => {
+    const table = getSupabase().from("recurring_rules");
+    return existing
+      ? table
+          .update({ ...fields, start_date, ...(skipped.length > 0 ? { handled } : {}) })
+          .eq("id", existing.id)
+      : table.insert({ ...fields, start_date, handled });
+  });
+  if (ok) await recurring.refresh();
+  return ok;
+}
+
 export async function removeRecurringRule(id: string): Promise<boolean> {
   const ok = await mutate(() => getSupabase().from("recurring_rules").delete().eq("id", id));
   if (ok) await Promise.all([recurring.refresh(), transactions.refresh()]);
@@ -286,6 +320,45 @@ export async function undoOccurrence({ rule, month }: Occurrence): Promise<boole
     getSupabase().rpc("undo_recurring", { p_rule: rule.id, p_month: month }),
   );
   if (ok) await Promise.all([recurring.refresh(), transactions.refresh()]);
+  return ok;
+}
+
+// ---------------------------------------------------------------------------
+// Profil
+// ---------------------------------------------------------------------------
+
+export interface Profile {
+  id: string;
+  name: string;
+  email: string;
+}
+
+const profile = createResource<Profile>(async () => {
+  const supabase = getSupabase();
+  const { data: auth, error: authError } = await supabase.auth.getSession();
+  if (authError) throw authError;
+  const user = auth.session?.user;
+  if (!user) throw { code: "PGRST301" };
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("full_name")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (error) throw error;
+  return {
+    id: user.id,
+    name: (data as { full_name: string } | null)?.full_name ?? "",
+    email: user.email ?? "",
+  };
+});
+
+export const useProfile = profile.use;
+
+export async function updateProfileName(id: string, name: string): Promise<boolean> {
+  const ok = await mutate(() =>
+    getSupabase().from("profiles").update({ full_name: name }).eq("id", id),
+  );
+  if (ok) await profile.refresh();
   return ok;
 }
 

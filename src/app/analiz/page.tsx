@@ -24,7 +24,7 @@ export default function AnalizPage() {
   if (!transactions || !limits) {
     return (
       <>
-        <PageHeader title="Analiz" />
+        <PageHeader title="Analiz" description="Paranın nereye gittiğini gör." />
         <div className="h-48 animate-pulse rounded-3xl bg-zinc-200 dark:bg-zinc-900" />
       </>
     );
@@ -41,7 +41,7 @@ export default function AnalizPage() {
 
   return (
     <>
-      <PageHeader title="Analiz" />
+      <PageHeader title="Analiz" description="Paranın nereye gittiğini gör." />
       <MonthSelect transactions={transactions} value={selected} onChange={setMonth} />
 
       <div className="my-3 grid grid-cols-[1fr_1.4fr_1fr] rounded-2xl bg-zinc-200/70 p-1 dark:bg-zinc-900">

@@ -5,7 +5,7 @@
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 
-  /* Monzo'dan esinlenen palet: mercan kırmızısı vurgu, laciverte çalan griler. */
+  /* Palet: mercan kırmızısı vurgu; açık temada sıcak krem, karanlık temada nötr kömür griler. */
   --color-marka-50: #fff3f2;
   --color-marka-100: #ffe4e1;
   --color-marka-200: #ffcdc8;
@@ -18,20 +18,17 @@
   --color-marka-900: #892a23;
   --color-marka-950: #4b100c;
 
-  --color-lacivert: #091723;
-  --color-lacivert-acik: #17324d;
-
-  --color-zinc-50: #f3f5f7;
-  --color-zinc-100: #ebeff3;
-  --color-zinc-200: #dfe5eb;
-  --color-zinc-300: #c9d2dc;
-  --color-zinc-400: #95a3b3;
-  --color-zinc-500: #65758a;
-  --color-zinc-600: #48586d;
-  --color-zinc-700: #2b4158;
-  --color-zinc-800: #1c3146;
-  --color-zinc-900: #112231;
-  --color-zinc-950: #091723;
+  --color-zinc-50: #f7f4ef;
+  --color-zinc-100: #f0ece5;
+  --color-zinc-200: #e6e1d8;
+  --color-zinc-300: #d2ccc1;
+  --color-zinc-400: #a19b91;
+  --color-zinc-500: #77716a;
+  --color-zinc-600: #58534d;
+  --color-zinc-700: #3d3c3a;
+  --color-zinc-800: #2d2c2b;
+  --color-zinc-900: #212020;
+  --color-zinc-950: #151414;
 
   --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-in: fade-in 0.2s ease-out;
@@ -75,12 +72,52 @@ body {
     inset: 0 0 auto;
     z-index: 30;
     height: env(safe-area-inset-top);
-    background: #091723;
+    background: #f04033;
     pointer-events: none;
   }
 
   html.dark body::before {
-    background: #112231;
+    background: #151414;
+  }
+}
+
+/* Sayfa açılırken bölümler sırayla, hafifçe yukarı kayarak gelir. */
+.sayfa > * {
+  animation: sayfa-giris 0.4s ease-out backwards;
+}
+.sayfa > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.sayfa > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.sayfa > :nth-child(4) {
+  animation-delay: 0.15s;
+}
+.sayfa > :nth-child(n + 5) {
+  animation-delay: 0.2s;
+}
+@keyframes sayfa-giris {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Birikim pasta grafiği: dilim sıfırdan dolar. */
+@property --oran {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.pasta {
+  background: conic-gradient(var(--dolu) var(--oran), var(--bos) 0);
+  transition: --oran 0.6s ease-out;
+  animation: pasta-dol 0.9s ease-out 0.15s backwards;
+}
+@keyframes pasta-dol {
+  from {
+    --oran: 0%;
   }
 }
 

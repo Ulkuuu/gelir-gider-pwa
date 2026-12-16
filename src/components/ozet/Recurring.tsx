@@ -1,16 +1,11 @@
 "use client";
 
-import { BellRing, Check, Repeat, Trash2 } from "lucide-react";
+import { BellRing, Check } from "lucide-react";
 import { useToast } from "@/components/AppShell";
 import { getCategory } from "@/lib/categories";
 import { formatDate, formatMonth, formatTL } from "@/lib/format";
-import { dueOccurrences, nextDate, type Occurrence } from "@/lib/recurring";
-import {
-  confirmOccurrence,
-  removeRecurringRule,
-  skipOccurrence,
-  undoOccurrence,
-} from "@/lib/store";
+import { dueOccurrences, type Occurrence } from "@/lib/recurring";
+import { confirmOccurrence, skipOccurrence, undoOccurrence } from "@/lib/store";
 import type { RecurringRule } from "@/lib/types";
 
 const title = (rule: RecurringRule) => rule.description || getCategory(rule.category).label;
@@ -91,57 +86,3 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
   );
 }
 
-/** Tanımlı tekrarlayan işlemlerin listesi; buradan durdurulabilirler. */
-export function RecurringList({ rules, today }: { rules: RecurringRule[]; today: string }) {
-  const showToast = useToast();
-  if (rules.length === 0) return null;
-
-  async function stop(rule: RecurringRule) {
-    if (
-      !window.confirm(
-        `“${title(rule)}” artık her ay tekrarlanmasın mı? Daha önce eklenen işlemler silinmez.`,
-      )
-    )
-      return;
-    if (await removeRecurringRule(rule.id)) showToast({ message: "Tekrar durduruldu" });
-  }
-
-  return (
-    <section aria-labelledby="tekrar-baslik" className="mt-5">
-      <h2 id="tekrar-baslik" className="flex min-h-11 items-center px-1 text-[17px] font-semibold">
-        Her ay tekrarlananlar
-      </h2>
-      <ul className="divide-y divide-zinc-100 rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
-        {rules.map((rule) => (
-          <li key={rule.id} className="flex min-h-16 items-center gap-3 pl-3 pr-1">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-              <Repeat className="size-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[15px] font-medium">{title(rule)}</span>
-              <span className="block text-xs text-zinc-500 dark:text-zinc-400">
-                Sıradaki: {formatDate(nextDate(rule, today))}
-              </span>
-            </span>
-            <span
-              className={`shrink-0 text-sm font-semibold tabular-nums ${
-                rule.type === "gelir" ? "text-emerald-600 dark:text-emerald-400" : ""
-              }`}
-            >
-              {rule.type === "gelir" ? "+" : "-"}
-              {formatTL(rule.amount)}
-            </span>
-            <button
-              type="button"
-              onClick={() => stop(rule)}
-              aria-label={`${title(rule)} tekrarını durdur`}
-              className="grid size-11 shrink-0 place-items-center rounded-xl text-zinc-400 transition-colors hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400"
-            >
-              <Trash2 className="size-[18px]" />
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}

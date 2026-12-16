@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChartPie, House, List, Plus, Users } from "lucide-react";
+import { ChartPie, House, List, PiggyBank, UserRound } from "lucide-react";
 import { AcilisEkrani } from "./AcilisEkrani";
 import { AddTransactionSheet } from "./AddTransactionSheet";
 import { needsOnboarding } from "@/lib/onboarding";
@@ -36,13 +36,18 @@ const BARE_PATHS = ["/giris", "/kurulum", "/davet", "/tanisalim"];
 const TABS = [
   { href: "/", label: "Özet", icon: House },
   { href: "/islemler", label: "İşlemler", icon: List },
+  { href: "/birikim", label: "Birikim", icon: PiggyBank },
   { href: "/analiz", label: "Analiz", icon: ChartPie },
-  { href: "/gruplar", label: "Gruplar", icon: Users },
+  { href: "/profil", label: "Profil", icon: UserRound },
 ];
 
 function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: string }) {
   const { href, label, icon: Icon } = tab;
-  const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+  // Gruplar, Profil'in içinden açılır.
+  const active =
+    pathname === href ||
+    (href !== "/" && pathname.startsWith(href + "/")) ||
+    (href === "/profil" && pathname.startsWith("/gruplar"));
   return (
     <Link
       href={href}
@@ -51,7 +56,13 @@ function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: stri
         active ? "text-marka-600 dark:text-marka-400" : "text-zinc-400 dark:text-zinc-500"
       }`}
     >
-      <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} />
+      <span
+        className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-300 ${
+          active ? "bg-marka-100 dark:bg-marka-500/15" : ""
+        }`}
+      >
+        <Icon className="size-[22px]" strokeWidth={active ? 2.25 : 1.75} />
+      </span>
       {label}
     </Link>
   );
@@ -156,7 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto min-h-dvh w-full max-w-md bg-zinc-50 sm:shadow-xl dark:bg-zinc-950">
         <main className="px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
           {!bare && <LoadErrorBanner />}
-          {children}
+          <div className="sayfa">{children}</div>
         </main>
       </div>
       </AddTransactionContext.Provider>
@@ -192,23 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-label="Ana menü"
           className="pointer-events-auto grid grid-cols-5 items-center border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/95"
         >
-          {TABS.slice(0, 2).map((tab) => (
-            <TabLink key={tab.href} tab={tab} pathname={pathname} />
-          ))}
-          {/* Grup ekranında "+" kişisel işlem ekleyeceği için karışmasın diye gizlenir. */}
-          {pathname.startsWith("/gruplar/") ? (
-            <span />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setAdding("gider")}
-              aria-label="Yeni işlem ekle"
-              className="mx-auto -mt-6 grid size-14 place-items-center rounded-full bg-marka-600 text-white shadow-lg shadow-marka-600/30 ring-4 ring-zinc-50 transition active:scale-95 dark:ring-zinc-950"
-            >
-              <Plus className="size-7" />
-            </button>
-          )}
-          {TABS.slice(2).map((tab) => (
+          {TABS.map((tab) => (
             <TabLink key={tab.href} tab={tab} pathname={pathname} />
           ))}
         </nav>

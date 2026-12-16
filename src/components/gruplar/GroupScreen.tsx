@@ -138,7 +138,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
     <div className="space-y-6">
       <section
         aria-labelledby="borc-baslik"
-        className="rounded-3xl bg-lacivert p-5 text-white dark:bg-zinc-900"
+        className="rounded-3xl bg-marka-600 p-5 text-white"
       >
         <h2 id="borc-baslik" className="flex items-center gap-2 text-sm font-semibold">
           <HandCoins className="size-5" />

@@ -1,32 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { BalanceCard } from "@/components/ozet/BalanceCard";
 import { LocalImportCard } from "@/components/ozet/LocalImportCard";
-import { OzetHero } from "@/components/ozet/OzetHero";
+import { RecurringDue } from "@/components/ozet/Recurring";
 import { SpendingCard } from "@/components/ozet/SpendingCard";
-import { RecurringDue, RecurringList } from "@/components/ozet/Recurring";
-import { SavingsGoals } from "@/components/ozet/SavingsGoals";
+import { PageHeader } from "@/components/PageHeader";
 import { TransactionFeed } from "@/components/TransactionFeed";
 import { formatMonth } from "@/lib/format";
-import {
-  sortTransactions,
-  useRecurringRules,
-  useSavingsGoals,
-  useTransactions,
-} from "@/lib/store";
+import { sortTransactions, useRecurringRules, useTransactions } from "@/lib/store";
 import { useToday } from "@/lib/useToday";
 
 export default function OzetPage() {
   const transactions = useTransactions();
   const rules = useRecurringRules();
-  const goals = useSavingsGoals();
   const today = useToday();
 
-  if (!transactions || !rules || !goals || !today) {
+  if (!transactions || !rules || !today) {
     return (
       <>
-        <OzetHero />
-        <div className="mt-5 h-36 animate-pulse rounded-3xl bg-zinc-200 dark:bg-zinc-900" />
+        <PageHeader title="Özet" />
+        <BalanceCard />
       </>
     );
   }
@@ -46,7 +40,16 @@ export default function OzetPage() {
 
   return (
     <>
-      <OzetHero month={formatMonth(month)} totals={{ balance, income, expense }} />
+      <PageHeader
+        title="Özet"
+        action={
+          <span className="text-[13px] font-medium text-zinc-500 dark:text-zinc-400">
+            {formatMonth(month)}
+          </span>
+        }
+      />
+
+      <BalanceCard totals={{ balance, income, expense }} />
 
       <div className="mt-4 empty:hidden">
         <LocalImportCard />
@@ -54,9 +57,7 @@ export default function OzetPage() {
 
       <RecurringDue rules={rules} today={today} />
 
-      <SpendingCard transactions={transactions} today={today} />
-
-      <div className="mt-5 flex items-center justify-between px-1">
+      <div className="mt-4 flex items-center justify-between px-1">
         <h2 className="text-[17px] font-semibold">Son işlemler</h2>
         <Link
           href="/islemler"
@@ -69,13 +70,11 @@ export default function OzetPage() {
         <TransactionFeed transactions={recent} totals={false} />
       ) : (
         <p className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
-          Henüz işlem yok. Alttaki + ile ilkini ekle.
+          Henüz işlem yok. Bir şey harcadığında yukarıdan “Gider ekle”ye dokun.
         </p>
       )}
 
-      <SavingsGoals goals={goals} today={today} />
-
-      <RecurringList rules={rules} today={today} />
+      <SpendingCard transactions={transactions} today={today} />
     </>
   );
 }
