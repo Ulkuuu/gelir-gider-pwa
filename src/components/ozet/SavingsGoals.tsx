@@ -211,16 +211,11 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
   }
 
   return (
-    <section aria-labelledby="kumbara-baslik" className="mt-6">
-      <div className="mb-2 flex items-center justify-between gap-2 px-1">
-        <div className="min-w-0">
-          <h2 id="kumbara-baslik" className="text-lg font-semibold">
-            Birikim Hedefleri
-          </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Bir şey için biriktirdiğin para. Bakiyenden düşmez.
-          </p>
-        </div>
+    <section aria-labelledby="kumbara-baslik" className="mt-5">
+      <div className="flex min-h-11 items-center justify-between gap-2 px-1">
+        <h2 id="kumbara-baslik" className="min-w-0 text-[17px] font-semibold">
+          Birikim
+        </h2>
         {goals.length > 0 && (
           <button
             type="button"
@@ -249,7 +244,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
               <li
                 key={goal.id}
                 data-goal={goal.name}
-                className="rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900"
+                className="rounded-2xl bg-white p-4 dark:bg-zinc-900"
               >
                 <div className="flex items-center gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
@@ -326,9 +321,9 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
           })}
         </ul>
       ) : (
-        <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-zinc-900">
+        <div className="rounded-2xl bg-white p-5 text-center dark:bg-zinc-900">
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Tatil, yeni telefon, acil durum fonu… Bir hedef koy ve ne kadar yaklaştığını gör.
+            Tatil, telefon… Bir hedef koy.
           </p>
           <button
             type="button"

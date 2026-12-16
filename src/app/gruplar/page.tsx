@@ -101,14 +101,7 @@ export default function GruplarPage() {
 
   return (
     <>
-      <PageHeader
-        title="Gruplar"
-        info={{
-          icon: Users,
-          text: "Arkadaşlarınla ortak harcadığınız parayı yazın, kimin kime ne kadar vereceğini uygulama hesaplasın.",
-          gradient: "from-pink-500 to-purple-600",
-        }}
-      />
+      <PageHeader title="Gruplar" />
 
       {error && (
         <p role="alert" className="mb-3 px-1 text-sm text-red-600 dark:text-red-400">
@@ -124,7 +117,7 @@ export default function GruplarPage() {
             <Link
               key={g.id}
               href={`/gruplar/detay?id=${g.id}`}
-              className="flex min-h-16 items-center gap-3 rounded-3xl bg-white px-4 shadow-sm active:scale-[0.99] dark:bg-zinc-900"
+              className="flex min-h-16 items-center gap-3 rounded-2xl bg-white px-4 active:scale-[0.99] dark:bg-zinc-900"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                 <Users className="size-5" />

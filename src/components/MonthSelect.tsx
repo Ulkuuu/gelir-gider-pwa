@@ -25,13 +25,13 @@ export function MonthSelect({
     .reverse();
 
   return (
-    <label className="relative flex items-center">
+    <label className="relative flex w-full items-center">
       <span className="sr-only">Ay filtresi</span>
       <CalendarDays className="pointer-events-none absolute left-3 size-[18px] text-zinc-400" />
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full appearance-none rounded-2xl bg-white pl-10 pr-10 text-base font-medium shadow-sm outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900"
+        className="h-12 w-full appearance-none rounded-2xl bg-white pl-10 pr-10 text-base font-medium outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900"
       >
         <option value="tumu">Tüm aylar</option>
         {months.map((m) => (

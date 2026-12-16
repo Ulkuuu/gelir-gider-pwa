@@ -26,11 +26,28 @@ export function useToast() {
 const BARE_PATHS = ["/giris", "/kurulum", "/davet", "/tanisalim"];
 
 const TABS = [
-  { href: "/", label: "Özet", icon: House, active: "text-violet-700 dark:text-violet-300", pill: "bg-violet-100 dark:bg-violet-500/20" },
-  { href: "/islemler", label: "İşlemler", icon: List, active: "text-emerald-700 dark:text-emerald-300", pill: "bg-emerald-100 dark:bg-emerald-500/20" },
-  { href: "/analiz", label: "Analiz", icon: ChartPie, active: "text-orange-700 dark:text-orange-300", pill: "bg-orange-100 dark:bg-orange-500/20" },
-  { href: "/gruplar", label: "Gruplar", icon: Users, active: "text-pink-700 dark:text-pink-300", pill: "bg-pink-100 dark:bg-pink-500/20" },
+  { href: "/", label: "Özet", icon: House },
+  { href: "/islemler", label: "İşlemler", icon: List },
+  { href: "/analiz", label: "Analiz", icon: ChartPie },
+  { href: "/gruplar", label: "Gruplar", icon: Users },
 ];
+
+function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: string }) {
+  const { href, label, icon: Icon } = tab;
+  const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={`flex h-14 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors active:opacity-60 ${
+        active ? "text-violet-600 dark:text-violet-400" : "text-zinc-400 dark:text-zinc-500"
+      }`}
+    >
+      <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} />
+      {label}
+    </Link>
+  );
+}
 
 function LoadErrorBanner() {
   const error = useTransactionsError();
@@ -128,7 +145,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={showToast}>
       <AcilisEkrani />
       <div className="mx-auto min-h-dvh w-full max-w-md bg-zinc-50 sm:shadow-xl dark:bg-zinc-950">
-        <main className="px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] pb-[calc(10rem+env(safe-area-inset-bottom))]">
+        <main className="px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
           {!bare && <LoadErrorBanner />}
           {children}
         </main>
@@ -142,7 +159,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {toast && (
           <div
             role="status"
-            className="pointer-events-auto absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 right-36 flex min-h-12 animate-fade-in items-center justify-between gap-3 rounded-2xl bg-zinc-900 px-4 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900"
+            className="pointer-events-auto absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 right-4 flex min-h-12 animate-fade-in items-center justify-between gap-3 rounded-2xl bg-zinc-900 px-4 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900"
           >
             <span>{toast.message}</span>
             {toast.action && (
@@ -161,42 +178,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Grup ekranında "+" kişisel işlem ekleyeceği için karışmasın diye gizlenir. */}
-        <button
-          type="button"
-          hidden={pathname.startsWith("/gruplar/")}
-          onClick={() => setAdding(true)}
-          aria-label="Yeni işlem ekle"
-          className="pointer-events-auto absolute right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] flex [&[hidden]]:hidden h-14 items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 pl-4 pr-5 text-base font-semibold text-white shadow-lg shadow-fuchsia-600/30 transition active:scale-95"
-        >
-          <Plus className="size-6" />
-          Ekle
-        </button>
-
         <nav
           aria-label="Ana menü"
-          className="pointer-events-auto grid grid-cols-4 border-t border-zinc-200 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/90"
+          className="pointer-events-auto grid grid-cols-5 items-center border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/95"
         >
-          {TABS.map(({ href, label, icon: Icon, active: activeText, pill }) => {
-            const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
-                  active ? activeText : "text-zinc-400 dark:text-zinc-500"
-                }`}
-              >
-                <span
-                  className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${active ? pill : ""}`}
-                >
-                  <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} />
-                </span>
-                {label}
-              </Link>
-            );
-          })}
+          {TABS.slice(0, 2).map((tab) => (
+            <TabLink key={tab.href} tab={tab} pathname={pathname} />
+          ))}
+          {/* Grup ekranında "+" kişisel işlem ekleyeceği için karışmasın diye gizlenir. */}
+          {pathname.startsWith("/gruplar/") ? (
+            <span />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAdding(true)}
+              aria-label="Yeni işlem ekle"
+              className="mx-auto -mt-6 grid size-14 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/30 ring-4 ring-zinc-50 transition active:scale-95 dark:ring-zinc-950"
+            >
+              <Plus className="size-7" />
+            </button>
+          )}
+          {TABS.slice(2).map((tab) => (
+            <TabLink key={tab.href} tab={tab} pathname={pathname} />
+          ))}
         </nav>
       </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, type LucideIcon } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { getSupabase } from "@/lib/supabase/client";
 
@@ -19,23 +19,22 @@ async function signOut() {
 export function PageHeader({
   title,
   subtitle,
-  info,
+  actions = false,
 }: {
   title: string;
   subtitle?: string;
-  /** Ekranın ne işe yaradığını anlatan renkli kutu */
-  info?: { icon: LucideIcon; text: string; gradient: string };
+  /** Tema ve çıkış düğmeleri gösterilsin mi */
+  actions?: boolean;
 }) {
-  const InfoIcon = info?.icon;
   return (
-    <>
-    <header className="mb-4 flex items-center justify-between">
+    <header className="mb-4 flex min-h-11 items-center justify-between">
       <div>
         {subtitle && (
           <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{subtitle}</p>
         )}
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
       </div>
+      {actions && (
       <div className="flex gap-2">
         <ThemeToggle />
         <button
@@ -47,17 +46,7 @@ export function PageHeader({
           <LogOut className="size-5" />
         </button>
       </div>
+      )}
     </header>
-    {info && InfoIcon && (
-      <div
-        className={`mb-4 flex items-center gap-3 rounded-3xl bg-gradient-to-br p-4 text-white shadow-md ${info.gradient}`}
-      >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/20">
-          <InfoIcon className="size-6" />
-        </span>
-        <p className="text-sm font-medium leading-snug">{info.text}</p>
-      </div>
-    )}
-    </>
   );
 }

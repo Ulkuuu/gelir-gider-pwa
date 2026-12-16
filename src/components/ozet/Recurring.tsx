@@ -31,14 +31,11 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
   }
 
   return (
-    <section aria-labelledby="onay-baslik" className="mb-4">
-      <h2 id="onay-baslik" className="flex items-center gap-2 px-1 text-sm font-semibold">
+    <section aria-labelledby="onay-baslik" className="mt-5">
+      <h2 id="onay-baslik" className="mb-2 flex items-center gap-2 px-1 text-sm font-semibold">
         <BellRing className="size-4 text-amber-600 dark:text-amber-400" />
         Onay bekleyenler ({due.length})
       </h2>
-      <p className="mt-0.5 mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
-        Günü gelen ödemelerin. Gerçekleştiyse “Onayla”, bu ay olmadıysa “Bu ay atla”.
-      </p>
       <ul className="space-y-2">
         {due.map((o) => {
           const category = getCategory(o.rule.category);
@@ -46,7 +43,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
           return (
             <li
               key={`${o.rule.id}-${o.month}`}
-              className="rounded-3xl bg-white p-3 shadow-sm ring-1 ring-amber-400/60 dark:bg-zinc-900 dark:ring-amber-500/40"
+              className="rounded-2xl bg-white p-3 ring-1 ring-amber-400/60 dark:bg-zinc-900 dark:ring-amber-500/40"
             >
               <div className="flex items-center gap-3">
                 <span
@@ -110,14 +107,11 @@ export function RecurringList({ rules, today }: { rules: RecurringRule[]; today:
   }
 
   return (
-    <section aria-labelledby="tekrar-baslik" className="mt-6">
-      <h2 id="tekrar-baslik" className="px-1 text-lg font-semibold">
-        Tekrarlayan İşlemler
+    <section aria-labelledby="tekrar-baslik" className="mt-5">
+      <h2 id="tekrar-baslik" className="flex min-h-11 items-center px-1 text-[17px] font-semibold">
+        Her ay tekrarlananlar
       </h2>
-      <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
-        Kira, maaş, abonelik gibi her ay olanlar. Günü gelince sana sorarız.
-      </p>
-      <ul className="divide-y divide-zinc-100 rounded-3xl bg-white shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
+      <ul className="divide-y divide-zinc-100 rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
         {rules.map((rule) => (
           <li key={rule.id} className="flex min-h-16 items-center gap-3 pl-3 pr-1">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">

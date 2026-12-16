@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { LocalImportCard } from "@/components/ozet/LocalImportCard";
 import { RecurringDue, RecurringList } from "@/components/ozet/Recurring";
 import { SavingsGoals } from "@/components/ozet/SavingsGoals";
@@ -25,7 +25,7 @@ export default function OzetPage() {
   if (!transactions || !rules || !goals || !today) {
     return (
       <>
-        <PageHeader title="Özet" />
+        <PageHeader title="Özet" actions />
         <div className="h-36 animate-pulse rounded-3xl bg-zinc-200 dark:bg-zinc-900" />
       </>
     );
@@ -42,50 +42,61 @@ export default function OzetPage() {
       else expense += t.amount;
     }
   }
-  const recent = sortTransactions(transactions).slice(0, 6);
+  const recent = sortTransactions(transactions).slice(0, 5);
 
   return (
     <>
-      <PageHeader title="Özet" subtitle={formatMonth(month)} />
+      <PageHeader title="Özet" subtitle={formatMonth(month)} actions />
 
       <LocalImportCard />
-      <RecurringDue rules={rules} today={today} />
 
-      <section className="rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500 p-5 text-white shadow-lg shadow-fuchsia-600/25">
-        <p className="flex items-center gap-2 text-sm text-white/90">
-          <Wallet className="size-4" />
-          Toplam Bakiye
-        </p>
-        <p className="mt-2 break-words text-4xl font-bold tracking-tight tabular-nums">
+      <section className="rounded-3xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-5 text-white">
+        <p className="text-sm text-white/80">Toplam bakiye</p>
+        <p className="mt-1 break-words text-[34px] leading-tight font-bold tracking-tight tabular-nums">
           {formatTL(balance)}
         </p>
-        <p className="mt-2 text-xs text-white/85">
-          Elinde kalan para. Bütün gelirlerinden bütün giderlerin çıkarılmış hali.
-        </p>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          {[
+            { label: "Bu ay gelir", amount: income, icon: ArrowDownLeft, color: "bg-emerald-400 text-emerald-950" },
+            { label: "Bu ay gider", amount: expense, icon: ArrowUpRight, color: "bg-rose-300 text-rose-950" },
+          ].map(({ label, amount, icon: Icon, color }) => (
+            <div key={label} className="min-w-0 rounded-2xl bg-white/15 p-3">
+              <p className="flex items-center gap-1.5 text-[11px] text-white/85">
+                <span className={`grid size-5 shrink-0 place-items-center rounded-full ${color}`}>
+                  <Icon className="size-3.5" strokeWidth={2.5} />
+                </span>
+                {label}
+              </p>
+              <p className="mt-1.5 break-words text-[15px] font-semibold tabular-nums">
+                {formatTL(amount)}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <section className="min-w-0 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 p-4 text-white shadow-md">
-          <span className="grid size-9 place-items-center rounded-full bg-white/20">
-            <ArrowDownLeft className="size-5" />
-          </span>
-          <p className="mt-3 text-xs font-medium text-white/90">Bu Ayki Gelir</p>
-          <p className="mt-0.5 break-words text-lg font-semibold tabular-nums">
-            {formatTL(income)}
-          </p>
-          <p className="mt-1 text-[11px] text-white/80">Bu ay kazandığın</p>
-        </section>
-        <section className="min-w-0 rounded-3xl bg-gradient-to-br from-rose-500 to-orange-500 p-4 text-white shadow-md">
-          <span className="grid size-9 place-items-center rounded-full bg-white/20">
-            <ArrowUpRight className="size-5" />
-          </span>
-          <p className="mt-3 text-xs font-medium text-white/90">Bu Ayki Gider</p>
-          <p className="mt-0.5 break-words text-lg font-semibold tabular-nums">
-            {formatTL(expense)}
-          </p>
-          <p className="mt-1 text-[11px] text-white/80">Bu ay harcadığın</p>
-        </section>
+      <RecurringDue rules={rules} today={today} />
+
+      <div className="mt-5 flex items-center justify-between px-1">
+        <h2 className="text-[17px] font-semibold">Son işlemler</h2>
+        <Link
+          href="/islemler"
+          className="flex h-11 items-center text-sm font-medium text-violet-600 dark:text-violet-400"
+        >
+          Tümü
+        </Link>
       </div>
+      {recent.length > 0 ? (
+        <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
+          {recent.map((t) => (
+            <TransactionRow key={t.id} t={t} />
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+          Henüz işlem yok. Alttaki + ile ilkini ekle.
+        </p>
+      )}
 
       <SavingsGoals goals={goals} today={today} />
 

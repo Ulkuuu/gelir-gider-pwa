@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ChartPie } from "lucide-react";
 import { BudgetLimits } from "@/components/analiz/BudgetLimits";
 import { CategoryDistribution } from "@/components/analiz/CategoryDistribution";
 import { MonthComparison } from "@/components/analiz/MonthComparison";
@@ -10,10 +9,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { currentMonth } from "@/lib/format";
 import { useBudgetLimits, useTransactions } from "@/lib/store";
 
+const TABS = [
+  { id: "dagilim", label: "Dağılım" },
+  { id: "kiyas", label: "Geçen aya göre" },
+  { id: "butce", label: "Bütçe" },
+] as const;
+
 export default function AnalizPage() {
   const transactions = useTransactions();
   const limits = useBudgetLimits();
   const [month, setMonth] = useState<string | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("dagilim");
 
   if (!transactions || !limits) {
     return (
@@ -28,54 +34,43 @@ export default function AnalizPage() {
   const inScope =
     selected === "tumu" ? transactions : transactions.filter((t) => t.date.startsWith(selected));
   const needsMonth = (
-    <p className="rounded-3xl bg-white p-6 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
+    <p className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
       Bu bölüm aylık çalışır. Görmek için yukarıdan bir ay seç.
     </p>
   );
 
   return (
     <>
-      <PageHeader
-        title="Analiz"
-        info={{
-          icon: ChartPie,
-          text: "Paranın nereye gittiğini burada görürsün. Önce aşağıdan hangi aya bakacağını seç.",
-          gradient: "from-amber-500 to-orange-600",
-        }}
-      />
+      <PageHeader title="Analiz" />
       <MonthSelect transactions={transactions} value={selected} onChange={setMonth} />
 
-      <div className="mt-5 space-y-7">
-        <CategoryDistribution transactions={inScope} />
-
-        <section aria-labelledby="kiyas-baslik">
-          <h2 id="kiyas-baslik" className="px-1 text-lg font-semibold">
-            Geçen Ay Kıyaslaması
-          </h2>
-          <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
-            Geçen aya göre daha çok mu harcadın, daha az mı? Kırmızı arttı, yeşil azaldı demek.
-          </p>
-          {selected === "tumu" ? (
-            needsMonth
-          ) : (
-            <MonthComparison transactions={transactions} month={selected} />
-          )}
-        </section>
-
-        <section aria-labelledby="butce-baslik">
-          <h2 id="butce-baslik" className="px-1 text-lg font-semibold">
-            Aylık Bütçe Limitleri
-          </h2>
-          <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
-            Kendine harcama sınırı koy. 🟢 rahatsın · 🟡 sınıra yaklaştın · 🔴 sınırı aştın
-          </p>
-          {selected === "tumu" ? (
-            needsMonth
-          ) : (
-            <BudgetLimits transactions={transactions} limits={limits} month={selected} />
-          )}
-        </section>
+      <div className="my-3 grid grid-cols-[1fr_1.4fr_1fr] rounded-2xl bg-zinc-200/70 p-1 dark:bg-zinc-900">
+        {TABS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={tab === id}
+            onClick={() => setTab(id)}
+            className={`h-10 rounded-xl text-[13px] font-semibold transition-colors ${
+              tab === id
+                ? "bg-white text-violet-700 shadow-sm dark:bg-zinc-700 dark:text-violet-300"
+                : "text-zinc-500 dark:text-zinc-400"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
+
+      {tab === "dagilim" ? (
+        <CategoryDistribution transactions={inScope} />
+      ) : selected === "tumu" ? (
+        needsMonth
+      ) : tab === "kiyas" ? (
+        <MonthComparison transactions={transactions} month={selected} />
+      ) : (
+        <BudgetLimits transactions={transactions} limits={limits} month={selected} />
+      )}
     </>
   );
 }

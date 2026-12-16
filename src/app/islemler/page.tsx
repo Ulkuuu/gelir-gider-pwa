@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ListChecks, Search, X } from "lucide-react";
+import { Download, Search, X } from "lucide-react";
 import { MonthSelect } from "@/components/MonthSelect";
 import { PageHeader } from "@/components/PageHeader";
 import { SwipeableTransactionRow } from "@/components/TransactionRow";
@@ -47,19 +47,17 @@ export default function IslemlerPage() {
 
   return (
     <>
-      <PageHeader
-        title="İşlemler"
-        info={{
-          icon: ListChecks,
-          text: "Bütün gelir ve giderlerin burada. Ay seçebilir, arama yapabilir, yanlış girdiğini çöp kutusuyla silebilirsin.",
-          gradient: "from-emerald-500 to-cyan-600",
-        }}
-      />
+      <PageHeader title="İşlemler" />
 
       <div className="space-y-2">
-        <MonthSelect transactions={transactions} value={selected} onChange={setMonth} />
+        <div className="flex gap-2">
+        <div className="min-w-0 flex-1">
+          <MonthSelect transactions={transactions} value={selected} onChange={setMonth} />
+        </div>
         <button
           type="button"
+          aria-label="Excel/CSV indir"
+          title="Excel/CSV indir"
           disabled={inMonth.length === 0}
           onClick={() =>
             downloadCSV(
@@ -67,11 +65,11 @@ export default function IslemlerPage() {
               transactionsToCSV(inMonth),
             )
           }
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 text-sm font-semibold text-white shadow-sm transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 disabled:shadow-none dark:disabled:bg-zinc-900 dark:disabled:text-zinc-600"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-violet-600 transition active:scale-95 disabled:text-zinc-300 dark:bg-zinc-900 dark:text-violet-400 dark:disabled:text-zinc-700"
         >
-          <Download className="size-[18px]" />
-          Excel/CSV İndir
+          <Download className="size-5" />
         </button>
+        </div>
         <div className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3 size-[18px] text-zinc-400" />
           <input
@@ -82,7 +80,7 @@ export default function IslemlerPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Açıklama veya kategori ara"
             aria-label="İşlemlerde ara"
-            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base shadow-sm outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900"
+            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900"
           />
           {query && (
             <button
@@ -106,13 +104,13 @@ export default function IslemlerPage() {
       </div>
 
       {visible.length > 0 ? (
-        <ul className="divide-y divide-zinc-100 overflow-hidden rounded-3xl bg-white shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
+        <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
           {visible.map((t) => (
             <SwipeableTransactionRow key={t.id} t={t} />
           ))}
         </ul>
       ) : (
-        <div className="rounded-3xl bg-white p-8 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
+        <div className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           <p>{q ? `“${query.trim()}” için sonuç bulunamadı.` : "Bu dönemde işlem yok."}</p>
           {selected !== "tumu" && (
             <button

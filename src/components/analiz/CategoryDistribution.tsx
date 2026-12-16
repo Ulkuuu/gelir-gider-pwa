@@ -34,14 +34,8 @@ export function CategoryDistribution({ transactions }: { transactions: Transacti
   const centerAmount = formatTL(selected ? selected.sum : total);
 
   return (
-    <section aria-labelledby="dagilim-baslik">
-      <h2 id="dagilim-baslik" className="px-1 text-lg font-semibold">
-        Kategori Dağılımı
-      </h2>
-      <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
-        Her renk bir kategori. Dilim ne kadar büyükse o kadar çok. Ayrıntı için dokun.
-      </p>
-      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900">
+    <section aria-label="Kategori dağılımı">
+      <div className="rounded-2xl bg-white p-4 dark:bg-zinc-900">
         <div className="grid grid-cols-2 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
           {(["gider", "gelir"] as const).map((t) => (
             <button
@@ -65,7 +59,7 @@ export function CategoryDistribution({ transactions }: { transactions: Transacti
 
         {rows.length > 0 ? (
           <>
-            <div className="relative mx-auto my-5 size-56">
+            <div className="relative mx-auto my-4 size-48">
               {/* Dilimlerin klavye ve ekran okuyucu karşılığı alttaki listedir. */}
               <svg viewBox="0 0 200 200" aria-hidden className="size-full -rotate-90">
                 {slices.map((s) => (
