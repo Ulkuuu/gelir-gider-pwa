@@ -10,6 +10,7 @@ import { needsOnboarding } from "@/lib/onboarding";
 import { refreshAll, useTransactionsError } from "@/lib/store";
 import { getSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import type { TransactionType } from "@/lib/types";
 
 interface Toast {
   message: string;
@@ -20,6 +21,13 @@ const ToastContext = createContext<(toast: Toast) => void>(() => {});
 
 export function useToast() {
   return useContext(ToastContext);
+}
+
+const AddTransactionContext = createContext<(type: TransactionType) => void>(() => {});
+
+/** Yeni işlem penceresini "gelir" veya "gider" seçili olarak açar. */
+export function useAddTransaction() {
+  return useContext(AddTransactionContext);
 }
 
 /** Alt menünün ve "+" butonunun görünmediği ekranlar */
@@ -68,7 +76,7 @@ function LoadErrorBanner() {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<TransactionType | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -78,7 +86,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     timer.current = setTimeout(() => setToast(null), 5000);
   }, []);
 
-  const closeSheet = useCallback(() => setAdding(false), []);
+  const closeSheet = useCallback(() => setAdding(null), []);
   const bare = BARE_PATHS.includes(pathname);
 
   useEffect(() => {
@@ -144,12 +152,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={showToast}>
       <AcilisEkrani />
+      <AddTransactionContext.Provider value={setAdding}>
       <div className="mx-auto min-h-dvh w-full max-w-md bg-zinc-50 sm:shadow-xl dark:bg-zinc-950">
         <main className="px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
           {!bare && <LoadErrorBanner />}
           {children}
         </main>
       </div>
+      </AddTransactionContext.Provider>
 
       {/* Sabit öğeler ortalanmış mobil sütuna hizalanır. */}
       <div
@@ -191,7 +201,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ) : (
             <button
               type="button"
-              onClick={() => setAdding(true)}
+              onClick={() => setAdding("gider")}
               aria-label="Yeni işlem ekle"
               className="mx-auto -mt-6 grid size-14 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/30 ring-4 ring-zinc-50 transition active:scale-95 dark:ring-zinc-950"
             >
@@ -206,6 +216,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {adding && (
         <AddTransactionSheet
+          initialType={adding}
           onClose={closeSheet}
           onSaved={() => showToast({ message: "İşlem kaydedildi" })}
         />

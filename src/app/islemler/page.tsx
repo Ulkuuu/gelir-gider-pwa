@@ -7,8 +7,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { SwipeableTransactionRow } from "@/components/TransactionRow";
 import { getCategory } from "@/lib/categories";
 import { downloadCSV, transactionsToCSV } from "@/lib/export";
-import { currentMonth, formatTL } from "@/lib/format";
+import { currentMonth, formatDate, formatTL } from "@/lib/format";
 import { sortTransactions, useTransactions } from "@/lib/store";
+import type { Transaction } from "@/lib/types";
 
 const normalize = (s: string) => s.toLocaleLowerCase("tr-TR");
 
@@ -40,9 +41,14 @@ export default function IslemlerPage() {
   );
   let income = 0;
   let expense = 0;
+  const days = new Map<string, { net: number; items: Transaction[] }>();
   for (const t of visible) {
     if (t.type === "gelir") income += t.amount;
     else expense += t.amount;
+    const day = days.get(t.date) ?? { net: 0, items: [] };
+    day.net += t.type === "gelir" ? t.amount : -t.amount;
+    day.items.push(t);
+    days.set(t.date, day);
   }
 
   return (
@@ -104,11 +110,30 @@ export default function IslemlerPage() {
       </div>
 
       {visible.length > 0 ? (
-        <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
-          {visible.map((t) => (
-            <SwipeableTransactionRow key={t.id} t={t} />
+        <div className="space-y-4">
+          {[...days].map(([date, { net, items }]) => (
+            <section key={date}>
+              <div className="mb-1.5 flex items-baseline justify-between px-1">
+                <h2 className="text-[13px] font-semibold">{formatDate(date)}</h2>
+                <span
+                  className={`text-xs font-medium tabular-nums ${
+                    net > 0
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-zinc-500 dark:text-zinc-400"
+                  }`}
+                >
+                  {net > 0 && "+"}
+                  {formatTL(net)}
+                </span>
+              </div>
+              <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
+                {items.map((t) => (
+                  <SwipeableTransactionRow key={t.id} t={t} showDate={false} />
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       ) : (
         <div className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           <p>{q ? `“${query.trim()}” için sonuç bulunamadı.` : "Bu dönemde işlem yok."}</p>

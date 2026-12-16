@@ -10,7 +10,7 @@ import type { Transaction } from "@/lib/types";
 
 const DELETE_THRESHOLD = 110;
 
-function RowContent({ t }: { t: Transaction }) {
+function RowContent({ t, showDate = true }: { t: Transaction; showDate?: boolean }) {
   const category = getCategory(t.category);
   const Icon = category.icon;
   return (
@@ -23,7 +23,8 @@ function RowContent({ t }: { t: Transaction }) {
           {t.description || category.label}
         </span>
         <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
-          {category.label} · {formatDate(t.date)}
+          {category.label}
+          {showDate && ` · ${formatDate(t.date)}`}
         </span>
       </span>
       <span
@@ -48,7 +49,13 @@ export function TransactionRow({ t }: { t: Transaction }) {
 }
 
 /** Sağa/sola kaydırarak veya çöp kutusu butonuyla silinebilen satır. */
-export function SwipeableTransactionRow({ t }: { t: Transaction }) {
+export function SwipeableTransactionRow({
+  t,
+  showDate = true,
+}: {
+  t: Transaction;
+  showDate?: boolean;
+}) {
   const showToast = useToast();
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -121,7 +128,7 @@ export function SwipeableTransactionRow({ t }: { t: Transaction }) {
           dragging ? "" : "transition-transform duration-200"
         }`}
       >
-        <RowContent t={t} />
+        <RowContent t={t} showDate={showDate} />
         <button
           type="button"
           onClick={remove}

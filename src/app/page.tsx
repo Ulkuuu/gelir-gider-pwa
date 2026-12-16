@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { LocalImportCard } from "@/components/ozet/LocalImportCard";
+import { QuickActions } from "@/components/ozet/QuickActions";
+import { SpendingCard } from "@/components/ozet/SpendingCard";
 import { RecurringDue, RecurringList } from "@/components/ozet/Recurring";
 import { SavingsGoals } from "@/components/ozet/SavingsGoals";
 import { PageHeader } from "@/components/PageHeader";
@@ -75,7 +77,11 @@ export default function OzetPage() {
         </div>
       </section>
 
+      <QuickActions />
+
       <RecurringDue rules={rules} today={today} />
+
+      <SpendingCard transactions={transactions} today={today} />
 
       <div className="mt-5 flex items-center justify-between px-1">
         <h2 className="text-[17px] font-semibold">Son işlemler</h2>

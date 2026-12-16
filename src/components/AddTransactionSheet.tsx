@@ -10,13 +10,15 @@ import { addRecurringRule, addTransaction } from "@/lib/store";
 import type { CategoryId, TransactionType } from "@/lib/types";
 
 export function AddTransactionSheet({
+  initialType = "gider",
   onClose,
   onSaved,
 }: {
+  initialType?: TransactionType;
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const [type, setType] = useState<TransactionType>("gider");
+  const [type, setType] = useState<TransactionType>(initialType);
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [date, setDate] = useState(todayISO);
