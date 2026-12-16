@@ -7,8 +7,8 @@ import { KumbaraResmi } from "./KumbaraSplash";
 /** Giriş ve kurulum ekranlarının önüne konmaz; /tanisalim'in kendi kumbara ekranı var. */
 const EXCLUDED_PATHS = ["/giris", "/kurulum", "/tanisalim"];
 
-/** Hızlandırılmış animasyonun bitmesine yetecek süre */
-const VISIBLE_MS = 2700;
+/** Kumbaranın dolup parlamasına yetecek süre */
+const VISIBLE_MS = 3900;
 const FADE_MS = 300;
 /** Uygulama arka planda en az bu kadar kaldıysa geri dönmek yeniden açmak sayılır */
 const REOPEN_AFTER_MS = 60_000;
@@ -53,7 +53,7 @@ export function AcilisEkrani() {
       type="button"
       onClick={() => setPhase("kapaniyor")}
       aria-label="Açılış ekranını kapat"
-      className={`kumbara-hizli fixed inset-0 z-[60] flex w-full flex-col items-center justify-center bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500 px-6 text-center text-white transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[60] flex w-full flex-col items-center justify-center bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500 px-6 text-center text-white transition-opacity duration-300 ${
         phase === "kapaniyor" ? "pointer-events-none opacity-0" : ""
       }`}
     >

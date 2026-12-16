@@ -56,67 +56,64 @@ body {
   }
 }
 
-/* Açılış ekranlarındaki kumbara (KumbaraSplash.tsx, AcilisEkrani.tsx) */
-.kumbara-hizli {
-  --kumbara-hiz: 0.5;
-}
-.kumbara-para {
+/*
+ * Açılış ekranlarındaki kumbara (KumbaraSplash.tsx). "kumbara-oynat" gelene kadar boş durur.
+ * Zamanlama: paralar 0,25–2,85 sn arasında akar, altın 0,75–3,05 sn arasında yükselir.
+ */
+.kumbara-para,
+.kumbara-parilti {
   opacity: 0;
-  animation: kumbara-para calc(0.75s * var(--kumbara-hiz, 1)) cubic-bezier(0.5, 0, 0.9, 0.6) both;
 }
 .kumbara-dolum {
-  animation: kumbara-dolum calc(3.2s * var(--kumbara-hiz, 1)) ease-in-out calc(1s * var(--kumbara-hiz, 1)) both;
+  transform: translateY(142px);
 }
-.kumbara-dalga {
-  animation: kumbara-dalga 1.8s linear infinite;
+.kumbara-oynat .kumbara-savrul {
+  animation: kumbara-savrul 0.65s cubic-bezier(0.2, 0.6, 0.4, 1) both;
 }
-.kumbara-yuksel {
-  animation: kumbara-yuksel calc(0.9s * var(--kumbara-hiz, 1)) cubic-bezier(0.3, 1.4, 0.5, 1)
-    calc(3.9s * var(--kumbara-hiz, 1)) both;
-  transform: translateY(-12px);
+.kumbara-oynat .kumbara-para {
+  animation: kumbara-para 0.65s cubic-bezier(0.45, 0, 0.9, 0.6) both;
 }
-.kumbara-parilti {
+.kumbara-oynat .kumbara-dolum {
+  animation: kumbara-dolum 2.3s linear 0.75s both;
+}
+.kumbara-oynat .kumbara-dalga {
+  animation: kumbara-dalga 1.2s linear infinite;
+}
+.kumbara-oynat .kumbara-yuksel {
+  animation: kumbara-yuksel 0.6s ease-in-out 3.05s both;
+}
+.kumbara-oynat .kumbara-parilti {
   transform-box: fill-box;
   transform-origin: center;
-  animation: kumbara-parilti 0.6s ease-out both;
+  animation: kumbara-parilti 0.5s ease-out both;
 }
 .kumbara-yazi {
   animation: kumbara-yazi 0.6s ease-out both;
 }
 
+@keyframes kumbara-savrul {
+  from {
+    transform: translateX(-85px);
+  }
+}
 @keyframes kumbara-para {
   0% {
     opacity: 0;
-    transform: translateY(-30px);
+    transform: translateY(0);
   }
   15% {
     opacity: 1;
   }
   100% {
     opacity: 1;
-    transform: translateY(150px);
+    transform: translateY(210px);
   }
 }
 @keyframes kumbara-dolum {
-  0% {
-    transform: translateY(112px);
+  from {
+    transform: translateY(142px);
   }
-  15% {
-    transform: translateY(92px);
-  }
-  30% {
-    transform: translateY(72px);
-  }
-  45% {
-    transform: translateY(54px);
-  }
-  60% {
-    transform: translateY(36px);
-  }
-  78% {
-    transform: translateY(17px);
-  }
-  100% {
+  to {
     transform: translateY(0);
   }
 }
@@ -126,14 +123,17 @@ body {
   }
 }
 @keyframes kumbara-yuksel {
-  from {
-    transform: translateY(0);
+  45% {
+    transform: translateY(-16px);
   }
 }
 @keyframes kumbara-parilti {
   from {
     opacity: 0;
     transform: scale(0) rotate(-60deg);
+  }
+  to {
+    opacity: 1;
   }
 }
 @keyframes kumbara-yazi {
@@ -144,7 +144,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  /* Kumbara hariç: açılış ekranının bütün anlamı bu kısa animasyon. */
+  *:not(.kumbara, .kumbara *) {
     animation: none !important;
     transition: none !important;
   }

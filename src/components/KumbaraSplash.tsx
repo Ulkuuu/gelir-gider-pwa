@@ -1,17 +1,47 @@
-const COINS = [0, -6, 5, -3, 6, -5, 2].map((x, i) => ({ x, delay: 0.5 + i * 0.42 }));
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+/** Arka arkaya dökülen paralar; x, akış düz bir çizgi gibi durmasın diye küçük kaymadır. */
+const WOBBLE = [0, -7, 6, -3, 8, -6, 3, -8, 5, 0, -5, 7, -2, 6, -7, 1];
+const COINS = WOBBLE.map((x, i) => ({ x, delay: 0.25 + i * 0.13 }));
 
 const SPARKLES = [
-  { x: 28, y: 62, size: 1, delay: 3.9 },
-  { x: 214, y: 46, size: 1.25, delay: 4.05 },
-  { x: 222, y: 208, size: 0.8, delay: 4.2 },
-  { x: 16, y: 196, size: 0.9, delay: 4.35 },
+  { x: 24, y: 66, size: 1, delay: 3.05 },
+  { x: 216, y: 50, size: 1.25, delay: 3.15 },
+  { x: 224, y: 208, size: 0.8, delay: 3.25 },
+  { x: 14, y: 196, size: 0.9, delay: 3.35 },
 ];
 
+/**
+ * Paraların akıp içini doldurduğu kumbara. Animasyon bileşen ekrana geldikten sonra başlar;
+ * yüzde yazısı altın seviyesinin animasyonundan okunduğu için ikisi hep aynı gider.
+ */
 export function KumbaraResmi() {
+  const [playing, setPlaying] = useState(false);
+  const fill = useRef<SVGGElement>(null);
+  const percent = useRef<SVGTextElement>(null);
+
+  useEffect(() => {
+    if (!playing) {
+      const frame = requestAnimationFrame(() => setPlaying(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    let frame = 0;
+    const tick = () => {
+      const animation = fill.current?.getAnimations()[0];
+      const progress = animation ? (animation.effect?.getComputedTiming().progress ?? 0) : 1;
+      if (percent.current) percent.current.textContent = `%${Math.round(progress * 100)}`;
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
+
   return (
     <svg
-      viewBox="0 -70 240 302"
-      className="kumbara w-full max-w-[17rem] overflow-visible"
+      viewBox="0 -115 240 350"
+      className={`kumbara w-full max-w-[11rem] overflow-visible ${playing ? "kumbara-oynat" : ""}`}
       aria-hidden
     >
       <defs>
@@ -19,7 +49,7 @@ export function KumbaraResmi() {
           <ellipse cx="118" cy="150" rx="84" ry="64" />
         </clipPath>
         <clipPath id="kumbara-delik-ustu">
-          <rect x="0" y="-300" width="240" height="392" />
+          <rect x="-200" y="-400" width="640" height="492" />
         </clipPath>
         <linearGradient id="kumbara-altin" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fde047" />
@@ -45,19 +75,12 @@ export function KumbaraResmi() {
         {/* cam gövde ve içinde yükselen altın */}
         <ellipse cx="118" cy="150" rx="84" ry="64" fill="white" fillOpacity="0.22" />
         <g clipPath="url(#kumbara-govde)">
-          <g className="kumbara-dolum">
+          <g ref={fill} className="kumbara-dolum">
             <path
               className="kumbara-dalga"
-              d="M-80 112q20-14 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V240H-80z"
+              d="M-80 86q20-14 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V240H-80z"
               fill="url(#kumbara-altin)"
             />
-            <g fill="#d97706" opacity="0.35">
-              <circle cx="70" cy="180" r="11" />
-              <circle cx="112" cy="196" r="12" />
-              <circle cx="160" cy="178" r="11" />
-              <circle cx="96" cy="146" r="10" />
-              <circle cx="142" cy="142" r="10" />
-            </g>
           </g>
         </g>
         <ellipse
@@ -69,19 +92,22 @@ export function KumbaraResmi() {
           stroke="white"
           strokeWidth="6"
         />
-        <path
-          d="M54 132c6-20 22-34 42-39"
-          fill="none"
-          stroke="white"
-          strokeWidth="6"
-          strokeLinecap="round"
-          opacity="0.6"
-        />
+        <text
+          ref={percent}
+          x="112"
+          y="172"
+          textAnchor="middle"
+          fontSize="48"
+          fontWeight="800"
+          fill="#4c1d95"
+        >
+          %0
+        </text>
 
         {/* delik, göz, burun */}
         <rect x="93" y="88" width="50" height="9" rx="4.5" fill="#4c1d95" />
-        <circle cx="170" cy="124" r="7" fill="#4c1d95" />
-        <circle cx="172.5" cy="121.5" r="2.4" fill="white" />
+        <circle cx="170" cy="120" r="7" fill="#4c1d95" />
+        <circle cx="172.5" cy="117.5" r="2.4" fill="white" />
         <rect x="190" y="136" width="36" height="42" rx="17" fill="#fbcfe8" stroke="white" strokeWidth="5" />
         <ellipse cx="202" cy="157" rx="3.6" ry="6" fill="#9d174d" />
         <ellipse cx="215" cy="157" rx="3.6" ry="6" fill="#9d174d" />
@@ -89,18 +115,15 @@ export function KumbaraResmi() {
 
       <g clipPath="url(#kumbara-delik-ustu)">
         {COINS.map((coin) => (
-          <g key={coin.delay} transform={`translate(${118 + coin.x} -34)`}>
-            <g className="kumbara-para" style={{ animationDelay: `calc(${coin.delay}s * var(--kumbara-hiz, 1))` }}>
-              <circle r="19" fill="#fbbf24" stroke="#d97706" strokeWidth="3.5" />
-              <text
-                y="8"
-                textAnchor="middle"
-                fontSize="23"
-                fontWeight="700"
-                fill="#92400e"
-              >
-                ₺
-              </text>
+          <g key={coin.delay} transform={`translate(${118 + coin.x} -95)`}>
+            {/* Yatay ve dikey hareket ayrı hızlarda: birlikte dökülme kavisini çizerler. */}
+            <g className="kumbara-savrul" style={{ animationDelay: `${coin.delay}s` }}>
+              <g className="kumbara-para" style={{ animationDelay: `${coin.delay}s` }}>
+                <circle r="17" fill="#fbbf24" stroke="#d97706" strokeWidth="3.5" />
+                <text y="7.5" textAnchor="middle" fontSize="21" fontWeight="700" fill="#92400e">
+                  ₺
+                </text>
+              </g>
             </g>
           </g>
         ))}
@@ -110,7 +133,7 @@ export function KumbaraResmi() {
         <g key={s.delay} transform={`translate(${s.x} ${s.y}) scale(${s.size})`}>
           <path
             className="kumbara-parilti"
-            style={{ animationDelay: `calc(${s.delay}s * var(--kumbara-hiz, 1))` }}
+            style={{ animationDelay: `${s.delay}s` }}
             d="M0-15C3-4 4-3 15 0 4 3 3 4 0 15-3 4-4 3-15 0-4-3-3-4 0-15z"
             fill="#fef08a"
           />
@@ -121,8 +144,7 @@ export function KumbaraResmi() {
 }
 
 /**
- * Tanışma sorularından önceki açılış ekranı: paralar kumbaraya düşer, altın seviyesi yükselir.
- * Öğelerin animasyonsuz hali son karedir; "hareketi azalt" açıkken doğrudan dolu kumbara görünür.
+ * Tanışma sorularından önceki açılış ekranı: paralar kumbaraya akar, kumbara dolar.
  */
 export default function KumbaraSplash({ onStart }: { onStart: () => void }) {
   return (
