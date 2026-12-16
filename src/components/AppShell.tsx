@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChartPie, House, List, Plus, Users } from "lucide-react";
+import { AcilisEkrani } from "./AcilisEkrani";
 import { AddTransactionSheet } from "./AddTransactionSheet";
 import { needsOnboarding } from "@/lib/onboarding";
 import { refreshAll, useTransactionsError } from "@/lib/store";
@@ -125,6 +126,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <ToastContext.Provider value={showToast}>
+      <AcilisEkrani />
       <div className="mx-auto min-h-dvh w-full max-w-md bg-zinc-50 sm:shadow-xl dark:bg-zinc-950">
         <main className="px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] pb-[calc(10rem+env(safe-area-inset-bottom))]">
           {!bare && <LoadErrorBanner />}
