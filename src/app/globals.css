@@ -5,30 +5,30 @@
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 
-  /* Palet: mercan kırmızısı vurgu; açık temada sıcak krem, karanlık temada nötr kömür griler. */
-  --color-marka-50: #fff3f2;
-  --color-marka-100: #ffe4e1;
-  --color-marka-200: #ffcdc8;
-  --color-marka-300: #ffa49b;
-  --color-marka-400: #ff7468;
-  --color-marka-500: #ff4f40;
-  --color-marka-600: #f04033;
-  --color-marka-700: #c92d22;
-  --color-marka-800: #a62920;
-  --color-marka-900: #892a23;
-  --color-marka-950: #4b100c;
+  /* Palet: adaçayı yeşili vurgu; griler de hafifçe yeşile çalar. */
+  --color-marka-50: #f3f6f3;
+  --color-marka-100: #e4ece4;
+  --color-marka-200: #cbdacb;
+  --color-marka-300: #a7bfa8;
+  --color-marka-400: #7f9f82;
+  --color-marka-500: #628466;
+  --color-marka-600: #4f6d54;
+  --color-marka-700: #415945;
+  --color-marka-800: #364839;
+  --color-marka-900: #2e3c30;
+  --color-marka-950: #172019;
 
-  --color-zinc-50: #f7f4ef;
-  --color-zinc-100: #f0ece5;
-  --color-zinc-200: #e6e1d8;
-  --color-zinc-300: #d2ccc1;
-  --color-zinc-400: #a19b91;
-  --color-zinc-500: #77716a;
-  --color-zinc-600: #58534d;
-  --color-zinc-700: #3d3c3a;
-  --color-zinc-800: #2d2c2b;
-  --color-zinc-900: #212020;
-  --color-zinc-950: #151414;
+  --color-zinc-50: #f5f6f2;
+  --color-zinc-100: #eceee8;
+  --color-zinc-200: #e1e4dc;
+  --color-zinc-300: #cdd2c7;
+  --color-zinc-400: #9ba296;
+  --color-zinc-500: #6f766b;
+  --color-zinc-600: #545b51;
+  --color-zinc-700: #3a403a;
+  --color-zinc-800: #2b302b;
+  --color-zinc-900: #212521;
+  --color-zinc-950: #171a17;
 
   --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-in: fade-in 0.2s ease-out;
@@ -72,12 +72,12 @@ body {
     inset: 0 0 auto;
     z-index: 30;
     height: env(safe-area-inset-top);
-    background: #f04033;
+    background: #4f6d54;
     pointer-events: none;
   }
 
   html.dark body::before {
-    background: #151414;
+    background: #171a17;
   }
 }
 

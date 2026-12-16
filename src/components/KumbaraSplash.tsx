@@ -99,18 +99,18 @@ export function KumbaraResmi() {
           textAnchor="middle"
           fontSize="48"
           fontWeight="800"
-          fill="#2d2c2b"
+          fill="#2e3c30"
         >
           %0
         </text>
 
         {/* delik, göz, burun */}
-        <rect x="93" y="88" width="50" height="9" rx="4.5" fill="#2d2c2b" />
-        <circle cx="170" cy="120" r="7" fill="#2d2c2b" />
+        <rect x="93" y="88" width="50" height="9" rx="4.5" fill="#2e3c30" />
+        <circle cx="170" cy="120" r="7" fill="#2e3c30" />
         <circle cx="172.5" cy="117.5" r="2.4" fill="white" />
-        <rect x="190" y="136" width="36" height="42" rx="17" fill="#ffb3ab" stroke="white" strokeWidth="5" />
-        <ellipse cx="202" cy="157" rx="3.6" ry="6" fill="#a3261d" />
-        <ellipse cx="215" cy="157" rx="3.6" ry="6" fill="#a3261d" />
+        <rect x="190" y="136" width="36" height="42" rx="17" fill="#cbdacb" stroke="white" strokeWidth="5" />
+        <ellipse cx="202" cy="157" rx="3.6" ry="6" fill="#415945" />
+        <ellipse cx="215" cy="157" rx="3.6" ry="6" fill="#415945" />
       </g>
 
       <g clipPath="url(#kumbara-delik-ustu)">

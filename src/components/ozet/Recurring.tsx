@@ -28,7 +28,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
   return (
     <section aria-labelledby="onay-baslik" className="mt-5">
       <h2 id="onay-baslik" className="mb-2 flex items-center gap-2 px-1 text-sm font-semibold">
-        <BellRing className="size-4 text-amber-600 dark:text-amber-400" />
+        <BellRing className="size-4 text-marka-600 dark:text-marka-300" />
         Onay bekleyenler ({due.length})
       </h2>
       <ul className="space-y-2">
@@ -38,7 +38,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
           return (
             <li
               key={`${o.rule.id}-${o.month}`}
-              className="rounded-2xl bg-white p-3 ring-1 ring-amber-400/60 dark:bg-zinc-900 dark:ring-amber-500/40"
+              className="rounded-3xl bg-white p-3 dark:bg-zinc-900"
             >
               <div className="flex items-center gap-3">
                 <span
