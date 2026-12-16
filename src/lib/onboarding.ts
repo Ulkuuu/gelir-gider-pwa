@@ -80,18 +80,16 @@ function buildImport(answers: Answers, today: string) {
   return { transactions, recurring, goals };
 }
 
-/** Cevapları kaydeder ve soruların bir daha çıkmamasını sağlar. null = kullanıcı geçti. */
-export async function finishOnboarding(answers: Answers | null): Promise<boolean> {
+/** Cevapları kaydeder ve soruların bir daha çıkmamasını sağlar. */
+export async function finishOnboarding(answers: Answers): Promise<boolean> {
   const supabase = getSupabase();
-  if (answers) {
-    const saved = await mutate(() =>
-      supabase.rpc("import_local_data", { p_data: buildImport(answers, todayISO()) }),
-    );
-    if (!saved) return false;
-  }
+  const saved = await mutate(() =>
+    supabase.rpc("import_local_data", { p_data: buildImport(answers, todayISO()) }),
+  );
+  if (!saved) return false;
   const ok = await mutate(() =>
     supabase.auth.updateUser({
-      data: { tanisma: { bitti: true, kategoriler: answers?.favorites ?? [] } },
+      data: { tanisma: { bitti: true, kategoriler: answers.favorites } },
     }),
   );
   if (ok) refreshAll();

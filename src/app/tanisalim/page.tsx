@@ -14,6 +14,7 @@ import {
   Tv,
   type LucideIcon,
 } from "lucide-react";
+import KumbaraSplash from "@/components/KumbaraSplash";
 import { CATEGORIES } from "@/lib/categories";
 import { formatTL, parseAmount, sanitizeAmountInput } from "@/lib/format";
 import { finishOnboarding, type Answers, type MonthlyItem } from "@/lib/onboarding";
@@ -96,24 +97,28 @@ function AmountAndDay({
 
 const STEPS = [
   { emoji: "💰", title: "Aylık gelirin ne?", text: "Yaklaşık yazman yeterli." },
-  { emoji: "🏠", title: "Sabit giderlerin neler?", text: "Sende olanlara dokun. Hiçbiri yoksa devam et." },
+  { emoji: "🏠", title: "Sabit giderlerin neler?", text: "Sende olanlara dokun. Hiçbiri yoksa en alttakini seç." },
   { emoji: "🛍️", title: "En çok neye para harcarsın?", text: "Birden fazla seçebilirsin. Bunlar “Ekle” derken en başta çıkar." },
   { emoji: "🐷", title: "Ayda ne kadar biriktirmek istersin?", text: "Seçersen sana bir yıllık birikim hedefi açarım." },
 ];
 
 export default function TanisalimPage() {
   const router = useRouter();
+  const [splash, setSplash] = useState(true);
   const [step, setStep] = useState(0);
   const [busy, setBusy] = useState(false);
   const [incomeType, setIncomeType] = useState<IncomeType | null>(null);
   const [income, setIncome] = useState({ amount: "", day: 1 });
   const [fixed, setFixed] = useState<Record<string, { amount: string; day: number }>>({});
+  const [noFixed, setNoFixed] = useState(false);
   const [favorites, setFavorites] = useState<CategoryId[]>([]);
   const [saving, setSaving] = useState<number | "yok" | null>(null);
 
   const canContinue = [
     incomeType === "Gelirim yok" || (incomeType !== null && parseAmount(income.amount) !== null),
-    Object.values(fixed).every((f) => parseAmount(f.amount) !== null),
+    noFixed ||
+      (Object.keys(fixed).length > 0 &&
+        Object.values(fixed).every((f) => parseAmount(f.amount) !== null)),
     favorites.length > 0,
     saving !== null,
   ][step];
@@ -147,7 +152,7 @@ export default function TanisalimPage() {
     return { items, favorites, monthlySaving: typeof saving === "number" ? saving : null };
   }
 
-  async function finish(result: Answers | null) {
+  async function finish(result: Answers) {
     if (busy) return;
     setBusy(true);
     if (await finishOnboarding(result)) router.replace("/");
@@ -165,6 +170,7 @@ export default function TanisalimPage() {
   }
 
   function toggleFixed(id: string) {
+    setNoFixed(false);
     setFixed((current) => {
       if (!(id in current)) return { ...current, [id]: { amount: "", day: 1 } };
       const rest = { ...current };
@@ -172,6 +178,8 @@ export default function TanisalimPage() {
       return rest;
     });
   }
+
+  if (splash) return <KumbaraSplash onStart={() => setSplash(false)} />;
 
   const { emoji, title, text } = STEPS[step];
 
@@ -201,14 +209,7 @@ export default function TanisalimPage() {
             />
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => finish(null)}
-          disabled={busy}
-          className="h-11 px-2 text-sm font-medium text-zinc-500 dark:text-zinc-400"
-        >
-          Geç
-        </button>
+        <span className="size-11" />
       </div>
 
       <div className="mt-4 rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500 p-6 text-center text-white shadow-lg shadow-fuchsia-600/25">
@@ -250,7 +251,7 @@ export default function TanisalimPage() {
         )}
 
         {step === 1 &&
-          FIXED.map(({ id, label, icon: Icon }) => {
+          [...FIXED.map(({ id, label, icon: Icon }) => {
             const value = fixed[id];
             return (
               <div key={id} className="rounded-2xl bg-white shadow-sm dark:bg-zinc-900">
@@ -278,7 +279,21 @@ export default function TanisalimPage() {
                 )}
               </div>
             );
-          })}
+          }),
+          <button
+            key="yok"
+            type="button"
+            aria-pressed={noFixed}
+            onClick={() => {
+              setFixed({});
+              setNoFixed(true);
+            }}
+            className={choiceClass(noFixed)}
+          >
+            <span className="flex-1">Sabit giderim yok</span>
+            {noFixed && <Check className="size-5" />}
+          </button>,
+          ]}
 
         {step === 2 &&
           CATEGORIES.filter((c) => c.type === "gider").map((c) => {

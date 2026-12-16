@@ -94,9 +94,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // Tanışma soruları: hesabı ilk kez Özet'e gelen kullanıcıya bir kere sorulur.
+  // Tanışma soruları zorunludur: cevaplanana kadar uygulamanın her sekmesi oraya yönlendirir.
   useEffect(() => {
-    if (!isSupabaseConfigured || pathname !== "/") return;
+    if (!isSupabaseConfigured || BARE_PATHS.includes(pathname)) return;
     let cancelled = false;
     void needsOnboarding().then((needed) => {
       if (needed && !cancelled) router.replace("/tanisalim");
