@@ -31,7 +31,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Açık temaya geç" : "Karanlık temaya geç"}
-      className="grid size-11 place-items-center rounded-full bg-white text-zinc-600 shadow-sm dark:bg-zinc-900 dark:text-zinc-300"
+      className="grid size-11 place-items-center rounded-full bg-white/10 text-white"
     >
       {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
     </button>

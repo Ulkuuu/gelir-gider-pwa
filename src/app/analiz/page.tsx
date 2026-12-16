@@ -53,7 +53,7 @@ export default function AnalizPage() {
             onClick={() => setTab(id)}
             className={`h-10 rounded-xl text-[13px] font-semibold transition-colors ${
               tab === id
-                ? "bg-white text-violet-700 shadow-sm dark:bg-zinc-700 dark:text-violet-300"
+                ? "bg-white text-marka-700 shadow-sm dark:bg-zinc-700 dark:text-marka-300"
                 : "text-zinc-500 dark:text-zinc-400"
             }`}
           >

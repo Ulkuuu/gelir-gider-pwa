@@ -77,7 +77,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
                 <button
                   type="button"
                   onClick={() => handle(o, "onayla")}
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 text-sm font-semibold text-white"
+                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-marka-600 text-sm font-semibold text-white"
                 >
                   <Check className="size-[18px]" />
                   Onayla

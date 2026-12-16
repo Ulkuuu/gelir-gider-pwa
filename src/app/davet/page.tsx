@@ -68,7 +68,7 @@ function Invite({ code }: { code: string }) {
 
   return (
     <div className="rounded-3xl bg-white p-8 text-center shadow-sm dark:bg-zinc-900">
-      <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+      <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-marka-100 text-marka-700 dark:bg-marka-500/15 dark:text-marka-300">
         <Users className="size-8" />
       </span>
       <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
@@ -80,7 +80,7 @@ function Invite({ code }: { code: string }) {
         {preview.is_member ? (
           <Link
             href={`/gruplar/detay?id=${preview.id}`}
-            className="flex h-13 items-center justify-center rounded-2xl bg-violet-600 text-base font-semibold text-white"
+            className="flex h-13 items-center justify-center rounded-2xl bg-marka-600 text-base font-semibold text-white"
           >
             Gruba git
           </Link>
@@ -89,7 +89,7 @@ function Invite({ code }: { code: string }) {
             type="button"
             disabled={busy}
             onClick={join}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 text-base font-semibold text-white disabled:opacity-60"
+            className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-marka-600 text-base font-semibold text-white disabled:opacity-60"
           >
             {busy && <Loader2 className="size-5 animate-spin" />}
             Gruba katıl

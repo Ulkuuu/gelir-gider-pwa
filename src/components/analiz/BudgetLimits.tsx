@@ -114,7 +114,7 @@ export function BudgetLimits({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 text-sm font-semibold text-white"
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-marka-600 text-sm font-semibold text-white"
           >
             <SlidersHorizontal className="size-[18px]" />
             Limit belirle

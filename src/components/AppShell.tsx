@@ -48,7 +48,7 @@ function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: stri
       href={href}
       aria-current={active ? "page" : undefined}
       className={`flex h-14 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors active:opacity-60 ${
-        active ? "text-violet-600 dark:text-violet-400" : "text-zinc-400 dark:text-zinc-500"
+        active ? "text-marka-600 dark:text-marka-400" : "text-zinc-400 dark:text-zinc-500"
       }`}
     >
       <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} />
@@ -175,7 +175,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {toast.action && (
               <button
                 type="button"
-                className="h-11 shrink-0 font-semibold text-violet-400 dark:text-violet-600"
+                className="h-11 shrink-0 font-semibold text-marka-400 dark:text-marka-600"
                 onClick={() => {
                   toast.action?.run();
                   clearTimeout(timer.current);
@@ -203,7 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setAdding("gider")}
               aria-label="Yeni işlem ekle"
-              className="mx-auto -mt-6 grid size-14 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-fuchsia-600/30 ring-4 ring-zinc-50 transition active:scale-95 dark:ring-zinc-950"
+              className="mx-auto -mt-6 grid size-14 place-items-center rounded-full bg-marka-600 text-white shadow-lg shadow-marka-600/30 ring-4 ring-zinc-50 transition active:scale-95 dark:ring-zinc-950"
             >
               <Plus className="size-7" />
             </button>

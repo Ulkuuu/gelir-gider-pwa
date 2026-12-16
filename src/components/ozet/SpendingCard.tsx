@@ -87,11 +87,11 @@ export function SpendingCard({
             vectorEffect="non-scaling-stroke"
           />
         )}
-        <path d={`${path(line)}L${((drawnDays / span) * 100).toFixed(2)} 40L0 40Z`} className="fill-violet-600/10" />
+        <path d={`${path(line)}L${((drawnDays / span) * 100).toFixed(2)} 40L0 40Z`} className="fill-marka-600/10" />
         <path
           d={path(line)}
           fill="none"
-          className="stroke-violet-600 dark:stroke-violet-400"
+          className="stroke-marka-600 dark:stroke-marka-400"
           strokeWidth="2.25"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -101,7 +101,7 @@ export function SpendingCard({
       {lastLine && (
         <div className="mt-2 flex gap-4 text-[11px] text-zinc-500 dark:text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="h-0.5 w-4 rounded-full bg-violet-600 dark:bg-violet-400" />
+            <span className="h-0.5 w-4 rounded-full bg-marka-600 dark:bg-marka-400" />
             Bu ay
           </span>
           <span className="flex items-center gap-1.5">

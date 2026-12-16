@@ -35,7 +35,7 @@ export function DatePicker({ value, onChange }: { value: string; onChange: (iso:
   const chip = (active: boolean) =>
     `flex h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium transition-colors ${
       active
-        ? "bg-violet-600 text-white"
+        ? "bg-marka-600 text-white"
         : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
     }`;
   const custom = value !== today && value !== yesterday;
@@ -103,9 +103,9 @@ export function DatePicker({ value, onChange }: { value: string; onChange: (iso:
                   aria-pressed={selected}
                   className={`h-10 rounded-xl text-sm tabular-nums transition-colors disabled:opacity-25 ${
                     selected
-                      ? "bg-violet-600 font-semibold text-white"
+                      ? "bg-marka-600 font-semibold text-white"
                       : iso === today
-                        ? "font-semibold text-violet-600 dark:text-violet-400"
+                        ? "font-semibold text-marka-600 dark:text-marka-400"
                         : "active:bg-zinc-200 dark:active:bg-zinc-700"
                   }`}
                 >

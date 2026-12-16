@@ -9,9 +9,9 @@ import { formatTL } from "@/lib/format";
 import { createGroup, extractInviteCode, useGroups } from "@/lib/groups";
 
 const inputClass =
-  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-800";
+  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-800";
 const primaryClass =
-  "h-12 w-full rounded-xl bg-violet-600 text-sm font-semibold text-white disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600";
+  "h-12 w-full rounded-xl bg-marka-600 text-sm font-semibold text-white disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600";
 const secondaryClass = "h-12 rounded-xl bg-zinc-100 text-sm font-semibold dark:bg-zinc-800";
 
 function NewGroupForm({ onCancel }: { onCancel: () => void }) {
@@ -119,7 +119,7 @@ export default function GruplarPage() {
               href={`/gruplar/detay?id=${g.id}`}
               className="flex min-h-16 items-center gap-3 rounded-2xl bg-white px-4 active:scale-[0.99] dark:bg-zinc-900"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-marka-100 text-marka-700 dark:bg-marka-500/15 dark:text-marka-300">
                 <Users className="size-5" />
               </span>
               <span className="min-w-0 flex-1">

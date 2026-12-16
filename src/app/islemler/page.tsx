@@ -4,12 +4,11 @@ import { useState } from "react";
 import { Download, Search, X } from "lucide-react";
 import { MonthSelect } from "@/components/MonthSelect";
 import { PageHeader } from "@/components/PageHeader";
-import { SwipeableTransactionRow } from "@/components/TransactionRow";
+import { TransactionFeed } from "@/components/TransactionFeed";
 import { getCategory } from "@/lib/categories";
 import { downloadCSV, transactionsToCSV } from "@/lib/export";
-import { currentMonth, formatDate, formatTL } from "@/lib/format";
+import { currentMonth, formatTL } from "@/lib/format";
 import { sortTransactions, useTransactions } from "@/lib/store";
-import type { Transaction } from "@/lib/types";
 
 const normalize = (s: string) => s.toLocaleLowerCase("tr-TR");
 
@@ -41,14 +40,9 @@ export default function IslemlerPage() {
   );
   let income = 0;
   let expense = 0;
-  const days = new Map<string, { net: number; items: Transaction[] }>();
   for (const t of visible) {
     if (t.type === "gelir") income += t.amount;
     else expense += t.amount;
-    const day = days.get(t.date) ?? { net: 0, items: [] };
-    day.net += t.type === "gelir" ? t.amount : -t.amount;
-    day.items.push(t);
-    days.set(t.date, day);
   }
 
   return (
@@ -71,7 +65,7 @@ export default function IslemlerPage() {
               transactionsToCSV(inMonth),
             )
           }
-          className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-violet-600 transition active:scale-95 disabled:text-zinc-300 dark:bg-zinc-900 dark:text-violet-400 dark:disabled:text-zinc-700"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-marka-600 transition active:scale-95 disabled:text-zinc-300 dark:bg-zinc-900 dark:text-marka-400 dark:disabled:text-zinc-700"
         >
           <Download className="size-5" />
         </button>
@@ -86,7 +80,7 @@ export default function IslemlerPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Açıklama veya kategori ara"
             aria-label="İşlemlerde ara"
-            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900"
+            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-900"
           />
           {query && (
             <button
@@ -110,30 +104,7 @@ export default function IslemlerPage() {
       </div>
 
       {visible.length > 0 ? (
-        <div className="space-y-4">
-          {[...days].map(([date, { net, items }]) => (
-            <section key={date}>
-              <div className="mb-1.5 flex items-baseline justify-between px-1">
-                <h2 className="text-[13px] font-semibold">{formatDate(date)}</h2>
-                <span
-                  className={`text-xs font-medium tabular-nums ${
-                    net > 0
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-zinc-500 dark:text-zinc-400"
-                  }`}
-                >
-                  {net > 0 && "+"}
-                  {formatTL(net)}
-                </span>
-              </div>
-              <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
-                {items.map((t) => (
-                  <SwipeableTransactionRow key={t.id} t={t} showDate={false} />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <TransactionFeed transactions={visible} swipeable totals={q === ""} />
       ) : (
         <div className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           <p>{q ? `“${query.trim()}” için sonuç bulunamadı.` : "Bu dönemde işlem yok."}</p>
@@ -141,7 +112,7 @@ export default function IslemlerPage() {
             <button
               type="button"
               onClick={() => setMonth("tumu")}
-              className="mt-2 h-11 font-medium text-violet-600 dark:text-violet-400"
+              className="mt-2 h-11 font-medium text-marka-600 dark:text-marka-400"
             >
               Tüm aylarda göster
             </button>

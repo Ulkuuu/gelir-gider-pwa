@@ -138,7 +138,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
     <div className="space-y-6">
       <section
         aria-labelledby="borc-baslik"
-        className="rounded-3xl bg-gradient-to-br from-pink-500 to-purple-600 p-5 text-white shadow-lg shadow-pink-600/20"
+        className="rounded-3xl bg-lacivert p-5 text-white dark:bg-zinc-900"
       >
         <h2 id="borc-baslik" className="flex items-center gap-2 text-sm font-semibold">
           <HandCoins className="size-5" />
@@ -183,7 +183,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="flex h-11 items-center gap-1 text-sm font-medium text-violet-600 dark:text-violet-400"
+            className="flex h-11 items-center gap-1 text-sm font-medium text-marka-600 dark:text-marka-400"
           >
             <Plus className="size-[18px]" />
             Harcama ekle
@@ -234,7 +234,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
             return (
               <li key={m.id} className="flex min-h-12 items-center justify-between gap-3 text-sm">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-100 text-xs font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-marka-100 text-xs font-semibold text-marka-700 dark:bg-marka-500/15 dark:text-marka-300">
                     {(m.full_name?.trim() || "?").charAt(0).toLocaleUpperCase("tr-TR")}
                   </span>
                   <span className="truncate font-medium">{nameOf(m.id)}</span>

@@ -15,7 +15,7 @@ function RowContent({ t, showDate = true }: { t: Transaction; showDate?: boolean
   const Icon = category.icon;
   return (
     <>
-      <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${category.badge}`}>
+      <span className={`grid size-10 shrink-0 place-items-center rounded-full ${category.badge}`}>
         <Icon className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
@@ -40,10 +40,10 @@ function RowContent({ t, showDate = true }: { t: Transaction; showDate?: boolean
 }
 
 /** Silinemeyen, sade satır (Özet ekranı için). */
-export function TransactionRow({ t }: { t: Transaction }) {
+export function TransactionRow({ t, showDate = true }: { t: Transaction; showDate?: boolean }) {
   return (
     <li className="flex min-h-16 items-center gap-3 px-3">
-      <RowContent t={t} />
+      <RowContent t={t} showDate={showDate} />
     </li>
   );
 }

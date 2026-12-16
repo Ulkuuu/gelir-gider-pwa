@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { LocalImportCard } from "@/components/ozet/LocalImportCard";
-import { QuickActions } from "@/components/ozet/QuickActions";
+import { OzetHero } from "@/components/ozet/OzetHero";
 import { SpendingCard } from "@/components/ozet/SpendingCard";
 import { RecurringDue, RecurringList } from "@/components/ozet/Recurring";
 import { SavingsGoals } from "@/components/ozet/SavingsGoals";
-import { PageHeader } from "@/components/PageHeader";
-import { TransactionRow } from "@/components/TransactionRow";
-import { formatMonth, formatTL } from "@/lib/format";
+import { TransactionFeed } from "@/components/TransactionFeed";
+import { formatMonth } from "@/lib/format";
 import {
   sortTransactions,
   useRecurringRules,
@@ -27,8 +25,8 @@ export default function OzetPage() {
   if (!transactions || !rules || !goals || !today) {
     return (
       <>
-        <PageHeader title="Özet" actions />
-        <div className="h-36 animate-pulse rounded-3xl bg-zinc-200 dark:bg-zinc-900" />
+        <OzetHero />
+        <div className="mt-5 h-36 animate-pulse rounded-3xl bg-zinc-200 dark:bg-zinc-900" />
       </>
     );
   }
@@ -48,36 +46,11 @@ export default function OzetPage() {
 
   return (
     <>
-      <PageHeader title="Özet" subtitle={formatMonth(month)} actions />
+      <OzetHero month={formatMonth(month)} totals={{ balance, income, expense }} />
 
-      <LocalImportCard />
-
-      <section className="rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3.5 text-white">
-        <p className="text-xs text-white/80">Toplam bakiye</p>
-        <p className="break-words text-2xl font-bold tracking-tight tabular-nums">
-          {formatTL(balance)}
-        </p>
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
-          {[
-            { label: "Bu ay gelir", amount: income, icon: ArrowDownLeft, color: "bg-emerald-400 text-emerald-950" },
-            { label: "Bu ay gider", amount: expense, icon: ArrowUpRight, color: "bg-rose-300 text-rose-950" },
-          ].map(({ label, amount, icon: Icon, color }) => (
-            <div key={label} className="min-w-0 rounded-xl bg-white/15 px-2.5 py-2">
-              <p className="flex items-center gap-1.5 text-[11px] text-white/85">
-                <span className={`grid size-5 shrink-0 place-items-center rounded-full ${color}`}>
-                  <Icon className="size-3.5" strokeWidth={2.5} />
-                </span>
-                {label}
-              </p>
-              <p className="mt-0.5 break-words text-sm font-semibold tabular-nums">
-                {formatTL(amount)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <QuickActions />
+      <div className="mt-4 empty:hidden">
+        <LocalImportCard />
+      </div>
 
       <RecurringDue rules={rules} today={today} />
 
@@ -87,17 +60,13 @@ export default function OzetPage() {
         <h2 className="text-[17px] font-semibold">Son işlemler</h2>
         <Link
           href="/islemler"
-          className="flex h-11 items-center text-sm font-medium text-violet-600 dark:text-violet-400"
+          className="flex h-11 items-center text-sm font-medium text-marka-600 dark:text-marka-400"
         >
           Tümü
         </Link>
       </div>
       {recent.length > 0 ? (
-        <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
-          {recent.map((t) => (
-            <TransactionRow key={t.id} t={t} />
-          ))}
-        </ul>
+        <TransactionFeed transactions={recent} totals={false} />
       ) : (
         <p className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           Henüz işlem yok. Alttaki + ile ilkini ekle.

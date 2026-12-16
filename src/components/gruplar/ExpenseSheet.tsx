@@ -10,7 +10,7 @@ import { addSharedExpense } from "@/lib/groups";
 import type { GroupDetail } from "@/lib/types";
 
 const inputClass =
-  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-800";
+  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-800";
 const labelClass = "mb-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400";
 
 type Mode = "esit" | "ozel";
@@ -201,7 +201,7 @@ export function ExpenseSheet({
                         <span
                           className={`grid size-6 shrink-0 place-items-center rounded-lg ${
                             checked
-                              ? "bg-violet-600 text-white"
+                              ? "bg-marka-600 text-white"
                               : "bg-white ring-1 ring-zinc-300 dark:bg-zinc-900 dark:ring-zinc-600"
                           }`}
                         >
@@ -246,7 +246,7 @@ export function ExpenseSheet({
           <button
             type="submit"
             disabled={problem !== "" || saving}
-            className="h-13 w-full rounded-2xl bg-violet-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-13 w-full rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             {saving ? "Kaydediliyor…" : problem || "Kaydet"}
           </button>

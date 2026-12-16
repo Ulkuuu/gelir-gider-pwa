@@ -37,10 +37,10 @@ const SAVINGS = [100000, 250000, 500000, 1000000];
 const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 
 const inputClass =
-  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base tabular-nums outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-800";
+  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base tabular-nums outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-800";
 const choiceClass = (active: boolean) =>
   `flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 text-left text-[15px] font-medium shadow-sm transition active:scale-[0.99] ${
-    active ? "bg-violet-600 text-white" : "bg-white dark:bg-zinc-900"
+    active ? "bg-marka-600 text-white" : "bg-white dark:bg-zinc-900"
   }`;
 
 function AmountAndDay({
@@ -204,7 +204,7 @@ export default function TanisalimPage() {
             <span
               key={s.title}
               className={`h-2 rounded-full transition-all ${
-                i === step ? "w-7 bg-violet-600" : i < step ? "w-2 bg-violet-400" : "w-2 bg-zinc-200 dark:bg-zinc-800"
+                i === step ? "w-7 bg-marka-600" : i < step ? "w-2 bg-marka-400" : "w-2 bg-zinc-200 dark:bg-zinc-800"
               }`}
             />
           ))}
@@ -212,7 +212,7 @@ export default function TanisalimPage() {
         <span className="size-11" />
       </div>
 
-      <div className="mt-4 rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500 p-6 text-center text-white shadow-lg shadow-fuchsia-600/25">
+      <div className="mt-4 rounded-3xl bg-gradient-to-br from-lacivert to-lacivert-acik p-6 text-center text-white shadow-lg shadow-black/10">
         <div className="text-5xl" aria-hidden>
           {emoji}
         </div>
@@ -351,7 +351,7 @@ export default function TanisalimPage() {
           type="button"
           onClick={next}
           disabled={!canContinue || busy}
-          className="h-13 w-full rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:from-zinc-200 disabled:to-zinc-200 disabled:text-zinc-400 dark:disabled:from-zinc-800 dark:disabled:to-zinc-800 dark:disabled:text-zinc-600"
+          className="h-13 w-full rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
         >
           {busy ? "Kaydediliyor…" : step < STEPS.length - 1 ? "Devam et" : "Bitir"}
         </button>
