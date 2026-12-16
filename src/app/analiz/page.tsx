@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChartPie } from "lucide-react";
 import { BudgetLimits } from "@/components/analiz/BudgetLimits";
 import { CategoryDistribution } from "@/components/analiz/CategoryDistribution";
 import { MonthComparison } from "@/components/analiz/MonthComparison";
@@ -34,16 +35,26 @@ export default function AnalizPage() {
 
   return (
     <>
-      <PageHeader title="Analiz" />
+      <PageHeader
+        title="Analiz"
+        info={{
+          icon: ChartPie,
+          text: "Paranın nereye gittiğini burada görürsün. Önce aşağıdan hangi aya bakacağını seç.",
+          gradient: "from-amber-500 to-orange-600",
+        }}
+      />
       <MonthSelect transactions={transactions} value={selected} onChange={setMonth} />
 
       <div className="mt-5 space-y-7">
         <CategoryDistribution transactions={inScope} />
 
         <section aria-labelledby="kiyas-baslik">
-          <h2 id="kiyas-baslik" className="mb-2 px-1 text-lg font-semibold">
+          <h2 id="kiyas-baslik" className="px-1 text-lg font-semibold">
             Geçen Ay Kıyaslaması
           </h2>
+          <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
+            Geçen aya göre daha çok mu harcadın, daha az mı? Kırmızı arttı, yeşil azaldı demek.
+          </p>
           {selected === "tumu" ? (
             needsMonth
           ) : (
@@ -52,9 +63,12 @@ export default function AnalizPage() {
         </section>
 
         <section aria-labelledby="butce-baslik">
-          <h2 id="butce-baslik" className="mb-2 px-1 text-lg font-semibold">
+          <h2 id="butce-baslik" className="px-1 text-lg font-semibold">
             Aylık Bütçe Limitleri
           </h2>
+          <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
+            Kendine harcama sınırı koy. 🟢 rahatsın · 🟡 sınıra yaklaştın · 🔴 sınırı aştın
+          </p>
           {selected === "tumu" ? (
             needsMonth
           ) : (

@@ -47,7 +47,7 @@ body {
     inset: 0 0 auto;
     z-index: 30;
     height: env(safe-area-inset-top);
-    background: #2563eb;
+    background: #7c3aed;
     pointer-events: none;
   }
 

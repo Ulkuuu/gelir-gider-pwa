@@ -33,7 +33,7 @@ function errorMessage(code: string | undefined, fallback: string): string {
 }
 
 const inputClass =
-  "h-13 w-full rounded-2xl bg-white px-4 text-base shadow-sm outline-none focus:ring-2 focus:ring-blue-600 dark:bg-zinc-900";
+  "h-13 w-full rounded-2xl bg-white px-4 text-base shadow-sm outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900";
 
 function AuthForm() {
   const searchParams = useSearchParams();
@@ -180,7 +180,7 @@ function AuthForm() {
         <button
           type="submit"
           disabled={busy}
-          className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
+          className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
         >
           {busy && <Loader2 className="size-5 animate-spin" />}
           {mode === "giris" ? "Giriş Yap" : "Kayıt Ol"}
@@ -194,7 +194,7 @@ export default function GirisPage() {
   return (
     <div className="flex min-h-[calc(100dvh-4rem)] flex-col justify-center py-8">
       <div className="mb-8 text-center">
-        <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-lg shadow-blue-600/20">
+        <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-violet-600 to-violet-700 text-white shadow-lg shadow-violet-600/20">
           <Wallet className="size-8" />
         </span>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">Gelir-Gider Takip</h1>

@@ -9,9 +9,9 @@ import { formatTL } from "@/lib/format";
 import { createGroup, extractInviteCode, useGroups } from "@/lib/groups";
 
 const inputClass =
-  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-blue-600 dark:bg-zinc-800";
+  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-800";
 const primaryClass =
-  "h-12 w-full rounded-xl bg-blue-600 text-sm font-semibold text-white disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600";
+  "h-12 w-full rounded-xl bg-violet-600 text-sm font-semibold text-white disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600";
 const secondaryClass = "h-12 rounded-xl bg-zinc-100 text-sm font-semibold dark:bg-zinc-800";
 
 function NewGroupForm({ onCancel }: { onCancel: () => void }) {
@@ -101,7 +101,14 @@ export default function GruplarPage() {
 
   return (
     <>
-      <PageHeader title="Gruplar" />
+      <PageHeader
+        title="Gruplar"
+        info={{
+          icon: Users,
+          text: "Arkadaşlarınla ortak harcadığınız parayı yazın, kimin kime ne kadar vereceğini uygulama hesaplasın.",
+          gradient: "from-pink-500 to-purple-600",
+        }}
+      />
 
       {error && (
         <p role="alert" className="mb-3 px-1 text-sm text-red-600 dark:text-red-400">
@@ -119,7 +126,7 @@ export default function GruplarPage() {
               href={`/gruplar/detay?id=${g.id}`}
               className="flex min-h-16 items-center gap-3 rounded-3xl bg-white px-4 shadow-sm active:scale-[0.99] dark:bg-zinc-900"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                 <Users className="size-5" />
               </span>
               <span className="min-w-0 flex-1">

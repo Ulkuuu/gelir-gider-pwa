@@ -8,7 +8,7 @@ import { addDeposit, addSavingsGoal, removeDeposit, removeSavingsGoal } from "@/
 import type { SavingsGoal } from "@/lib/types";
 
 const inputClass =
-  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-blue-600 dark:bg-zinc-800";
+  "h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-800";
 
 function Sheet({
   title,
@@ -79,7 +79,7 @@ function Sheet({
           <button
             type="submit"
             disabled={disabled || busy}
-            className="h-13 w-full rounded-2xl bg-blue-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-13 w-full rounded-2xl bg-violet-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             {submitLabel}
           </button>
@@ -212,15 +212,20 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
 
   return (
     <section aria-labelledby="kumbara-baslik" className="mt-6">
-      <div className="mb-2 flex items-center justify-between px-1">
-        <h2 id="kumbara-baslik" className="text-lg font-semibold">
-          Birikim Hedefleri
-        </h2>
+      <div className="mb-2 flex items-center justify-between gap-2 px-1">
+        <div className="min-w-0">
+          <h2 id="kumbara-baslik" className="text-lg font-semibold">
+            Birikim Hedefleri
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Bir şey için biriktirdiğin para. Bakiyenden düşmez.
+          </p>
+        </div>
         {goals.length > 0 && (
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="flex h-11 items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400"
+            className="flex h-11 shrink-0 items-center gap-1 text-sm font-medium text-violet-600 dark:text-violet-400"
           >
             <Plus className="size-[18px]" />
             Yeni hedef
@@ -242,7 +247,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
                 className="rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                     {done ? <PartyPopper className="size-5" /> : <PiggyBank className="size-5" />}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -279,7 +284,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
                 >
                   <div
                     className={`h-full rounded-full transition-[width] duration-300 ${
-                      done ? "bg-emerald-500" : "bg-blue-600"
+                      done ? "bg-emerald-500" : "bg-violet-600"
                     }`}
                     style={{ width: `${Math.min((saved * 100) / goal.target, 100)}%` }}
                   />
@@ -313,7 +318,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-sm font-semibold text-white"
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 text-sm font-semibold text-white"
           >
             <PiggyBank className="size-5" />
             Hedef oluştur

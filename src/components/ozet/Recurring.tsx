@@ -32,10 +32,13 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
 
   return (
     <section aria-labelledby="onay-baslik" className="mb-4">
-      <h2 id="onay-baslik" className="mb-2 flex items-center gap-2 px-1 text-sm font-semibold">
+      <h2 id="onay-baslik" className="flex items-center gap-2 px-1 text-sm font-semibold">
         <BellRing className="size-4 text-amber-600 dark:text-amber-400" />
         Onay bekleyenler ({due.length})
       </h2>
+      <p className="mt-0.5 mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
+        Günü gelen ödemelerin. Gerçekleştiyse “Onayla”, bu ay olmadıysa “Bu ay atla”.
+      </p>
       <ul className="space-y-2">
         {due.map((o) => {
           const category = getCategory(o.rule.category);
@@ -77,7 +80,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
                 <button
                   type="button"
                   onClick={() => handle(o, "onayla")}
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 text-sm font-semibold text-white"
+                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 text-sm font-semibold text-white"
                 >
                   <Check className="size-[18px]" />
                   Onayla
@@ -108,9 +111,12 @@ export function RecurringList({ rules, today }: { rules: RecurringRule[]; today:
 
   return (
     <section aria-labelledby="tekrar-baslik" className="mt-6">
-      <h2 id="tekrar-baslik" className="mb-2 px-1 text-lg font-semibold">
+      <h2 id="tekrar-baslik" className="px-1 text-lg font-semibold">
         Tekrarlayan İşlemler
       </h2>
+      <p className="mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
+        Kira, maaş, abonelik gibi her ay olanlar. Günü gelince sana sorarız.
+      </p>
       <ul className="divide-y divide-zinc-100 rounded-3xl bg-white shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
         {rules.map((rule) => (
           <li key={rule.id} className="flex min-h-16 items-center gap-3 pl-3 pr-1">

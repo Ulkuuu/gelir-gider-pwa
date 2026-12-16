@@ -24,10 +24,10 @@ export function useToast() {
 const BARE_PATHS = ["/giris", "/kurulum", "/davet"];
 
 const TABS = [
-  { href: "/", label: "Özet", icon: House },
-  { href: "/islemler", label: "İşlemler", icon: List },
-  { href: "/analiz", label: "Analiz", icon: ChartPie },
-  { href: "/gruplar", label: "Gruplar", icon: Users },
+  { href: "/", label: "Özet", icon: House, active: "text-violet-700 dark:text-violet-300", pill: "bg-violet-100 dark:bg-violet-500/20" },
+  { href: "/islemler", label: "İşlemler", icon: List, active: "text-emerald-700 dark:text-emerald-300", pill: "bg-emerald-100 dark:bg-emerald-500/20" },
+  { href: "/analiz", label: "Analiz", icon: ChartPie, active: "text-orange-700 dark:text-orange-300", pill: "bg-orange-100 dark:bg-orange-500/20" },
+  { href: "/gruplar", label: "Gruplar", icon: Users, active: "text-pink-700 dark:text-pink-300", pill: "bg-pink-100 dark:bg-pink-500/20" },
 ];
 
 function LoadErrorBanner() {
@@ -126,13 +126,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {toast && (
           <div
             role="status"
-            className="pointer-events-auto absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 right-24 flex min-h-12 animate-fade-in items-center justify-between gap-3 rounded-2xl bg-zinc-900 px-4 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900"
+            className="pointer-events-auto absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 right-36 flex min-h-12 animate-fade-in items-center justify-between gap-3 rounded-2xl bg-zinc-900 px-4 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900"
           >
             <span>{toast.message}</span>
             {toast.action && (
               <button
                 type="button"
-                className="h-11 shrink-0 font-semibold text-blue-400 dark:text-blue-600"
+                className="h-11 shrink-0 font-semibold text-violet-400 dark:text-violet-600"
                 onClick={() => {
                   toast.action?.run();
                   clearTimeout(timer.current);
@@ -151,16 +151,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           hidden={pathname.startsWith("/gruplar/")}
           onClick={() => setAdding(true)}
           aria-label="Yeni işlem ekle"
-          className="pointer-events-auto absolute right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] grid [&[hidden]]:hidden size-14 place-items-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-600/30 transition active:scale-95"
+          className="pointer-events-auto absolute right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] flex [&[hidden]]:hidden h-14 items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 pl-4 pr-5 text-base font-semibold text-white shadow-lg shadow-fuchsia-600/30 transition active:scale-95"
         >
-          <Plus className="size-7" />
+          <Plus className="size-6" />
+          Ekle
         </button>
 
         <nav
           aria-label="Ana menü"
           className="pointer-events-auto grid grid-cols-4 border-t border-zinc-200 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/90"
         >
-          {TABS.map(({ href, label, icon: Icon }) => {
+          {TABS.map(({ href, label, icon: Icon, active: activeText, pill }) => {
             const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
             return (
               <Link
@@ -168,10 +169,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
-                  active ? "text-blue-600 dark:text-blue-400" : "text-zinc-400 dark:text-zinc-500"
+                  active ? activeText : "text-zinc-400 dark:text-zinc-500"
                 }`}
               >
-                <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} />
+                <span
+                  className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${active ? pill : ""}`}
+                >
+                  <Icon className="size-6" strokeWidth={active ? 2.25 : 1.75} />
+                </span>
                 {label}
               </Link>
             );

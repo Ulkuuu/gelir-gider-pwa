@@ -138,12 +138,13 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
     <div className="space-y-6">
       <section
         aria-labelledby="borc-baslik"
-        className="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 p-5 text-white shadow-lg shadow-blue-600/20"
+        className="rounded-3xl bg-gradient-to-br from-pink-500 to-purple-600 p-5 text-white shadow-lg shadow-pink-600/20"
       >
         <h2 id="borc-baslik" className="flex items-center gap-2 text-sm font-semibold">
           <HandCoins className="size-5" />
           Kimin Kime Ne Kadar Borcu Var?
         </h2>
+        <p className="mt-1 text-xs text-white/80">Soldaki kişi, sağdaki kişiye bu parayı verecek.</p>
         {transfers.length > 0 ? (
           <>
             <ul className="mt-4 space-y-2">
@@ -154,20 +155,20 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
                   className="flex items-center gap-2 rounded-2xl bg-white/15 px-3 py-2.5"
                 >
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{nameOf(t.from)}</span>
-                  <ArrowRight className="size-4 shrink-0 text-blue-200" aria-label="öder:" />
+                  <ArrowRight className="size-4 shrink-0 text-white/70" aria-label="öder:" />
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{nameOf(t.to)}</span>
                   <span className="shrink-0 text-sm font-bold tabular-nums">{formatTL(t.amount)}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-blue-200">
+            <p className="mt-3 text-xs text-white/80">
               {transfers.length === 1
                 ? "Bu tek ödemeyle herkes ödeşir."
                 : `Bu ${transfers.length} ödemeyle herkes ödeşir.`}
             </p>
           </>
         ) : (
-          <p className="mt-4 flex items-center gap-2 text-sm text-blue-100">
+          <p className="mt-4 flex items-center gap-2 text-sm text-white/90">
             <CheckCircle2 className="size-5" />
             {group.expenses.length === 0
               ? "Henüz ortak harcama yok."
@@ -182,7 +183,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="flex h-11 items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400"
+            className="flex h-11 items-center gap-1 text-sm font-medium text-violet-600 dark:text-violet-400"
           >
             <Plus className="size-[18px]" />
             Harcama ekle
@@ -233,7 +234,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
             return (
               <li key={m.id} className="flex min-h-12 items-center justify-between gap-3 text-sm">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-100 text-xs font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                     {(m.full_name?.trim() || "?").charAt(0).toLocaleUpperCase("tr-TR")}
                   </span>
                   <span className="truncate font-medium">{nameOf(m.id)}</span>

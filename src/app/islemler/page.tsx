@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Search, X } from "lucide-react";
+import { Download, ListChecks, Search, X } from "lucide-react";
 import { MonthSelect } from "@/components/MonthSelect";
 import { PageHeader } from "@/components/PageHeader";
 import { SwipeableTransactionRow } from "@/components/TransactionRow";
@@ -47,7 +47,14 @@ export default function IslemlerPage() {
 
   return (
     <>
-      <PageHeader title="İşlemler" />
+      <PageHeader
+        title="İşlemler"
+        info={{
+          icon: ListChecks,
+          text: "Bütün gelir ve giderlerin burada. Ay seçebilir, arama yapabilir, yanlış girdiğini çöp kutusuyla silebilirsin.",
+          gradient: "from-emerald-500 to-cyan-600",
+        }}
+      />
 
       <div className="space-y-2">
         <MonthSelect transactions={transactions} value={selected} onChange={setMonth} />
@@ -75,7 +82,7 @@ export default function IslemlerPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Açıklama veya kategori ara"
             aria-label="İşlemlerde ara"
-            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base shadow-sm outline-none focus:ring-2 focus:ring-blue-600 dark:bg-zinc-900"
+            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base shadow-sm outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-900"
           />
           {query && (
             <button
@@ -111,7 +118,7 @@ export default function IslemlerPage() {
             <button
               type="button"
               onClick={() => setMonth("tumu")}
-              className="mt-2 h-11 font-medium text-blue-600 dark:text-blue-400"
+              className="mt-2 h-11 font-medium text-violet-600 dark:text-violet-400"
             >
               Tüm aylarda göster
             </button>

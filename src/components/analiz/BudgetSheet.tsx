@@ -110,7 +110,7 @@ export function BudgetSheet({ limits, onClose }: { limits: BudgetLimit[]; onClos
                       aria-label={`${category.label} aylık limiti`}
                       aria-invalid={invalid}
                       className={`h-12 w-full min-w-0 rounded-xl bg-zinc-100 pl-8 pr-3 text-right text-base tabular-nums outline-none focus:ring-2 dark:bg-zinc-800 ${
-                        invalid ? "ring-2 ring-red-500" : "focus:ring-blue-600"
+                        invalid ? "ring-2 ring-red-500" : "focus:ring-violet-600"
                       }`}
                     />
                   </span>
@@ -129,7 +129,7 @@ export function BudgetSheet({ limits, onClose }: { limits: BudgetLimit[]; onClos
           <button
             type="submit"
             disabled={hasError || saving}
-            className="h-13 w-full rounded-2xl bg-blue-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-13 w-full rounded-2xl bg-violet-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             Kaydet
           </button>

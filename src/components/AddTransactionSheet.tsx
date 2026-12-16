@@ -144,7 +144,7 @@ export function AddTransactionSheet({
                     onClick={() => setCategory(c.id)}
                     className={`flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-blue-600 text-white"
+                        ? "bg-violet-600 text-white"
                         : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                     }`}
                   >
@@ -170,7 +170,7 @@ export function AddTransactionSheet({
               onChange={(e) => setDescription(e.target.value)}
               maxLength={120}
               placeholder={type === "gider" ? "Örn. haftalık alışveriş" : "Örn. aralık maaşı"}
-              className="h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-blue-600 dark:bg-zinc-800"
+              className="h-12 w-full rounded-xl bg-zinc-100 px-4 text-base outline-none focus:ring-2 focus:ring-violet-600 dark:bg-zinc-800"
             />
           </label>
 
@@ -211,7 +211,7 @@ export function AddTransactionSheet({
           <button
             type="submit"
             disabled={!canSave}
-            className="h-13 w-full rounded-2xl bg-blue-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-13 w-full rounded-2xl bg-violet-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             {saving
               ? "Kaydediliyor…"

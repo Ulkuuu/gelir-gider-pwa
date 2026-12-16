@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import { LogOut, type LucideIcon } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { getSupabase } from "@/lib/supabase/client";
 
@@ -16,8 +16,19 @@ async function signOut() {
   location.assign("/giris");
 }
 
-export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+export function PageHeader({
+  title,
+  subtitle,
+  info,
+}: {
+  title: string;
+  subtitle?: string;
+  /** Ekranın ne işe yaradığını anlatan renkli kutu */
+  info?: { icon: LucideIcon; text: string; gradient: string };
+}) {
+  const InfoIcon = info?.icon;
   return (
+    <>
     <header className="mb-4 flex items-center justify-between">
       <div>
         {subtitle && (
@@ -37,5 +48,16 @@ export function PageHeader({ title, subtitle }: { title: string; subtitle?: stri
         </button>
       </div>
     </header>
+    {info && InfoIcon && (
+      <div
+        className={`mb-4 flex items-center gap-3 rounded-3xl bg-gradient-to-br p-4 text-white shadow-md ${info.gradient}`}
+      >
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/20">
+          <InfoIcon className="size-6" />
+        </span>
+        <p className="text-sm font-medium leading-snug">{info.text}</p>
+      </div>
+    )}
+    </>
   );
 }
