@@ -5,6 +5,7 @@ import { Repeat, X } from "lucide-react";
 import { DatePicker } from "./DatePicker";
 import { CATEGORIES } from "@/lib/categories";
 import { formatTL, parseAmount, sanitizeAmountInput, todayISO } from "@/lib/format";
+import { favoriteCategories } from "@/lib/onboarding";
 import { addRecurringRule, addTransaction } from "@/lib/store";
 import type { CategoryId, TransactionType } from "@/lib/types";
 
@@ -22,7 +23,12 @@ export function AddTransactionSheet({
   const [description, setDescription] = useState("");
   const [repeat, setRepeat] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [favorites, setFavorites] = useState<CategoryId[]>([]);
   const amountRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    void favoriteCategories().then(setFavorites);
+  }, []);
 
   useEffect(() => {
     amountRef.current?.focus({ preventScroll: true });
@@ -133,7 +139,9 @@ export function AddTransactionSheet({
               Kategori
             </legend>
             <div className="flex flex-wrap gap-2">
-              {CATEGORIES.filter((c) => c.type === type).map((c) => {
+              {CATEGORIES.filter((c) => c.type === type)
+                .sort((a, b) => Number(favorites.includes(b.id)) - Number(favorites.includes(a.id)))
+                .map((c) => {
                 const Icon = c.icon;
                 const active = category === c.id;
                 return (

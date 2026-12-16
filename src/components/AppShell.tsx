@@ -2,9 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChartPie, House, List, Plus, Users } from "lucide-react";
 import { AddTransactionSheet } from "./AddTransactionSheet";
+import { needsOnboarding } from "@/lib/onboarding";
 import { refreshAll, useTransactionsError } from "@/lib/store";
 import { getSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -21,7 +22,7 @@ export function useToast() {
 }
 
 /** Alt menünün ve "+" butonunun görünmediği ekranlar */
-const BARE_PATHS = ["/giris", "/kurulum", "/davet"];
+const BARE_PATHS = ["/giris", "/kurulum", "/davet", "/tanisalim"];
 
 const TABS = [
   { href: "/", label: "Özet", icon: House, active: "text-violet-700 dark:text-violet-300", pill: "bg-violet-100 dark:bg-violet-500/20" },
@@ -48,6 +49,7 @@ function LoadErrorBanner() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -91,6 +93,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Tanışma soruları: hesabı ilk kez Özet'e gelen kullanıcıya bir kere sorulur.
+  useEffect(() => {
+    if (!isSupabaseConfigured || pathname !== "/") return;
+    let cancelled = false;
+    void needsOnboarding().then((needed) => {
+      if (needed && !cancelled) router.replace("/tanisalim");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, router]);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
