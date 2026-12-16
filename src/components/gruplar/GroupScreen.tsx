@@ -70,7 +70,7 @@ function InviteCard({ code }: { code: string }) {
   }
 
   return (
-    <section className="rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900">
+    <section className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
       <h2 className="flex items-center gap-2 text-sm font-semibold">
         <UserPlus className="size-[18px]" />
         Arkadaşlarını davet et
@@ -190,7 +190,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
           </button>
         </div>
         {group.expenses.length > 0 ? (
-          <ul className="divide-y divide-zinc-100 rounded-3xl bg-white shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
+          <ul className="divide-y divide-zinc-100 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
             {group.expenses.map((e) => (
               <li key={e.id} data-testid="harcama" className="flex min-h-16 items-center gap-2 py-2 pl-4 pr-1">
                 <span className="min-w-0 flex-1">
@@ -220,7 +220,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
             ))}
           </ul>
         ) : (
-          <p className="rounded-3xl bg-white p-6 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
+          <p className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
             İlk ortak harcamayı “Harcama ekle” ile gir.
           </p>
         )}
@@ -228,7 +228,7 @@ function GroupContent({ group, userId }: { group: GroupDetail; userId: string })
 
       <section>
         <h2 className="mb-2 px-1 text-lg font-semibold">Üyeler</h2>
-        <ul className="divide-y divide-zinc-100 rounded-3xl bg-white px-4 shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
+        <ul className="divide-y divide-zinc-100 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 px-4 shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
           {group.members.map((m) => {
             const value = net.get(m.id) ?? 0;
             return (
@@ -295,7 +295,7 @@ export function GroupScreen() {
         <Link
           href="/gruplar"
           aria-label="Gruplara dön"
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-zinc-600 shadow-sm dark:bg-zinc-900 dark:text-zinc-300"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300"
         >
           <ArrowLeft className="size-5" />
         </Link>
@@ -311,7 +311,7 @@ export function GroupScreen() {
       )}
 
       {data === "yok" ? (
-        <p className="rounded-3xl bg-white p-8 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           Bu grup bulunamadı. Silinmiş olabilir ya da üyesi değilsin.
         </p>
       ) : loaded && userId ? (

@@ -69,7 +69,7 @@ export default function OzetPage() {
       {recent.length > 0 ? (
         <TransactionFeed transactions={recent} totals={false} />
       ) : (
-        <p className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           Henüz işlem yok. Bir şey harcadığında yukarıdan “Gider ekle”ye dokun.
         </p>
       )}

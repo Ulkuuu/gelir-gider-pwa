@@ -30,7 +30,7 @@ function UserCard({ profile }: { profile: Profile }) {
   if (name !== null) {
     return (
       <form
-        className="space-y-3 rounded-2xl bg-white p-4 dark:bg-zinc-900"
+        className="space-y-3 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900"
         onSubmit={async (e) => {
           e.preventDefault();
           const value = name.trim();
@@ -72,7 +72,7 @@ function UserCard({ profile }: { profile: Profile }) {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white p-4 dark:bg-zinc-900">
+    <div className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-marka-600 text-lg font-semibold text-white">
         {shown.charAt(0).toLocaleUpperCase("tr-TR")}
       </span>
@@ -118,7 +118,7 @@ export default function ProfilPage() {
 
       <section aria-label="Diğer" className="mt-6">
         <h2 className="mb-2 px-1 text-[17px] font-semibold">Diğer</h2>
-        <div className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
+        <div className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:divide-zinc-800 dark:bg-zinc-900">
           <Link href="/gruplar" className="flex min-h-14 items-center gap-3 px-4">
             <Users className="size-5 shrink-0 text-zinc-500 dark:text-zinc-400" />
             <span className="min-w-0 flex-1">

@@ -39,7 +39,7 @@ function Invite({ code }: { code: string }) {
 
   if (state.kind !== "hazir") {
     return (
-      <div className="rounded-3xl bg-white p-8 text-center shadow-sm dark:bg-zinc-900">
+      <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center dark:bg-zinc-900">
         <h1 className="text-lg font-semibold">
           {state.kind === "gecersiz" ? "Davet bulunamadı" : "Davet açılamadı"}
         </h1>
@@ -67,7 +67,7 @@ function Invite({ code }: { code: string }) {
   }
 
   return (
-    <div className="rounded-3xl bg-white p-8 text-center shadow-sm dark:bg-zinc-900">
+    <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center dark:bg-zinc-900">
       <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-marka-100 text-marka-700 dark:bg-marka-500/15 dark:text-marka-300">
         <Users className="size-8" />
       </span>

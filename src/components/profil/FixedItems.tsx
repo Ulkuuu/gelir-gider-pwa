@@ -234,7 +234,7 @@ export function FixedItems({
       <p className="mt-0.5 mb-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
         {TEXT[type].description}
       </p>
-      <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
+      <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:divide-zinc-800 dark:bg-zinc-900">
         {items.map((rule) => {
           const category = getCategory(rule.category);
           const Icon = category.icon;

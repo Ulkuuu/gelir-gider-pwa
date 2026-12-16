@@ -33,7 +33,7 @@ function errorMessage(code: string | undefined, fallback: string): string {
 }
 
 const inputClass =
-  "h-13 w-full rounded-2xl bg-white px-4 text-base shadow-sm outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-900";
+  "h-13 w-full rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 px-4 text-base shadow-sm outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-900";
 
 function AuthForm() {
   const searchParams = useSearchParams();
@@ -90,7 +90,7 @@ function AuthForm() {
 
   if (confirmationSent) {
     return (
-      <div className="rounded-3xl bg-white p-8 text-center shadow-sm dark:bg-zinc-900">
+      <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center dark:bg-zinc-900">
         <MailCheck className="mx-auto size-12 text-emerald-600 dark:text-emerald-400" />
         <h2 className="mt-4 text-lg font-semibold">E-postanı kontrol et</h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">

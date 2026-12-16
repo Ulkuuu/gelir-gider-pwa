@@ -15,7 +15,7 @@ export function BalanceCard({
   const show = (amount: number | undefined) => (amount === undefined ? "—" : formatTL(amount));
 
   return (
-    <section aria-label="Bakiye" className="rounded-3xl bg-marka-100 p-5 dark:bg-zinc-900">
+    <section aria-label="Bakiye" className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
       <p className="text-xs text-zinc-500 dark:text-zinc-400">Toplam bakiyen</p>
       <p className="break-words text-[28px] leading-tight font-semibold tracking-tight tabular-nums">
         {show(totals?.balance)}
@@ -38,7 +38,7 @@ export function BalanceCard({
         <button
           type="button"
           onClick={() => add("gider")}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-marka-600 text-sm font-medium text-white transition active:scale-[0.97]"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-marka-600 text-sm font-medium text-white transition active:scale-[0.97]"
         >
           <Minus className="size-[18px]" />
           Gider ekle
@@ -46,7 +46,7 @@ export function BalanceCard({
         <button
           type="button"
           onClick={() => add("gelir")}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-white text-sm font-medium transition active:scale-[0.97] dark:bg-zinc-800"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 text-sm font-medium transition active:scale-[0.97] dark:border-zinc-700"
         >
           <Plus className="size-[18px]" />
           Gelir ekle

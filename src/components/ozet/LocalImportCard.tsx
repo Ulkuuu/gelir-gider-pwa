@@ -22,7 +22,7 @@ export function LocalImportCard() {
   }
 
   return (
-    <section className="mb-4 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-marka-500/40 dark:bg-zinc-900">
+    <section className="mb-4 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 shadow-sm ring-1 ring-marka-500/40 dark:bg-zinc-900">
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-marka-100 text-marka-700 dark:bg-marka-500/15 dark:text-marka-300">
           <CloudUpload className="size-5" />

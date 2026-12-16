@@ -122,13 +122,13 @@ export function MonthComparison({
       {rows.length > 0 ? (
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
-            <div className="min-w-0 rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900">
+            <div className="min-w-0 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{currentLabel}</p>
               <p className="mt-1 break-words text-lg font-semibold tabular-nums">
                 {formatTL(totalNow)}
               </p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900">
+            <div className="min-w-0 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 {previousLabel}
               </p>
@@ -138,7 +138,7 @@ export function MonthComparison({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900">
+          <div className="flex items-center gap-3 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
             <TotalIcon className={`size-6 shrink-0 ${STYLES[totalChange.kind].text}`} />
             <div className="min-w-0">
               <p className={`font-semibold ${STYLES[totalChange.kind].text}`}>
@@ -156,7 +156,7 @@ export function MonthComparison({
             </div>
           </div>
 
-          <ul className="divide-y divide-zinc-100 rounded-3xl bg-white px-4 shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
+          <ul className="divide-y divide-zinc-100 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 px-4 shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
             {rows.map((row) => {
               const change = changeBetween(row.current, row.previous);
               const { icon: ChangeIcon, text } = STYLES[change.kind];
@@ -180,7 +180,7 @@ export function MonthComparison({
           </ul>
         </div>
       ) : (
-        <p className="rounded-3xl bg-white p-8 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           Bu iki dönemde kayıtlı gider yok. Gider ekledikçe kıyaslama burada görünecek.
         </p>
       )}

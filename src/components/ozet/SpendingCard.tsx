@@ -58,7 +58,7 @@ export function SpendingCard({
   const topCategories = [...byCategory].sort((a, b) => b[1] - a[1]).slice(0, 3);
 
   return (
-    <section aria-labelledby="harcama-baslik" className="mt-5 rounded-2xl bg-white p-4 dark:bg-zinc-900">
+    <section aria-labelledby="harcama-baslik" className="mt-5 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
       <h2 id="harcama-baslik" className="text-xs text-zinc-500 dark:text-zinc-400">
         Bu ay harcaman
       </h2>

@@ -81,7 +81,7 @@ export default function IslemlerPage() {
               transactionsToCSV(inMonth),
             )
           }
-          className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-marka-600 transition active:scale-95 disabled:text-zinc-300 dark:bg-zinc-900 dark:text-marka-400 dark:disabled:text-zinc-700"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 text-marka-600 transition active:scale-95 disabled:text-zinc-300 dark:bg-zinc-900 dark:text-marka-400 dark:disabled:text-zinc-700"
         >
           <Download className="size-5" />
         </button>
@@ -96,7 +96,7 @@ export default function IslemlerPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Açıklama veya kategori ara"
             aria-label="İşlemlerde ara"
-            className="h-12 w-full rounded-2xl bg-white pl-10 pr-12 text-base outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-900"
+            className="h-12 w-full rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 pl-10 pr-12 text-base outline-none focus:ring-2 focus:ring-marka-600 dark:bg-zinc-900"
           />
           {query && (
             <button
@@ -122,7 +122,7 @@ export default function IslemlerPage() {
       {visible.length > 0 ? (
         <TransactionFeed transactions={visible} swipeable totals={q === ""} />
       ) : (
-        <div className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+        <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           <p>{q ? `“${query.trim()}” için sonuç bulunamadı.` : "Bu dönemde işlem yok."}</p>
           {selected !== "tumu" && (
             <button

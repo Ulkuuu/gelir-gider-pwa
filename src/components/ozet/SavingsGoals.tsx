@@ -220,7 +220,7 @@ function GoalCard({
   const left = formatTL(Math.max(goal.target - saved, 0));
 
   return (
-    <li data-goal={goal.name} className="rounded-2xl bg-white p-4 dark:bg-zinc-900">
+    <li data-goal={goal.name} className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium">{goal.name}</p>
@@ -355,7 +355,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
           ))}
         </ul>
       ) : (
-        <div className="rounded-2xl bg-white p-5 text-center dark:bg-zinc-900">
+        <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-5 text-center dark:bg-zinc-900">
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Tatil, telefon… Bir hedef koy.
           </p>

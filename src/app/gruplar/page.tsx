@@ -22,7 +22,7 @@ function NewGroupForm({ onCancel }: { onCancel: () => void }) {
 
   return (
     <form
-      className="space-y-3 rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900"
+      className="space-y-3 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900"
       onSubmit={async (e) => {
         e.preventDefault();
         if (!valid) return;
@@ -66,7 +66,7 @@ function JoinForm({ onCancel }: { onCancel: () => void }) {
 
   return (
     <form
-      className="space-y-3 rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900"
+      className="space-y-3 rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900"
       onSubmit={(e) => {
         e.preventDefault();
         if (code) router.push(`/davet?kod=${encodeURIComponent(code)}`);
@@ -124,7 +124,7 @@ export default function GruplarPage() {
             <Link
               key={g.id}
               href={`/gruplar/detay?id=${g.id}`}
-              className="flex min-h-16 items-center gap-3 rounded-2xl bg-white px-4 active:scale-[0.99] dark:bg-zinc-900"
+              className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 px-4 active:scale-[0.99] dark:bg-zinc-900"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-marka-100 text-marka-700 dark:bg-marka-500/15 dark:text-marka-300">
                 <Users className="size-5" />
@@ -149,7 +149,7 @@ export default function GruplarPage() {
           ) : (
             <>
               {groups.length === 0 && (
-                <p className="rounded-3xl bg-white p-8 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
+                <p className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
                   Ev arkadaşların ya da tatil ekibinle bir grup kur, ortak harcamaları gir; kimin
                   kime ne kadar borcu olduğunu uygulama hesaplasın.
                 </p>
@@ -165,7 +165,7 @@ export default function GruplarPage() {
               <button
                 type="button"
                 onClick={() => setForm("katil")}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold shadow-sm dark:bg-zinc-900"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold dark:bg-zinc-900"
               >
                 <Link2 className="size-5" />
                 Davet koduyla katıl

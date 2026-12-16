@@ -38,7 +38,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
           return (
             <li
               key={`${o.rule.id}-${o.month}`}
-              className="rounded-3xl bg-white p-3 dark:bg-zinc-900"
+              className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-3 dark:bg-zinc-900"
             >
               <div className="flex items-center gap-3">
                 <span

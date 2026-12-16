@@ -192,7 +192,7 @@ export default function TanisalimPage() {
             onClick={() => setStep(step - 1)}
             disabled={busy}
             aria-label="Önceki soru"
-            className="grid size-11 place-items-center rounded-full bg-white shadow-sm dark:bg-zinc-900"
+            className="grid size-11 place-items-center rounded-full bg-white dark:bg-zinc-900"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -236,7 +236,7 @@ export default function TanisalimPage() {
               </button>
             ))}
             {incomeType !== null && incomeType !== "Gelirim yok" && (
-              <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-zinc-900">
+              <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
                 <AmountAndDay
                   name={incomeType}
                   amount={income.amount}
@@ -254,7 +254,7 @@ export default function TanisalimPage() {
           [...FIXED.map(({ id, label, icon: Icon }) => {
             const value = fixed[id];
             return (
-              <div key={id} className="rounded-2xl bg-white shadow-sm dark:bg-zinc-900">
+              <div key={id} className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
                 <button
                   type="button"
                   aria-pressed={!!value}

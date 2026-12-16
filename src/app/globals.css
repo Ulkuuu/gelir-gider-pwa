@@ -18,9 +18,9 @@
   --color-marka-900: #2e3c30;
   --color-marka-950: #172019;
 
-  --color-zinc-50: #f5f6f2;
-  --color-zinc-100: #eceee8;
-  --color-zinc-200: #e1e4dc;
+  --color-zinc-50: #fcfcfa;
+  --color-zinc-100: #f1f2ee;
+  --color-zinc-200: #e6e8e2;
   --color-zinc-300: #cdd2c7;
   --color-zinc-400: #9ba296;
   --color-zinc-500: #6f766b;
@@ -29,6 +29,10 @@
   --color-zinc-800: #2b302b;
   --color-zinc-900: #212521;
   --color-zinc-950: #171a17;
+
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
 
   --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-in: fade-in 0.2s ease-out;

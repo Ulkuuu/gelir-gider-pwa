@@ -57,9 +57,7 @@ function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: stri
       }`}
     >
       <span
-        className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-300 ${
-          active ? "bg-marka-100 dark:bg-marka-500/15" : ""
-        }`}
+        className={`grid h-7 place-items-center`}
       >
         <Icon className="size-[22px]" strokeWidth={active ? 2.25 : 1.75} />
       </span>
