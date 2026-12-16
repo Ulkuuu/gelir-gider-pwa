@@ -242,19 +242,19 @@ function MonthlyGoalCard({
         aria-valuemax={100}
         aria-valuenow={Math.min(percent, 100)}
         aria-valuetext={`%${percent}`}
-        className={`relative mx-auto mt-2 size-56 rounded-full [--bos:#f4f4f5] dark:[--bos:#27272a] ${
+        className={`relative mx-auto mt-1 size-36 rounded-full [--bos:#f4f4f5] dark:[--bos:#27272a] ${
           done ? "[--dolu:#10b981]" : "[--dolu:#7c3aed]"
         }`}
         style={{ background: `conic-gradient(var(--dolu) ${slice}%, var(--bos) 0)` }}
       >
-        <div className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-zinc-900">
-          {done && <PartyPopper className="size-6 text-emerald-600 dark:text-emerald-400" />}
-          <span className="text-3xl font-bold tracking-tight tabular-nums">%{percent}</span>
+        <div className="absolute inset-[11%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-zinc-900">
+          {done && <PartyPopper className="size-4 text-emerald-600 dark:text-emerald-400" />}
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">%{percent}</span>
           <span className="text-[11px] text-zinc-500 dark:text-zinc-400">bu ay</span>
         </div>
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-2 text-center">
+      <dl className="mt-3 grid grid-cols-2 gap-2 text-center">
         <div className="min-w-0 rounded-xl bg-zinc-50 p-2 dark:bg-zinc-800/60">
           <dt className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
             <span className={`size-2.5 rounded-full ${done ? "bg-emerald-500" : "bg-violet-600"}`} />
@@ -281,7 +281,7 @@ function MonthlyGoalCard({
       <button
         type="button"
         onClick={onDeposit}
-        className="mt-3 flex h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-violet-600 text-sm font-semibold text-white transition active:scale-[0.99]"
+        className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-violet-600 text-sm font-semibold text-white transition active:scale-[0.99]"
       >
         <Plus className="size-[18px]" />
         Para ekle
