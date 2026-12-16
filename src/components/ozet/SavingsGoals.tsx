@@ -195,6 +195,101 @@ function DepositSheet({
   );
 }
 
+/** Aylık hedef: bu ay birikenin hedefe oranını büyük bir pasta grafiğiyle gösterir. */
+function MonthlyGoalCard({
+  goal,
+  today,
+  onDeposit,
+  onRemove,
+}: {
+  goal: SavingsGoal;
+  today: string;
+  onDeposit: () => void;
+  onRemove: () => void;
+}) {
+  const total = goal.deposits.reduce((s, d) => s + d.amount, 0);
+  const saved = goal.deposits
+    .filter((d) => d.date.slice(0, 7) === today.slice(0, 7))
+    .reduce((s, d) => s + d.amount, 0);
+  // Aşağı yuvarla: hedefe 1 kuruş kala %100 görünmesin.
+  const percent = Math.floor((saved * 100) / goal.target);
+  const done = saved >= goal.target;
+  const slice = Math.min((saved * 100) / goal.target, 100);
+
+  return (
+    <li data-goal={goal.name} className="rounded-2xl bg-white p-4 dark:bg-zinc-900">
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[15px] font-medium">{goal.name}</p>
+          <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+            Aylık hedef: {formatTL(goal.target)}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`${goal.name} hedefini sil`}
+          className="-mr-2 grid size-11 shrink-0 place-items-center rounded-xl text-zinc-400 transition-colors hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400"
+        >
+          <Trash2 className="size-[18px]" />
+        </button>
+      </div>
+
+      <div
+        role="progressbar"
+        aria-label={`${goal.name} ilerlemesi`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.min(percent, 100)}
+        aria-valuetext={`%${percent}`}
+        className={`relative mx-auto mt-2 size-56 rounded-full [--bos:#f4f4f5] dark:[--bos:#27272a] ${
+          done ? "[--dolu:#10b981]" : "[--dolu:#7c3aed]"
+        }`}
+        style={{ background: `conic-gradient(var(--dolu) ${slice}%, var(--bos) 0)` }}
+      >
+        <div className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-zinc-900">
+          {done && <PartyPopper className="size-6 text-emerald-600 dark:text-emerald-400" />}
+          <span className="text-3xl font-bold tracking-tight tabular-nums">%{percent}</span>
+          <span className="text-[11px] text-zinc-500 dark:text-zinc-400">bu ay</span>
+        </div>
+      </div>
+
+      <dl className="mt-4 grid grid-cols-2 gap-2 text-center">
+        <div className="min-w-0 rounded-xl bg-zinc-50 p-2 dark:bg-zinc-800/60">
+          <dt className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+            <span className={`size-2.5 rounded-full ${done ? "bg-emerald-500" : "bg-violet-600"}`} />
+            Biriken
+          </dt>
+          <dd className="mt-0.5 break-words text-sm font-semibold tabular-nums">{formatTL(saved)}</dd>
+        </div>
+        <div className="min-w-0 rounded-xl bg-zinc-50 p-2 dark:bg-zinc-800/60">
+          <dt className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+            <span className="size-2.5 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+            Kalan
+          </dt>
+          <dd className="mt-0.5 break-words text-sm font-semibold tabular-nums">
+            {formatTL(Math.max(goal.target - saved, 0))}
+          </dd>
+        </div>
+      </dl>
+      {total > saved && (
+        <p className="mt-2 text-center text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+          Bütün aylarda toplam {formatTL(total)}
+        </p>
+      )}
+
+      <button
+        type="button"
+        onClick={onDeposit}
+        className="mt-3 flex h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-violet-600 text-sm font-semibold text-white transition active:scale-[0.99]"
+      >
+        <Plus className="size-[18px]" />
+        Para ekle
+      </button>
+    </li>
+  );
+}
+
 export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: string }) {
   const showToast = useToast();
   const [creating, setCreating] = useState(false);
@@ -231,12 +326,17 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
       {goals.length > 0 ? (
         <ul className="space-y-3">
           {goals.map((goal) => {
-            const total = goal.deposits.reduce((s, d) => s + d.amount, 0);
-            const saved = goal.monthly
-              ? goal.deposits
-                  .filter((d) => d.date.slice(0, 7) === today.slice(0, 7))
-                  .reduce((s, d) => s + d.amount, 0)
-              : total;
+            if (goal.monthly)
+              return (
+                <MonthlyGoalCard
+                  key={goal.id}
+                  goal={goal}
+                  today={today}
+                  onDeposit={() => setDepositTo(goal.id)}
+                  onRemove={() => remove(goal)}
+                />
+              );
+            const saved = goal.deposits.reduce((s, d) => s + d.amount, 0);
             // Aşağı yuvarla: hedefe 1 kuruş kala %100 görünmesin.
             const percent = Math.floor((saved * 100) / goal.target);
             const done = saved >= goal.target;
@@ -253,7 +353,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-medium">{goal.name}</p>
                     <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                      {goal.monthly ? "Aylık hedef" : "Hedef"}: {formatTL(goal.target)}
+                      Hedef: {formatTL(goal.target)}
                     </p>
                   </div>
                   <span
@@ -292,20 +392,10 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
 
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="min-w-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <span className="block">{formatTL(saved)} birikti</span>
                     <span className="block">
-                      {goal.monthly && "Bu ay "}
-                      {formatTL(saved)} birikti
+                      {done ? "Hedefe ulaştın" : `${formatTL(goal.target - saved)} kaldı`}
                     </span>
-                    <span className="block">
-                      {done
-                        ? goal.monthly
-                          ? "Bu ayki hedefe ulaştın"
-                          : "Hedefe ulaştın"
-                        : `${formatTL(goal.target - saved)} kaldı`}
-                    </span>
-                    {goal.monthly && total > saved && (
-                      <span className="block">Toplam {formatTL(total)}</span>
-                    )}
                   </p>
                   <button
                     type="button"

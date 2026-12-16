@@ -50,24 +50,24 @@ export default function OzetPage() {
 
       <LocalImportCard />
 
-      <section className="rounded-3xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-5 text-white">
-        <p className="text-sm text-white/80">Toplam bakiye</p>
-        <p className="mt-1 break-words text-[34px] leading-tight font-bold tracking-tight tabular-nums">
+      <section className="rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3.5 text-white">
+        <p className="text-xs text-white/80">Toplam bakiye</p>
+        <p className="break-words text-2xl font-bold tracking-tight tabular-nums">
           {formatTL(balance)}
         </p>
-        <div className="mt-5 grid grid-cols-2 gap-2">
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
           {[
             { label: "Bu ay gelir", amount: income, icon: ArrowDownLeft, color: "bg-emerald-400 text-emerald-950" },
             { label: "Bu ay gider", amount: expense, icon: ArrowUpRight, color: "bg-rose-300 text-rose-950" },
           ].map(({ label, amount, icon: Icon, color }) => (
-            <div key={label} className="min-w-0 rounded-2xl bg-white/15 p-3">
+            <div key={label} className="min-w-0 rounded-xl bg-white/15 px-2.5 py-2">
               <p className="flex items-center gap-1.5 text-[11px] text-white/85">
                 <span className={`grid size-5 shrink-0 place-items-center rounded-full ${color}`}>
                   <Icon className="size-3.5" strokeWidth={2.5} />
                 </span>
                 {label}
               </p>
-              <p className="mt-1.5 break-words text-[15px] font-semibold tabular-nums">
+              <p className="mt-0.5 break-words text-sm font-semibold tabular-nums">
                 {formatTL(amount)}
               </p>
             </div>
@@ -99,30 +99,6 @@ export default function OzetPage() {
       )}
 
       <SavingsGoals goals={goals} today={today} />
-
-      <div className="mt-6 mb-2 flex items-center justify-between px-1">
-        <div>
-          <h2 className="text-lg font-semibold">Son İşlemler</h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">En son eklediğin gelir ve giderler</p>
-        </div>
-        <Link
-          href="/islemler"
-          className="flex h-11 items-center text-sm font-medium text-violet-600 dark:text-violet-400"
-        >
-          Tümünü gör
-        </Link>
-      </div>
-      {recent.length > 0 ? (
-        <ul className="divide-y divide-zinc-100 overflow-hidden rounded-3xl bg-white shadow-sm dark:divide-zinc-800 dark:bg-zinc-900">
-          {recent.map((t) => (
-            <TransactionRow key={t.id} t={t} />
-          ))}
-        </ul>
-      ) : (
-        <p className="rounded-3xl bg-white p-8 text-center text-sm text-zinc-500 shadow-sm dark:bg-zinc-900 dark:text-zinc-400">
-          Henüz işlem yok. Sağ alttaki “Ekle” butonuna basıp ilk gelirini ya da giderini yaz.
-        </p>
-      )}
 
       <RecurringList rules={rules} today={today} />
     </>
