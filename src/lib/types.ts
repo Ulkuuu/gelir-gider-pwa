@@ -51,6 +51,8 @@ export interface SavingsGoal {
   /** Kuruş cinsinden */
   target: number;
   deposits: { id: string; amount: number; date: string }[];
+  /** Aylık hedeflerde ilerleme yalnızca içinde bulunulan ayın kayıtlarından hesaplanır */
+  monthly: boolean;
 }
 
 export interface GroupSummary {

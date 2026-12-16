@@ -83,7 +83,7 @@ function buildImport(answers: Answers, today: string) {
   const goals =
     answers.monthlySaving === null
       ? []
-      : [{ key: "tanisma:birikim", name: "Bir yıllık birikimim", target: answers.monthlySaving * 12 }];
+      : [{ key: "tanisma:aylik-birikim", name: "Aylık birikimim", target: answers.monthlySaving }];
 
   return { transactions, recurring, goals };
 }

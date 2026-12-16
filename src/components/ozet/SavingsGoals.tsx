@@ -236,7 +236,12 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
       {goals.length > 0 ? (
         <ul className="space-y-3">
           {goals.map((goal) => {
-            const saved = goal.deposits.reduce((s, d) => s + d.amount, 0);
+            const total = goal.deposits.reduce((s, d) => s + d.amount, 0);
+            const saved = goal.monthly
+              ? goal.deposits
+                  .filter((d) => d.date.slice(0, 7) === today.slice(0, 7))
+                  .reduce((s, d) => s + d.amount, 0)
+              : total;
             // Aşağı yuvarla: hedefe 1 kuruş kala %100 görünmesin.
             const percent = Math.floor((saved * 100) / goal.target);
             const done = saved >= goal.target;
@@ -253,7 +258,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-medium">{goal.name}</p>
                     <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                      Hedef: {formatTL(goal.target)}
+                      {goal.monthly ? "Aylık hedef" : "Hedef"}: {formatTL(goal.target)}
                     </p>
                   </div>
                   <span
@@ -292,10 +297,20 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
 
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="min-w-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                    <span className="block">{formatTL(saved)} birikti</span>
                     <span className="block">
-                      {done ? "Hedefe ulaştın" : `${formatTL(goal.target - saved)} kaldı`}
+                      {goal.monthly && "Bu ay "}
+                      {formatTL(saved)} birikti
                     </span>
+                    <span className="block">
+                      {done
+                        ? goal.monthly
+                          ? "Bu ayki hedefe ulaştın"
+                          : "Hedefe ulaştın"
+                        : `${formatTL(goal.target - saved)} kaldı`}
+                    </span>
+                    {goal.monthly && total > saved && (
+                      <span className="block">Toplam {formatTL(total)}</span>
+                    )}
                   </p>
                   <button
                     type="button"

@@ -99,7 +99,7 @@ const STEPS = [
   { emoji: "💰", title: "Aylık gelirin ne?", text: "Yaklaşık yazman yeterli." },
   { emoji: "🏠", title: "Sabit giderlerin neler?", text: "Sende olanlara dokun. Hiçbiri yoksa en alttakini seç." },
   { emoji: "🛍️", title: "En çok neye para harcarsın?", text: "Birden fazla seçebilirsin. Bunlar “Ekle” derken en başta çıkar." },
-  { emoji: "🐷", title: "Ayda ne kadar biriktirmek istersin?", text: "Seçersen sana bir yıllık birikim hedefi açarım." },
+  { emoji: "🐷", title: "Ayda ne kadar biriktirmek istersin?", text: "Seçersen sana aylık bir birikim hedefi açarım. Her ay baştan başlar." },
 ];
 
 export default function TanisalimPage() {
@@ -329,12 +329,7 @@ export default function TanisalimPage() {
                 className={choiceClass(saving === amount)}
               >
                 <PiggyBank className="size-5 shrink-0" />
-                <span className="flex-1">
-                  Ayda {formatTL(amount)}
-                  <span className={`block text-xs font-normal ${saving === amount ? "text-white/80" : "text-zinc-500 dark:text-zinc-400"}`}>
-                    Bir yılda {formatTL(amount * 12)}
-                  </span>
-                </span>
+                <span className="flex-1">Ayda {formatTL(amount)}</span>
                 {saving === amount && <Check className="size-5" />}
               </button>
             ))}

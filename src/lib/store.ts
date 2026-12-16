@@ -296,7 +296,7 @@ export async function undoOccurrence({ rule, month }: Occurrence): Promise<boole
 const goals = createResource<SavingsGoal[]>(async () => {
   const supabase = getSupabase();
   const [goalResult, depositResult] = await Promise.all([
-    supabase.from("savings_goals").select("id, name, target").order("created_at"),
+    supabase.from("savings_goals").select("id, name, target, import_key").order("created_at"),
     supabase.from("savings_deposits").select("id, goal_id, amount, date").order("created_at"),
   ]);
   if (goalResult.error) throw goalResult.error;
@@ -307,12 +307,25 @@ const goals = createResource<SavingsGoal[]>(async () => {
     amount: number;
     date: string;
   }[];
-  return (goalResult.data as Omit<SavingsGoal, "deposits">[]).map((g) => ({
-    ...g,
-    deposits: deposits
-      .filter((d) => d.goal_id === g.id)
-      .map(({ id, amount, date }) => ({ id, amount, date })),
-  }));
+  const rows = goalResult.data as {
+    id: string;
+    name: string;
+    target: number;
+    import_key: string | null;
+  }[];
+  return rows.map(({ id: goalId, name, target, import_key }) => {
+    // Tanışma sorularının ilk sürümü hedefi yıllık (aylık tutar x 12) kaydediyordu.
+    const yearly = import_key === "tanisma:birikim";
+    return {
+      id: goalId,
+      name: yearly && name === "Bir yıllık birikimim" ? "Aylık birikimim" : name,
+      target: yearly ? Math.round(target / 12) : target,
+      monthly: yearly || import_key === "tanisma:aylik-birikim",
+      deposits: deposits
+        .filter((d) => d.goal_id === goalId)
+        .map(({ id, amount, date }) => ({ id, amount, date })),
+    };
+  });
 });
 
 export const useSavingsGoals = goals.use;
