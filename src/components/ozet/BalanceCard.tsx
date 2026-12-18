@@ -8,8 +8,17 @@ import { formatTL } from "@/lib/format";
 export function BalanceCard({
   totals,
 }: {
-  /** Veriler yüklenene kadar verilmez */
-  totals?: { balance: number; income: number; expense: number };
+  /** Veriler yüklenene kadar verilmez. `balance` kartlardaki parayı da içerir. */
+  totals?: {
+    balance: number;
+    income: number;
+    expense: number;
+    /** Banka kartlarındaki toplam para (balance içinde) */
+    cardMoney: number;
+    /** Kredi kartlarındaki toplam borç */
+    cardDebt: number;
+    hasCards: boolean;
+  };
 }) {
   const add = useAddTransaction();
   const show = (amount: number | undefined) => (amount === undefined ? "—" : formatTL(amount));
@@ -20,6 +29,17 @@ export function BalanceCard({
       <p className="break-words text-[28px] leading-tight font-semibold tracking-tight tabular-nums">
         {show(totals?.balance)}
       </p>
+      {totals?.hasCards && (
+        <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+          <span>Kartlardaki {formatTL(totals.cardMoney)} dahil</span>
+          <span>
+            Güncel borcun{" "}
+            <span className="font-semibold text-rose-700 dark:text-rose-300">
+              {formatTL(totals.cardDebt)}
+            </span>
+          </span>
+        </p>
+      )}
       <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
         <span>
           Bu ay gelen{" "}

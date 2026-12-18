@@ -17,7 +17,7 @@ Mobil öncelikli PWA. Next.js (App Router), TypeScript, Tailwind CSS, Lucide Rea
 - `src/lib/store.ts` (kişisel veriler) — Supabase ile konuşan katman; veri `localStorage`da tutulmaz
 - Her yeni tabloda RLS açık olmalı
 - Ortak grup özelliği 2026-12-18'de kullanıcı isteğiyle arayüzden kaldırıldı. `supabase/schema.sql` içindeki grup tabloları ve RPC'ler veritabanında duruyor, uygulama kullanmıyor
-- Kartlar özelliği 2026-12-18'de eklenip aynı gün kullanıcı isteğiyle kaldırıldı. Veritabanında boş `cards`, `card_payments` tabloları ve `transactions.card_id` sütunu duruyor (SQL: git geçmişinde `supabase/kartlar.sql`, commit 075c734); uygulama kullanmıyor
+- Kartlar (Özet ekranında "Kartlarım" bölümü): kullanıcı her kartın güncel bakiyesini (banka) veya borcunu (kredi) elle girer; `src/lib/cards.ts`. Banka kartı toplamı Toplam bakiyeye, kredi kartı toplamı "Güncel borcun"a eklenir. Tutar `cards.opening` sütununda durur (`supabase/kartlar.sql`). `card_payments` tablosu ve `transactions.card_id` sütunu DB'de duruyor ama kullanılmıyor
 - `src/lib/format.ts` — para ve tarih biçimlendirme; ekranda para göstermek için `formatTL` kullan
 - Tutarlar **kuruş cinsinden tam sayı** olarak saklanır (₺12,50 → `1250`)
 - Tarihler yerel saatle `YYYY-MM-DD` metni olarak saklanır (`toISOString()` kullanma, UTC'ye kayar)

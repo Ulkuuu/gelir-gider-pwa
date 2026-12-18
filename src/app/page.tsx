@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { BalanceCard } from "@/components/ozet/BalanceCard";
+import { CardsSection } from "@/components/ozet/CardsSection";
 import { LocalImportCard } from "@/components/ozet/LocalImportCard";
 import { RecurringDue } from "@/components/ozet/Recurring";
 import { SpendingCard } from "@/components/ozet/SpendingCard";
 import { PageHeader } from "@/components/PageHeader";
 import { TransactionFeed } from "@/components/TransactionFeed";
+import { cardTotals, useCardsSnapshot } from "@/lib/cards";
 import { formatMonth } from "@/lib/format";
 import { sortTransactions, useRecurringRules, useTransactions } from "@/lib/store";
 import { useToday } from "@/lib/useToday";
@@ -15,8 +17,11 @@ export default function OzetPage() {
   const transactions = useTransactions();
   const rules = useRecurringRules();
   const today = useToday();
+  const cardState = useCardsSnapshot();
+  // Kartlar yüklenemezse (hata) sayfa yine de açılır; yalnızca yüklenirken iskelet gösterilir.
+  const cardsLoading = cardState.data === null && cardState.error === null;
 
-  if (!transactions || !rules || !today) {
+  if (!transactions || !rules || !today || cardsLoading) {
     return (
       <>
         <PageHeader title="Özet" />
@@ -36,6 +41,7 @@ export default function OzetPage() {
       else expense += t.amount;
     }
   }
+  const cards = cardTotals(cardState.data ?? []);
   const recent = sortTransactions(transactions).slice(0, 5);
 
   return (
@@ -49,7 +55,18 @@ export default function OzetPage() {
         }
       />
 
-      <BalanceCard totals={{ balance, income, expense }} />
+      <BalanceCard
+        totals={{
+          balance: balance + cards.money,
+          income,
+          expense,
+          cardMoney: cards.money,
+          cardDebt: cards.debt,
+          hasCards: (cardState.data?.length ?? 0) > 0,
+        }}
+      />
+
+      <CardsSection />
 
       <div className="mt-4 empty:hidden">
         <LocalImportCard />
