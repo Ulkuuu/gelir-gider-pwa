@@ -146,6 +146,12 @@ body {
   }
 }
 
+/* Açılış ve tanışma ekranlarının zemini: toz pembeden gül tonuna geçen gradyan. */
+.acilis-zemin {
+  background: linear-gradient(160deg, #f0d4d4 0%, #e2b9bf 48%, #c9a2b6 100%);
+  color: #4a2c36;
+}
+
 /*
  * Açılış ekranlarındaki kumbara (KumbaraSplash.tsx). "kumbara-oynat" gelene kadar boş durur.
  * Zamanlama: paralar 0,25–2,85 sn arasında akar, altın 0,75–3,05 sn arasında yükselir.
