@@ -66,7 +66,7 @@ export function BalanceCard({
         <button
           type="button"
           onClick={() => add("gelir")}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 text-sm font-medium transition active:scale-[0.97] dark:border-zinc-700"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-marka-600 text-sm font-medium text-white transition active:scale-[0.97]"
         >
           <Plus className="size-[18px]" />
           Gelir ekle
