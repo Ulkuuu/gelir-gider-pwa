@@ -14,7 +14,7 @@ import {
   Tv,
   type LucideIcon,
 } from "lucide-react";
-import KumbaraSplash from "@/components/KumbaraSplash";
+import KasaSplash from "@/components/KasaSplash";
 import { CATEGORIES } from "@/lib/categories";
 import { formatTL, parseAmount, sanitizeAmountInput } from "@/lib/format";
 import { finishOnboarding, type Answers, type MonthlyItem } from "@/lib/onboarding";
@@ -179,7 +179,7 @@ export default function TanisalimPage() {
     });
   }
 
-  if (splash) return <KumbaraSplash onStart={() => setSplash(false)} />;
+  if (splash) return <KasaSplash onStart={() => setSplash(false)} />;
 
   const { emoji, title, text } = STEPS[step];
 

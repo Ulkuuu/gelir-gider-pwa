@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { KumbaraResmi } from "./KumbaraSplash";
+import { KasaResmi } from "./KasaSplash";
 
-/** Giriş ve kurulum ekranlarının önüne konmaz; /tanisalim'in kendi kumbara ekranı var. */
+/** Giriş ve kurulum ekranlarının önüne konmaz; /tanisalim'in kendi kasa ekranı var. */
 const EXCLUDED_PATHS = ["/giris", "/kurulum", "/tanisalim"];
 
-/** Kumbaranın dolup parlamasına yetecek süre */
+/** Kasanın bir kez açılıp kapanmasına yetecek süre (döngü 3,8 sn) */
 const VISIBLE_MS = 3900;
 const FADE_MS = 300;
 /** Uygulama arka planda en az bu kadar kaldıysa geri dönmek yeniden açmak sayılır */
@@ -15,7 +15,7 @@ const REOPEN_AFTER_MS = 60_000;
 
 type Phase = "acik" | "kapaniyor" | "kapali";
 
-/** Uygulama her açıldığında kısa süre görünen kumbara animasyonu. Dokununca kapanır. */
+/** Uygulama her açıldığında kısa süre görünen kasa animasyonu. Dokununca kapanır. */
 export function AcilisEkrani() {
   const pathname = usePathname();
   const excluded = EXCLUDED_PATHS.includes(pathname);
@@ -57,8 +57,8 @@ export function AcilisEkrani() {
         phase === "kapaniyor" ? "pointer-events-none opacity-0" : ""
       }`}
     >
-      <KumbaraResmi />
-      <span className="kumbara-yazi mt-6 text-3xl font-bold tracking-tight">Gelir-Gider Takip</span>
+      <KasaResmi />
+      <span className="kasa-yazi mt-6 text-3xl font-bold tracking-tight">Gelir-Gider Takip</span>
     </button>
   );
 }
