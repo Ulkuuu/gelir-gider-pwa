@@ -81,6 +81,24 @@ html.dark .gradyan {
   color: #f4f4f6;
 }
 
+/* Özet'teki Gider (soft pembe) ve Gelir (soft mavi-lavanta) düğmeleri; .gradyan ile aynı pastel dil. */
+.dugme-gider {
+  background: linear-gradient(135deg, #f7cddb 0%, #ecbcc6 100%);
+  color: #5a2236;
+}
+.dugme-gelir {
+  background: linear-gradient(135deg, #c6d6f6 0%, #d3c8f0 100%);
+  color: #26325e;
+}
+html.dark .dugme-gider {
+  background: linear-gradient(135deg, #6b3550 0%, #4f3038 100%);
+  color: #fbe4ec;
+}
+html.dark .dugme-gelir {
+  background: linear-gradient(135deg, #2f3a6b 0%, #3d3563 100%);
+  color: #e3e9ff;
+}
+
 body {
   @apply bg-zinc-200 font-sans text-zinc-900 antialiased dark:bg-black dark:text-zinc-100;
 }

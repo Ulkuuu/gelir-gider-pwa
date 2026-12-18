@@ -75,7 +75,7 @@ export function BalanceCard({
         <button
           type="button"
           onClick={() => add("gider")}
-          className="flex h-14 items-center justify-center gap-2 rounded-full bg-pink-600 text-[15px] font-medium text-white transition active:scale-[0.97]"
+          className="flex h-14 items-center justify-center gap-2 rounded-full dugme-gider text-[15px] font-medium transition active:scale-[0.97]"
         >
           <Minus className="size-[18px]" />
           Gider ekle
@@ -83,7 +83,7 @@ export function BalanceCard({
         <button
           type="button"
           onClick={() => add("gelir")}
-          className="flex h-14 items-center justify-center gap-2 rounded-full bg-blue-600 text-[15px] font-medium text-white transition active:scale-[0.97]"
+          className="flex h-14 items-center justify-center gap-2 rounded-full dugme-gelir text-[15px] font-medium transition active:scale-[0.97]"
         >
           <Plus className="size-[18px]" />
           Gelir ekle
