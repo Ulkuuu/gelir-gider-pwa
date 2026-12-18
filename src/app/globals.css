@@ -464,11 +464,17 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Hareket azaltılmışsa kasa kapalı ve sabit durur. */
-  *,
-  *::before,
-  *::after {
+  /*
+   * Kasa hariç: açılış ekranının bütün anlamı bu kısa animasyon (kasa açılıp kapanır).
+   * Yalnızca sürekli sallanma kapatılır.
+   */
+  *:not(.kasa3d, .kasa3d *),
+  *:not(.kasa3d, .kasa3d *)::before,
+  *:not(.kasa3d, .kasa3d *)::after {
     animation: none !important;
     transition: none !important;
+  }
+  .k-kutu {
+    animation: none !important;
   }
 }
