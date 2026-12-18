@@ -7,7 +7,6 @@ import { CardsSection } from "@/components/ozet/CardsSection";
 import { LocalImportCard } from "@/components/ozet/LocalImportCard";
 import { RecurringDue } from "@/components/ozet/Recurring";
 import { SpendingCard } from "@/components/ozet/SpendingCard";
-import { PageHeader } from "@/components/PageHeader";
 import { TransactionFeed } from "@/components/TransactionFeed";
 import { cardTotals, useCardsSnapshot } from "@/lib/cards";
 import { sortTransactions, useRecurringRules, useTransactions } from "@/lib/store";
@@ -27,6 +26,16 @@ function DateBadge({ today }: { today: string }) {
   );
 }
 
+/** Özet'te görünür başlık yok; ekran okuyucular için gizli h1 ve sağda tarih rozeti kalır. */
+function OzetBaslik({ children }: { children?: React.ReactNode }) {
+  return (
+    <header className="mb-4 flex min-h-16 items-center justify-end">
+      <h1 className="sr-only">Özet</h1>
+      {children}
+    </header>
+  );
+}
+
 export default function OzetPage() {
   const transactions = useTransactions();
   const rules = useRecurringRules();
@@ -38,7 +47,7 @@ export default function OzetPage() {
   if (!transactions || !rules || !today || cardsLoading) {
     return (
       <>
-        <PageHeader title="Özet" />
+        <OzetBaslik />
         <BalanceCard />
       </>
     );
@@ -60,7 +69,9 @@ export default function OzetPage() {
 
   return (
     <>
-      <PageHeader title="Özet" description="Bugün" action={<DateBadge today={today} />} />
+      <OzetBaslik>
+        <DateBadge today={today} />
+      </OzetBaslik>
 
       <BalanceCard
         totals={{
