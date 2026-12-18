@@ -2,6 +2,7 @@
 
 import { Minus, Plus } from "lucide-react";
 import { useAddTransaction } from "@/components/AppShell";
+import { Ikon3D } from "@/components/Ikon3D";
 import { formatTL } from "@/lib/format";
 
 /** Özet ekranının başındaki bakiye kartı, bu ayın gelir/gideri ve anlık ekleme düğmeleri. */
@@ -25,7 +26,8 @@ export function BalanceCard({
 
   return (
     <section aria-label="Bakiye">
-      <div className="gradyan flex min-h-44 flex-col justify-between rounded-3xl p-5">
+      <div className="gradyan relative flex min-h-44 flex-col justify-between rounded-3xl p-5">
+        <Ikon3D ad="kese" className="pointer-events-none absolute -top-4 right-2 size-28 drop-shadow-lg" />
         <p className="text-[14px] opacity-60">Toplam bakiyen</p>
         <div>
           <p className="break-words text-[38px] leading-none font-light tracking-tight tabular-nums">

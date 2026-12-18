@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { PartyPopper, PiggyBank, Plus, Trash2, X } from "lucide-react";
+import { PartyPopper, Plus, Trash2, X } from "lucide-react";
 import { useToast } from "@/components/AppShell";
+import { Ikon3D } from "@/components/Ikon3D";
 import { formatTL, parseAmount, sanitizeAmountInput } from "@/lib/format";
 import { addDeposit, addSavingsGoal, removeDeposit, removeSavingsGoal } from "@/lib/store";
 import type { SavingsGoal } from "@/lib/types";
@@ -222,6 +223,7 @@ function GoalCard({
   return (
     <li data-goal={goal.name} className="rounded-2xl bg-white p-4 dark:bg-zinc-900">
       <div className="flex items-center gap-3">
+        <Ikon3D ad={done ? "para" : "kumbara"} className="-ml-1 size-12 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium">{goal.name}</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -356,6 +358,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
         </ul>
       ) : (
         <div className="rounded-2xl bg-white p-5 text-center dark:bg-zinc-900">
+          <Ikon3D ad="kumbara" className="mx-auto mb-1 size-28" />
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Tatil, telefon… Bir hedef koy.
           </p>
@@ -364,7 +367,7 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
             onClick={() => setCreating(true)}
             className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-marka-600 text-sm font-semibold text-white"
           >
-            <PiggyBank className="size-5" />
+            <Plus className="size-5" />
             Hedef oluştur
           </button>
         </div>

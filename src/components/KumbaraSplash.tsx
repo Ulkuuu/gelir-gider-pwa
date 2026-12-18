@@ -55,6 +55,26 @@ export function KumbaraResmi() {
           <stop offset="0" stopColor="#fde047" />
           <stop offset="1" stopColor="#f59e0b" />
         </linearGradient>
+        {/* 3D görünüm: camsı gövde, yuvarlak hissi veren bacak/kulak ve kalınlıklı altın para */}
+        <linearGradient id="kumbara-cam" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
+          <stop offset="0.6" stopColor="#fff" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.2" />
+        </linearGradient>
+        <linearGradient id="kumbara-beyaz" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#f1c9d6" />
+        </linearGradient>
+        <radialGradient id="kumbara-para" cx="0.35" cy="0.3" r="0.85">
+          <stop offset="0" stopColor="#fff3b0" />
+          <stop offset="0.45" stopColor="#fbbf24" />
+          <stop offset="1" stopColor="#c2740a" />
+        </radialGradient>
+        <linearGradient id="kumbara-kenar" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fde68a" />
+          <stop offset="0.5" stopColor="#d97706" />
+          <stop offset="1" stopColor="#92400e" />
+        </linearGradient>
       </defs>
 
       <ellipse cx="120" cy="226" rx="92" ry="7" fill="black" opacity="0.12" />
@@ -68,12 +88,12 @@ export function KumbaraResmi() {
           strokeWidth="5"
           strokeLinecap="round"
         />
-        <rect x="64" y="196" width="28" height="30" rx="12" fill="white" />
-        <rect x="144" y="196" width="28" height="30" rx="12" fill="white" />
-        <path d="M152 100c2-30 20-42 38-42 4 22-2 42-16 54z" fill="white" />
+        <rect x="64" y="196" width="28" height="30" rx="12" fill="url(#kumbara-beyaz)" />
+        <rect x="144" y="196" width="28" height="30" rx="12" fill="url(#kumbara-beyaz)" />
+        <path d="M152 100c2-30 20-42 38-42 4 22-2 42-16 54z" fill="url(#kumbara-beyaz)" />
 
         {/* cam gövde ve içinde yükselen altın */}
-        <ellipse cx="118" cy="150" rx="84" ry="64" fill="white" fillOpacity="0.22" />
+        <ellipse cx="118" cy="150" rx="84" ry="64" fill="url(#kumbara-cam)" />
         <g clipPath="url(#kumbara-govde)">
           <g ref={fill} className="kumbara-dolum">
             <path
@@ -92,6 +112,9 @@ export function KumbaraResmi() {
           stroke="white"
           strokeWidth="6"
         />
+        {/* ışık yansımaları */}
+        <ellipse cx="78" cy="116" rx="30" ry="11" transform="rotate(-24 78 116)" fill="white" opacity="0.5" />
+        <ellipse cx="62" cy="138" rx="5" ry="4" fill="white" opacity="0.55" />
         <text
           ref={percent}
           x="112"
@@ -119,10 +142,29 @@ export function KumbaraResmi() {
             {/* Yatay ve dikey hareket ayrı hızlarda: birlikte dökülme kavisini çizerler. */}
             <g className="kumbara-savrul" style={{ animationDelay: `${coin.delay}s` }}>
               <g className="kumbara-para" style={{ animationDelay: `${coin.delay}s` }}>
-                <circle r="17" fill="#fbbf24" stroke="#d97706" strokeWidth="3.5" />
-                <text y="7.5" textAnchor="middle" fontSize="21" fontWeight="700" fill="#92400e">
+                <circle cy="3.5" r="17" fill="#9a5206" />
+                <circle r="17" fill="url(#kumbara-kenar)" />
+                <circle r="13.5" fill="url(#kumbara-para)" />
+                <text
+                  y="7.5"
+                  textAnchor="middle"
+                  fontSize="20"
+                  fontWeight="800"
+                  fill="#b45f06"
+                  stroke="#fff3b0"
+                  strokeWidth="0.8"
+                  paintOrder="stroke"
+                >
                   ₺
                 </text>
+                <path
+                  d="M-9 -6A11 11 0 0 1 2 -11"
+                  fill="none"
+                  stroke="#fff"
+                  strokeOpacity="0.6"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
               </g>
             </g>
           </g>

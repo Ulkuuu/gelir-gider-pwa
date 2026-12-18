@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, Plus, Search, X } from "lucide-react";
 import { useAddTransaction } from "@/components/AppShell";
+import { Ikon3D } from "@/components/Ikon3D";
 import { MonthSelect } from "@/components/MonthSelect";
 import { PageHeader } from "@/components/PageHeader";
 import { TransactionFeed } from "@/components/TransactionFeed";
@@ -123,6 +124,7 @@ export default function IslemlerPage() {
         <TransactionFeed transactions={visible} swipeable totals={q === ""} />
       ) : (
         <div className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+          <Ikon3D ad="banknot" className="mx-auto mb-1 size-20" />
           <p>{q ? `“${query.trim()}” için sonuç bulunamadı.` : "Bu dönemde işlem yok."}</p>
           {selected !== "tumu" && (
             <button

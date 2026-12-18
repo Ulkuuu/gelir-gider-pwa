@@ -8,6 +8,7 @@ import {
   sumByCategory,
   type Change,
 } from "@/lib/analytics";
+import { Ikon3D } from "@/components/Ikon3D";
 import { CATEGORIES } from "@/lib/categories";
 import { formatMonth, formatTL, fromISODate } from "@/lib/format";
 import type { Transaction } from "@/lib/types";
@@ -180,9 +181,12 @@ export function MonthComparison({
           </ul>
         </div>
       ) : (
-        <p className="rounded-3xl bg-white p-8 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
-          Bu iki dönemde kayıtlı gider yok. Gider ekledikçe kıyaslama burada görünecek.
-        </p>
+        <div className="rounded-3xl bg-white p-8 text-center dark:bg-zinc-900">
+          <Ikon3D ad="para" className="mx-auto mb-1 size-24" />
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Bu iki dönemde kayıtlı gider yok. Gider ekledikçe kıyaslama burada görünecek.
+          </p>
+        </div>
       )}
     </>
   );

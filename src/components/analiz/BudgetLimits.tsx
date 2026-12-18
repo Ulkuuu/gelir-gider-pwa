@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { BudgetSheet } from "./BudgetSheet";
+import { Ikon3D } from "@/components/Ikon3D";
 import { budgetLevel, sumByCategory, type BudgetLevel } from "@/lib/analytics";
 import { getCategory } from "@/lib/categories";
 import { formatMonth, formatTL } from "@/lib/format";
@@ -107,6 +108,7 @@ export function BudgetLimits({
         </div>
       ) : (
         <div className="rounded-3xl bg-white p-6 text-center dark:bg-zinc-900">
+          <Ikon3D ad="kese" className="mx-auto mb-1 size-24" />
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Henüz limit belirlemedin. Kategorilerine aylık limit koy, ne kadarını kullandığını
             buradan takip et.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Ikon3D } from "@/components/Ikon3D";
 import { categoryTotals } from "@/lib/analytics";
 import { formatTL } from "@/lib/format";
 import type { CategoryId, Transaction, TransactionType } from "@/lib/types";
@@ -156,9 +157,12 @@ export function CategoryDistribution({ transactions }: { transactions: Transacti
             </ul>
           </>
         ) : (
-          <p className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
-            Bu dönemde {type === "gider" ? "gider" : "gelir"} kaydı yok.
-          </p>
+          <div className="py-6 text-center">
+            <Ikon3D ad="para" className="mx-auto size-24" />
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              Bu dönemde {type === "gider" ? "gider" : "gelir"} kaydı yok.
+            </p>
+          </div>
         )}
       </div>
     </section>
