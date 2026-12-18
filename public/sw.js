@@ -1,6 +1,6 @@
 // Çevrimdışı destek. Yalnızca uygulamanın kabuğu saklanır: sayfaların HTML'i, derlenmiş
 // JS/CSS ve ikonlar. Kullanıcı verileri Supabase'den (farklı origin) gelir ve buraya girmez.
-const VERSION = "v14";
+const VERSION = "v15";
 const PAGES = `gelir-gider-sayfalar-${VERSION}`;
 const ASSETS = `gelir-gider-dosyalar-${VERSION}`;
 const OFFLINE_URL = "/offline.html";

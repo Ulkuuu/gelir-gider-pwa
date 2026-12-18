@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Repeat, X } from "lucide-react";
+import { Camera, Repeat, X } from "lucide-react";
 import { DatePicker } from "./DatePicker";
 import { CATEGORIES } from "@/lib/categories";
-import { formatTL, parseAmount, sanitizeAmountInput, todayISO } from "@/lib/format";
+import { formatDate, formatTL, parseAmount, sanitizeAmountInput, todayISO } from "@/lib/format";
 import { favoriteCategories } from "@/lib/onboarding";
+import { kurusToInput, parseReceipt } from "@/lib/receipt";
+import { readReceiptText, type ScanStage } from "@/lib/receiptScan";
 import { addRecurringRule, addTransaction } from "@/lib/store";
 import type { CategoryId, TransactionType } from "@/lib/types";
 
@@ -27,6 +29,13 @@ export function AddTransactionSheet({
   const [saving, setSaving] = useState(false);
   const [favorites, setFavorites] = useState<CategoryId[]>([]);
   const amountRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  /** Açıklamaya son fişten yazdığımız metin; kullanıcı elle yazdıysa üzerine yazılmaz. */
+  const scannedDescription = useRef("");
+  /** Tutar kutusuna son fişten yazdığımız değer; yeni fişte bulunamazsa eskisi silinir. */
+  const scannedAmount = useRef("");
+  const [scan, setScan] = useState<{ stage: ScanStage; progress: number } | null>(null);
+  const [scanNote, setScanNote] = useState<{ text: string; warn: boolean } | null>(null);
 
   useEffect(() => {
     void favoriteCategories().then(setFavorites);
@@ -53,6 +62,52 @@ export function AddTransactionSheet({
     if (next === type) return;
     setType(next);
     setCategory(null);
+    setScanNote(null);
+  }
+
+  /** Fiş fotoğrafını telefonda okur; bulduklarını forma doldurur, kaydetmeden önce kullanıcı kontrol eder. */
+  async function scanReceipt(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || scan) return;
+    setScanNote(null);
+    setScan({ stage: "hazirlaniyor", progress: 0 });
+    try {
+      const text = await readReceiptText(file, (stage, progress) => setScan({ stage, progress }));
+      const info = parseReceipt(text, todayISO());
+      if (info.amount !== null) {
+        scannedAmount.current = kurusToInput(info.amount);
+        setAmount(scannedAmount.current);
+      } else if (amount === scannedAmount.current) {
+        setAmount("");
+      }
+      if (info.date) setDate(info.date);
+      if (info.merchant && (!description.trim() || description === scannedDescription.current)) {
+        setDescription(info.merchant);
+        scannedDescription.current = info.merchant;
+      }
+      if (info.category && CATEGORIES.some((c) => c.id === info.category && c.type === "gider")) {
+        setCategory(info.category);
+      }
+      if (info.amount === null) {
+        setScanNote({ text: "Fişte tutarı bulamadım. Tutarı elle yazar mısın?", warn: true });
+      } else {
+        const parts = [formatTL(info.amount), info.date ? formatDate(info.date) : null, info.merchant];
+        setScanNote({
+          text: `Fişten okundu: ${parts.filter(Boolean).join(" · ")}. ${
+            info.amountGuessed ? "Tutarı tahmin ettim, " : ""
+          }Kaydetmeden önce kontrol et.`,
+          warn: info.amountGuessed,
+        });
+      }
+    } catch {
+      setScanNote({
+        text: "Fiş okunamadı. Fotoğrafı daha net ve düz çekmeyi dene ya da bilgileri elle gir.",
+        warn: true,
+      });
+    } finally {
+      setScan(null);
+    }
   }
 
   async function submit(e: React.FormEvent) {
@@ -110,6 +165,54 @@ export function AddTransactionSheet({
               </button>
             ))}
           </div>
+
+          {type === "gider" && (
+            <div>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                onChange={scanReceipt}
+                className="hidden"
+                tabIndex={-1}
+              />
+              <button
+                type="button"
+                disabled={scan !== null}
+                onClick={() => fileRef.current?.click()}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-zinc-100 text-sm font-medium transition active:scale-[0.98] disabled:opacity-70 dark:bg-zinc-800"
+              >
+                <Camera className="size-[18px]" />
+                {scan === null
+                  ? "Fişin fotoğrafını çek veya seç"
+                  : scan.stage === "hazirlaniyor"
+                    ? "Fotoğraf hazırlanıyor…"
+                    : scan.stage === "yukleniyor"
+                      ? "Okuma aracı yükleniyor…"
+                      : `Fiş okunuyor… %${Math.round(scan.progress * 100)}`}
+              </button>
+              {scan !== null && (
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                  <div
+                    className="h-full rounded-full bg-marka-600 transition-[width] duration-300"
+                    style={{
+                      width: `${scan.stage === "okunuyor" ? Math.max(scan.progress * 100, 8) : scan.stage === "yukleniyor" ? 6 : 3}%`,
+                    }}
+                  />
+                </div>
+              )}
+              {scanNote && (
+                <p
+                  role="status"
+                  className={`mt-2 px-2 text-[13px] leading-snug ${
+                    scanNote.warn ? "text-amber-700 dark:text-amber-400" : "text-zinc-600 dark:text-zinc-300"
+                  }`}
+                >
+                  {scanNote.text}
+                </p>
+              )}
+            </div>
+          )}
 
           <label className="gradyan block rounded-3xl px-4 py-5 text-center">
             <span className="text-xs font-medium opacity-60">Tutar</span>

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hazır kütüphane dosyaları (fiş okuma motoru): kendi kodumuz değil.
+    "public/ocr/**",
   ]),
 ]);
 
