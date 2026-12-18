@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Repeat, X } from "lucide-react";
+import { CreditCard, Repeat, X } from "lucide-react";
 import { DatePicker } from "./DatePicker";
+import { colorOf, useCards } from "@/lib/cards";
 import { CATEGORIES } from "@/lib/categories";
 import { formatTL, parseAmount, sanitizeAmountInput, todayISO } from "@/lib/format";
 import { favoriteCategories } from "@/lib/onboarding";
 import { addRecurringRule, addTransaction } from "@/lib/store";
 import type { CategoryId, TransactionType } from "@/lib/types";
+
+const LAST_CARD_KEY = "gelir-gider-son-kart";
 
 export function AddTransactionSheet({
   initialType = "gider",
@@ -26,6 +29,16 @@ export function AddTransactionSheet({
   const [repeat, setRepeat] = useState(false);
   const [saving, setSaving] = useState(false);
   const [favorites, setFavorites] = useState<CategoryId[]>([]);
+  const cards = useCards();
+  // Seçilen kart hatırlanır; kart silinmişse seçim yok sayılır.
+  const [chosenCard, setChosenCard] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LAST_CARD_KEY) || null;
+    } catch {
+      return null;
+    }
+  });
+  const cardId = cards?.some((c) => c.id === chosenCard) ? chosenCard : null;
   const amountRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -60,9 +73,15 @@ export function AddTransactionSheet({
     if (kurus === null || category === null || saving) return;
     setSaving(true);
     const fields = { type, amount: kurus, category, description: description.trim() };
-    if (!(await addTransaction({ ...fields, date }))) {
+    if (!(await addTransaction({ ...fields, date, cardId }))) {
       setSaving(false);
       return;
+    }
+    try {
+      if (cardId) localStorage.setItem(LAST_CARD_KEY, cardId);
+      else localStorage.removeItem(LAST_CARD_KEY);
+    } catch {
+      // Seçimi hatırlayamamak işlemi etkilemez.
     }
     // Kural kaydedilemezse depo kullanıcıyı uyarır; işlem zaten eklendiği için pencere kapanır.
     if (!repeat || (await addRecurringRule({ ...fields, startDate: date }))) onSaved();
@@ -165,6 +184,39 @@ export function AddTransactionSheet({
               })}
             </div>
           </fieldset>
+
+          {cards && cards.length > 0 && (
+            <fieldset>
+              <legend className="mb-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                Hangi kart?
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {[null, ...cards].map((c) => {
+                  const active = (c?.id ?? null) === cardId;
+                  return (
+                    <button
+                      key={c?.id ?? "kartsiz"}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setChosenCard(c?.id ?? null)}
+                      className={`flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
+                        active
+                          ? "bg-marka-600 text-white"
+                          : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                      }`}
+                    >
+                      {c ? (
+                        <span className={`size-2.5 rounded-full ${colorOf(c.color).dot} ring-1 ring-white/60`} />
+                      ) : (
+                        <CreditCard className="size-[18px]" />
+                      )}
+                      {c ? c.name : "Kartsız / nakit"}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
 
           <div>
             <p className="mb-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">Tarih</p>
