@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Gelir-Gider Takip",
   "short_name": "Gelir-Gider",
-  "description": "Kişisel ve ortak gelir-gider takip uygulaması",
+  "description": "Kişisel gelir-gider takip uygulaması",
   "lang": "tr",
   "dir": "ltr",
   "start_url": "/",

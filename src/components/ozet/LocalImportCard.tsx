@@ -31,7 +31,7 @@ export function LocalImportCard() {
           <h2 className="text-[15px] font-semibold">Bu cihazda {count} eski kaydın var</h2>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
             İşlemlerin, tekrarlayanların, limitlerin ve hedeflerin hesabına aktarılabilir. Cihazdaki
-            kopyaları silinmez. Eski gruplar aktarılmaz.
+            kopyaları silinmez.
           </p>
         </div>
       </div>

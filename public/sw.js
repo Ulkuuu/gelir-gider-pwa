@@ -1,13 +1,13 @@
 // Çevrimdışı destek. Yalnızca uygulamanın kabuğu saklanır: sayfaların HTML'i, derlenmiş
 // JS/CSS ve ikonlar. Kullanıcı verileri Supabase'den (farklı origin) gelir ve buraya girmez.
-const VERSION = "v8";
+const VERSION = "v9";
 const PAGES = `gelir-gider-sayfalar-${VERSION}`;
 const ASSETS = `gelir-gider-dosyalar-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/manifest.json", "/icon-192.png", "/icon-512.png"];
 
-// Oturum ve davet adresleri (kod taşırlar) önbelleğe yazılmaz.
-const cacheablePage = (pathname) => !pathname.startsWith("/auth/") && pathname !== "/davet";
+// Oturum adresleri önbelleğe yazılmaz.
+const cacheablePage = (pathname) => !pathname.startsWith("/auth/");
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -32,7 +32,7 @@ self.addEventListener("activate", (event) => {
 // Giriş ekranına yapılan yönlendirmeler sayfanın kendisi diye saklanmasın.
 const storable = (response) => response.ok && !response.redirected;
 
-// Sayfalar sorgu kısmı olmadan saklanır: /gruplar/detay?id=... hep aynı kabuktur.
+// Sayfalar sorgu kısmı olmadan saklanır: aynı sayfa her sorguda aynı kabuktur.
 async function page(event, url) {
   const key = url.origin + url.pathname;
   try {

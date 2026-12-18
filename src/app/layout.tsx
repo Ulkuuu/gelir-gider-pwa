@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Gelir-Gider Takip",
-  description: "Kişisel ve ortak gelir-gider takip uygulaması",
+  description: "Kişisel gelir-gider takip uygulaması",
   manifest: "/manifest.json",
   appleWebApp: { capable: true, title: "Gelir-Gider", statusBarStyle: "black-translucent" },
   // Next yalnızca yeni adı (mobile-web-app-capable) basar; iOS Safari için eskisi de gerekli.

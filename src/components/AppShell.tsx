@@ -31,7 +31,7 @@ export function useAddTransaction() {
 }
 
 /** Alt menünün ve "+" butonunun görünmediği ekranlar */
-const BARE_PATHS = ["/giris", "/kurulum", "/davet", "/tanisalim"];
+const BARE_PATHS = ["/giris", "/kurulum", "/tanisalim"];
 
 const TABS = [
   { href: "/", label: "Özet", icon: House },
@@ -43,11 +43,7 @@ const TABS = [
 
 function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: string }) {
   const { href, label, icon: Icon } = tab;
-  // Gruplar, Profil'in içinden açılır.
-  const active =
-    pathname === href ||
-    (href !== "/" && pathname.startsWith(href + "/")) ||
-    (href === "/profil" && pathname.startsWith("/gruplar"));
+  const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
   return (
     <Link
       href={href}

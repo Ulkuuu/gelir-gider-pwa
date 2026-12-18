@@ -199,7 +199,7 @@ export default function GirisPage() {
         </span>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">Gelir-Gider Takip</h1>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Kişisel ve ortak harcamaların tek yerde
+          Gelir ve harcamaların tek yerde
         </p>
       </div>
       <Suspense fallback={<div className="h-64" />}>

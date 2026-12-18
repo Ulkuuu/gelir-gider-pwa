@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ChevronRight, LogOut, Pencil, Users } from "lucide-react";
+import { LogOut, Pencil } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { FixedItems } from "@/components/profil/FixedItems";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -119,16 +118,6 @@ export default function ProfilPage() {
       <section aria-label="Diğer" className="mt-6">
         <h2 className="mb-2 px-1 text-[17px] font-semibold">Diğer</h2>
         <div className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:divide-zinc-800 dark:bg-zinc-900">
-          <Link href="/gruplar" className="flex min-h-14 items-center gap-3 px-4">
-            <Users className="size-5 shrink-0 text-zinc-500 dark:text-zinc-400" />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-medium">Ortak gruplarım</span>
-              <span className="block text-xs text-zinc-500 dark:text-zinc-400">
-                Arkadaşlarınla harcamaları paylaş
-              </span>
-            </span>
-            <ChevronRight className="size-[18px] shrink-0 text-zinc-400" />
-          </Link>
           <ThemeToggle />
           <button
             type="button"

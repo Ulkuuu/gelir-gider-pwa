@@ -54,38 +54,3 @@ export interface SavingsGoal {
   /** Aylık hedeflerde ilerleme yalnızca içinde bulunulan ayın kayıtlarından hesaplanır */
   monthly: boolean;
 }
-
-export interface GroupSummary {
-  id: string;
-  name: string;
-  member_count: number;
-  /** Grubun toplam harcaması, kuruş */
-  total: number;
-}
-
-export interface GroupMember {
-  id: string;
-  full_name: string | null;
-  avatar_url: string | null;
-}
-
-export interface SharedExpense {
-  id: string;
-  description: string;
-  /** Kuruş cinsinden */
-  amount: number;
-  paid_by: string;
-  created_by: string;
-  /** YYYY-MM-DD */
-  date: string;
-  splits: { user_id: string; amount: number }[];
-}
-
-export interface GroupDetail {
-  id: string;
-  name: string;
-  created_by: string | null;
-  invite_code: string;
-  members: GroupMember[];
-  expenses: SharedExpense[];
-}
