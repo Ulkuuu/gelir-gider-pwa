@@ -77,7 +77,7 @@ export function AddTransactionSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="ekle-baslik"
-        className="relative flex max-h-[92dvh] w-full max-w-md animate-sheet-up flex-col rounded-t-3xl bg-white shadow-2xl dark:bg-zinc-900"
+        className="relative flex max-h-[92dvh] w-full max-w-md animate-sheet-up flex-col rounded-t-[2rem] bg-white shadow-2xl dark:bg-zinc-900"
       >
         <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         <div className="flex items-center justify-between px-5 pt-2 pb-3">
@@ -95,19 +95,15 @@ export function AddTransactionSheet({
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 pb-4">
-          <div className="grid grid-cols-2 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
+          <div className="grid grid-cols-2 rounded-full bg-zinc-100 p-1 dark:bg-zinc-800">
             {(["gider", "gelir"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 aria-pressed={type === t}
                 onClick={() => changeType(t)}
-                className={`h-10 rounded-lg text-sm font-semibold transition-colors ${
-                  type === t
-                    ? t === "gider"
-                      ? "bg-white text-red-600 shadow-sm dark:bg-zinc-700 dark:text-red-400"
-                      : "bg-white text-emerald-600 shadow-sm dark:bg-zinc-700 dark:text-emerald-400"
-                    : "text-zinc-500 dark:text-zinc-400"
+                className={`h-11 rounded-full text-sm font-semibold transition-colors ${
+                  type === t ? "bg-marka-600 text-white" : "text-zinc-500 dark:text-zinc-400"
                 }`}
               >
                 {t === "gider" ? "Gider" : "Gelir"}
@@ -115,10 +111,10 @@ export function AddTransactionSheet({
             ))}
           </div>
 
-          <label className="block text-center">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Tutar</span>
+          <label className="gradyan block rounded-3xl px-4 py-5 text-center">
+            <span className="text-xs font-medium opacity-60">Tutar</span>
             <span className="mt-1 flex items-center justify-center gap-1">
-              <span className="text-4xl font-semibold text-zinc-400">₺</span>
+              <span className="text-4xl font-light opacity-50">₺</span>
               <input
                 ref={amountRef}
                 value={amount}
@@ -128,10 +124,10 @@ export function AddTransactionSheet({
                 autoComplete="off"
                 placeholder="0,00"
                 style={{ width: `${Math.max(amount.length, 4) + 0.5}ch` }}
-                className="max-w-full bg-transparent text-5xl font-bold tracking-tight tabular-nums outline-none placeholder:text-zinc-300 dark:placeholder:text-zinc-700"
+                className="max-w-full bg-transparent text-5xl font-light tracking-tight tabular-nums outline-none placeholder:text-black/25 dark:placeholder:text-white/30"
               />
             </span>
-            <span className="mt-1 block h-5 text-sm text-zinc-500 tabular-nums dark:text-zinc-400">
+            <span className="mt-1 block h-5 text-sm opacity-60 tabular-nums">
               {kurus !== null ? formatTL(kurus) : ""}
             </span>
           </label>
@@ -221,7 +217,7 @@ export function AddTransactionSheet({
           <button
             type="submit"
             disabled={!canSave}
-            className="h-13 w-full rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-14 w-full rounded-full bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             {saving
               ? "Kaydediliyor…"

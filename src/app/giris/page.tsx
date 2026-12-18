@@ -90,7 +90,7 @@ function AuthForm() {
 
   if (confirmationSent) {
     return (
-      <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-8 text-center dark:bg-zinc-900">
+      <div className="rounded-3xl bg-white p-8 text-center dark:bg-zinc-900">
         <MailCheck className="mx-auto size-12 text-emerald-600 dark:text-emerald-400" />
         <h2 className="mt-4 text-lg font-semibold">E-postanı kontrol et</h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
@@ -180,7 +180,7 @@ function AuthForm() {
         <button
           type="submit"
           disabled={busy}
-          className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:opacity-60"
         >
           {busy && <Loader2 className="size-5 animate-spin" />}
           {mode === "giris" ? "Giriş Yap" : "Kayıt Ol"}

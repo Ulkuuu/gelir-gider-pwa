@@ -5,35 +5,39 @@
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 
-  /* Palet: adaçayı yeşili vurgu; griler de hafifçe yeşile çalar. */
-  --color-marka-50: #f3f6f3;
-  --color-marka-100: #e4ece4;
-  --color-marka-200: #cbdacb;
-  --color-marka-300: #a7bfa8;
-  --color-marka-400: #7f9f82;
-  --color-marka-500: #628466;
-  --color-marka-600: #4f6d54;
-  --color-marka-700: #415945;
-  --color-marka-800: #364839;
-  --color-marka-900: #2e3c30;
-  --color-marka-950: #172019;
+  /*
+   * Palet: nötr gri-beyaz zemin, siyah ana renk ("marka"). Açık temada sayfa beyaz, kartlar
+   * (bg-white) hafif gri; pembe-lavanta geçişi .gradyan sınıfıyla verilir.
+   * Koyu temada marka rengi açık griye döner (aşağıda html.dark içinde).
+   */
+  --color-marka-50: #f6f6f8;
+  --color-marka-100: #ececef;
+  --color-marka-200: #d9d9de;
+  --color-marka-300: #bcbcc4;
+  --color-marka-400: #a3a3ad;
+  --color-marka-500: #66666f;
+  --color-marka-600: #151517;
+  --color-marka-700: #232326;
+  --color-marka-800: #2f2f33;
+  --color-marka-900: #1a1a1d;
+  --color-marka-950: #0e0e10;
 
-  --color-zinc-50: #f6f4ee;
-  --color-white: #fdfcf8;
-  --color-zinc-100: #edece4;
-  --color-zinc-200: #e3e2d8;
-  --color-zinc-300: #cdd2c7;
-  --color-zinc-400: #9ba296;
-  --color-zinc-500: #6f766b;
-  --color-zinc-600: #545b51;
-  --color-zinc-700: #3a403a;
-  --color-zinc-800: #2b302b;
-  --color-zinc-900: #212521;
-  --color-zinc-950: #171a17;
+  --color-zinc-50: #ffffff;
+  --color-white: #f6f6f8;
+  --color-zinc-100: #ececef;
+  --color-zinc-200: #e6e6ea;
+  --color-zinc-300: #d0d0d6;
+  --color-zinc-400: #a0a0a9;
+  --color-zinc-500: #6e6e77;
+  --color-zinc-600: #55555c;
+  --color-zinc-700: #3b3b41;
+  --color-zinc-800: #26262a;
+  --color-zinc-900: #1a1a1d;
+  --color-zinc-950: #0e0e10;
 
-  --radius-xl: 0.625rem;
-  --radius-2xl: 0.75rem;
-  --radius-3xl: 0.875rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 
   --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-in: fade-in 0.2s ease-out;
@@ -59,6 +63,22 @@ html {
 
 html.dark {
   color-scheme: dark;
+  /* Koyu temada ana düğme ve vurgular açık gridir; üstündeki yazı koyu olur. */
+  --color-marka-600: #f2f2f5;
+  --color-marka-700: #d9d9de;
+}
+html.dark .bg-marka-600 {
+  color: #0e0e10;
+}
+
+/* Pembe-lavanta geçişli yüzey (bakiye kartı, tarih rozeti, tutar kutusu). */
+.gradyan {
+  background: linear-gradient(135deg, #cfd1f0 0%, #ecc4c2 100%);
+  color: #17171a;
+}
+html.dark .gradyan {
+  background: linear-gradient(135deg, #34365c 0%, #5c3d42 100%);
+  color: #f4f4f6;
 }
 
 body {
@@ -77,12 +97,12 @@ body {
     inset: 0 0 auto;
     z-index: 30;
     height: env(safe-area-inset-top);
-    background: #4f6d54;
+    background: #ffffff;
     pointer-events: none;
   }
 
   html.dark body::before {
-    background: #171a17;
+    background: #0e0e10;
   }
 }
 

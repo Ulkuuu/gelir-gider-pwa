@@ -9,9 +9,22 @@ import { SpendingCard } from "@/components/ozet/SpendingCard";
 import { PageHeader } from "@/components/PageHeader";
 import { TransactionFeed } from "@/components/TransactionFeed";
 import { cardTotals, useCardsSnapshot } from "@/lib/cards";
-import { formatMonth } from "@/lib/format";
 import { sortTransactions, useRecurringRules, useTransactions } from "@/lib/store";
 import { useToday } from "@/lib/useToday";
+
+/** Sağ üstteki pembe-lavanta tarih rozeti: gün ve ay adı. */
+function DateBadge({ today }: { today: string }) {
+  const [y, m, d] = today.split("-").map(Number);
+  const monthName = new Date(y, m - 1, d).toLocaleDateString("tr-TR", { month: "long" });
+  return (
+    <div className="gradyan grid size-16 shrink-0 place-items-center rounded-2xl text-center leading-tight">
+      <div>
+        <p className="text-[22px] font-bold">{d}</p>
+        <p className="-mt-0.5 text-[12px] opacity-70">{monthName}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function OzetPage() {
   const transactions = useTransactions();
@@ -46,14 +59,7 @@ export default function OzetPage() {
 
   return (
     <>
-      <PageHeader
-        title="Özet"
-        action={
-          <span className="text-[13px] font-medium text-zinc-500 dark:text-zinc-400">
-            {formatMonth(month)}
-          </span>
-        }
-      />
+      <PageHeader title="Özet" description="Bugün" action={<DateBadge today={today} />} />
 
       <BalanceCard
         totals={{
@@ -86,7 +92,7 @@ export default function OzetPage() {
       {recent.length > 0 ? (
         <TransactionFeed transactions={recent} totals={false} />
       ) : (
-        <p className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-2xl bg-white p-6 text-center text-sm text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
           Henüz işlem yok. Bir şey harcadığında yukarıdan “Gider ekle”ye dokun.
         </p>
       )}

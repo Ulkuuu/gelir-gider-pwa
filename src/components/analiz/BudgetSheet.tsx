@@ -65,7 +65,7 @@ export function BudgetSheet({ limits, onClose }: { limits: BudgetLimit[]; onClos
         role="dialog"
         aria-modal="true"
         aria-labelledby="butce-modal-baslik"
-        className="relative flex max-h-[92dvh] w-full max-w-md animate-sheet-up flex-col rounded-t-3xl bg-white shadow-2xl dark:bg-zinc-900"
+        className="relative flex max-h-[92dvh] w-full max-w-md animate-sheet-up flex-col rounded-t-[2rem] bg-white shadow-2xl dark:bg-zinc-900"
       >
         <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         <div className="flex items-center justify-between px-5 pt-2 pb-1">
@@ -129,7 +129,7 @@ export function BudgetSheet({ limits, onClose }: { limits: BudgetLimit[]; onClos
           <button
             type="submit"
             disabled={hasError || saving}
-            className="h-13 w-full rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-14 w-full rounded-full bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             Kaydet
           </button>

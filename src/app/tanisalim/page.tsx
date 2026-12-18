@@ -236,7 +236,7 @@ export default function TanisalimPage() {
               </button>
             ))}
             {incomeType !== null && incomeType !== "Gelirim yok" && (
-              <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
+              <div className="rounded-3xl bg-white p-4 dark:bg-zinc-900">
                 <AmountAndDay
                   name={incomeType}
                   amount={income.amount}
@@ -254,7 +254,7 @@ export default function TanisalimPage() {
           [...FIXED.map(({ id, label, icon: Icon }) => {
             const value = fixed[id];
             return (
-              <div key={id} className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+              <div key={id} className="rounded-2xl bg-white dark:bg-zinc-900">
                 <button
                   type="button"
                   aria-pressed={!!value}
@@ -351,7 +351,7 @@ export default function TanisalimPage() {
           type="button"
           onClick={next}
           disabled={!canContinue || busy}
-          className="h-13 w-full rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+          className="h-14 w-full rounded-full bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
         >
           {busy ? "Kaydediliyor…" : step < STEPS.length - 1 ? "Devam et" : "Bitir"}
         </button>

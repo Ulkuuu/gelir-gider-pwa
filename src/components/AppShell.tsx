@@ -48,16 +48,15 @@ function TabLink({ tab, pathname }: { tab: (typeof TABS)[number]; pathname: stri
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`flex h-14 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors active:opacity-60 ${
-        active ? "text-marka-600 dark:text-marka-400" : "text-zinc-400 dark:text-zinc-500"
+      aria-label={label}
+      className={`flex h-12 items-center justify-center gap-2 rounded-full text-[13px] font-medium transition-all duration-300 active:scale-95 ${
+        active
+          ? "bg-marka-600 px-5 text-white"
+          : "w-12 text-zinc-500 dark:text-zinc-400"
       }`}
     >
-      <span
-        className={`grid h-7 place-items-center`}
-      >
-        <Icon className="size-[22px]" strokeWidth={active ? 2.25 : 1.75} />
-      </span>
-      {label}
+      <Icon className="size-[21px] shrink-0" strokeWidth={active ? 2.25 : 1.75} />
+      {active && label}
     </Link>
   );
 }
@@ -174,13 +173,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {toast && (
           <div
             role="status"
-            className="pointer-events-auto absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 right-4 flex min-h-12 animate-fade-in items-center justify-between gap-3 rounded-2xl bg-zinc-900 px-4 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900"
+            className="pointer-events-auto absolute bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-4 right-4 flex min-h-12 animate-fade-in items-center justify-between gap-3 rounded-full bg-zinc-900 px-5 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900"
           >
             <span>{toast.message}</span>
             {toast.action && (
               <button
                 type="button"
-                className="h-11 shrink-0 font-semibold text-marka-400 dark:text-marka-600"
+                className="h-11 shrink-0 font-semibold text-zinc-300 dark:text-zinc-700"
                 onClick={() => {
                   toast.action?.run();
                   clearTimeout(timer.current);
@@ -195,7 +194,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Ana menü"
-          className="pointer-events-auto grid grid-cols-5 items-center border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/95"
+          className="pointer-events-auto mx-4 mb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between rounded-full bg-white/85 p-1.5 shadow-[0_8px_30px_rgba(20,20,40,0.14)] ring-1 ring-black/5 backdrop-blur-xl dark:bg-zinc-900/85 dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] dark:ring-white/10"
         >
           {TABS.map((tab) => (
             <TabLink key={tab.href} tab={tab} pathname={pathname} />

@@ -48,7 +48,7 @@ export function CardsSection() {
         </button>
       ) : (
         <>
-          <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+          <ul className="divide-y divide-zinc-100 overflow-hidden rounded-2xl bg-white dark:divide-zinc-800 dark:bg-zinc-900">
             {cards.map((c) => (
               <li key={c.id}>
                 <button

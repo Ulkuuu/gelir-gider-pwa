@@ -41,7 +41,7 @@ export function TransactionFeed({
               </span>
             )}
           </div>
-          <ul className="overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 py-1 dark:bg-zinc-900">
+          <ul className="overflow-hidden rounded-3xl bg-white py-1 dark:bg-zinc-900">
             {items.map((t) => (
               <Row key={t.id} t={t} showDate={false} />
             ))}

@@ -35,7 +35,7 @@ export function CategoryDistribution({ transactions }: { transactions: Transacti
 
   return (
     <section aria-label="Kategori dağılımı">
-      <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
+      <div className="rounded-2xl bg-white p-4 dark:bg-zinc-900">
         <div className="grid grid-cols-2 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
           {(["gider", "gelir"] as const).map((t) => (
             <button

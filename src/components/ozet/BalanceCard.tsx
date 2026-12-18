@@ -4,7 +4,7 @@ import { Minus, Plus } from "lucide-react";
 import { useAddTransaction } from "@/components/AppShell";
 import { formatTL } from "@/lib/format";
 
-/** Özet ekranının başındaki bakiye kartı ve anlık gelir/gider ekleme düğmeleri. */
+/** Özet ekranının başındaki bakiye kartı, bu ayın gelir/gideri ve anlık ekleme düğmeleri. */
 export function BalanceCard({
   totals,
 }: {
@@ -24,41 +24,56 @@ export function BalanceCard({
   const show = (amount: number | undefined) => (amount === undefined ? "—" : formatTL(amount));
 
   return (
-    <section aria-label="Bakiye" className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
-      <p className="text-xs text-zinc-500 dark:text-zinc-400">Toplam bakiyen</p>
-      <p className="break-words text-[28px] leading-tight font-semibold tracking-tight tabular-nums">
-        {show(totals?.balance)}
-      </p>
-      {totals?.hasCards && (
-        <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-          <span>Kartlardaki {formatTL(totals.cardMoney)} dahil</span>
-          <span>
-            Güncel borcun{" "}
-            <span className="font-semibold text-rose-700 dark:text-rose-300">
-              {formatTL(totals.cardDebt)}
-            </span>
-          </span>
-        </p>
-      )}
-      <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-        <span>
-          Bu ay gelen{" "}
-          <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+    <section aria-label="Bakiye">
+      <div className="gradyan flex min-h-44 flex-col justify-between rounded-3xl p-5">
+        <p className="text-[14px] opacity-60">Toplam bakiyen</p>
+        <div>
+          <p className="break-words text-[38px] leading-none font-light tracking-tight tabular-nums">
+            {show(totals?.balance)}
+          </p>
+          {totals?.hasCards && (
+            <p className="mt-2 text-[12px] opacity-60 tabular-nums">
+              Kartlardaki {formatTL(totals.cardMoney)} dahil
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="rounded-3xl bg-white p-4 dark:bg-zinc-900">
+          <p className="flex items-center gap-1.5 text-[13px] text-zinc-500 dark:text-zinc-400">
+            <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
+            Bu ay gelen
+          </p>
+          <p className="mt-5 break-words text-[22px] leading-tight font-light tabular-nums">
             {show(totals?.income)}
-          </span>
-        </span>
-        <span>
-          Bu ay giden{" "}
-          <span className="font-semibold text-rose-700 dark:text-rose-300">
+          </p>
+        </div>
+        <div className="rounded-3xl bg-white p-4 dark:bg-zinc-900">
+          <p className="flex items-center gap-1.5 text-[13px] text-zinc-500 dark:text-zinc-400">
+            <span className="size-2 rounded-full bg-rose-500" aria-hidden />
+            Bu ay giden
+          </p>
+          <p className="mt-5 break-words text-[22px] leading-tight font-light tabular-nums">
             {show(totals?.expense)}
+          </p>
+        </div>
+      </div>
+
+      {totals?.hasCards && (
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-3xl bg-zinc-100 px-5 py-4 dark:bg-zinc-800">
+          <span className="text-[14px] text-zinc-600 dark:text-zinc-300">Güncel borcun</span>
+          <span className="text-[20px] font-light text-rose-700 tabular-nums dark:text-rose-300">
+            {formatTL(totals.cardDebt)}
           </span>
-        </span>
-      </p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+        </div>
+      )}
+
+      <div className="mt-3 grid grid-cols-2 gap-3">
         <button
           type="button"
           onClick={() => add("gider")}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-marka-600 text-sm font-medium text-white transition active:scale-[0.97]"
+          className="flex h-14 items-center justify-center gap-2 rounded-full bg-marka-600 text-[15px] font-medium text-white transition active:scale-[0.97]"
         >
           <Minus className="size-[18px]" />
           Gider ekle
@@ -66,7 +81,7 @@ export function BalanceCard({
         <button
           type="button"
           onClick={() => add("gelir")}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-marka-600 text-sm font-medium text-white transition active:scale-[0.97]"
+          className="flex h-14 items-center justify-center gap-2 rounded-full bg-marka-600 text-[15px] font-medium text-white transition active:scale-[0.97]"
         >
           <Plus className="size-[18px]" />
           Gelir ekle

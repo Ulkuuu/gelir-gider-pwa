@@ -47,7 +47,7 @@ export function BudgetLimits({
   return (
     <>
       {rows.length > 0 ? (
-        <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
+        <div className="rounded-3xl bg-white p-4 dark:bg-zinc-900">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             {formatMonth(month)} giderleri
           </p>
@@ -106,7 +106,7 @@ export function BudgetLimits({
           </button>
         </div>
       ) : (
-        <div className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-6 text-center dark:bg-zinc-900">
+        <div className="rounded-3xl bg-white p-6 text-center dark:bg-zinc-900">
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Henüz limit belirlemedin. Kategorilerine aylık limit koy, ne kadarını kullandığını
             buradan takip et.
@@ -114,7 +114,7 @@ export function BudgetLimits({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-marka-600 text-sm font-semibold text-white"
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-marka-600 text-sm font-semibold text-white"
           >
             <SlidersHorizontal className="size-[18px]" />
             Limit belirle

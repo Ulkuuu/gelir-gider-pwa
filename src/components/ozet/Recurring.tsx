@@ -38,7 +38,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
           return (
             <li
               key={`${o.rule.id}-${o.month}`}
-              className="rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 p-3 dark:bg-zinc-900"
+              className="rounded-3xl bg-white p-3 dark:bg-zinc-900"
             >
               <div className="flex items-center gap-3">
                 <span
@@ -72,7 +72,7 @@ export function RecurringDue({ rules, today }: { rules: RecurringRule[]; today: 
                 <button
                   type="button"
                   onClick={() => handle(o, "onayla")}
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-marka-600 text-sm font-semibold text-white"
+                  className="flex h-11 items-center justify-center gap-2 rounded-full bg-marka-600 text-sm font-semibold text-white"
                 >
                   <Check className="size-[18px]" />
                   Onayla

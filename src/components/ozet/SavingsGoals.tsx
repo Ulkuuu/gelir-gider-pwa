@@ -56,7 +56,7 @@ function Sheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="hedef-modal-baslik"
-        className="relative flex max-h-[92dvh] w-full max-w-md animate-sheet-up flex-col rounded-t-3xl bg-white shadow-2xl dark:bg-zinc-900"
+        className="relative flex max-h-[92dvh] w-full max-w-md animate-sheet-up flex-col rounded-t-[2rem] bg-white shadow-2xl dark:bg-zinc-900"
       >
         <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         <div className="flex items-center justify-between px-5 pt-2 pb-3">
@@ -79,7 +79,7 @@ function Sheet({
           <button
             type="submit"
             disabled={disabled || busy}
-            className="h-13 w-full rounded-2xl bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            className="h-14 w-full rounded-full bg-marka-600 text-base font-semibold text-white transition active:scale-[0.99] disabled:bg-zinc-200 disabled:text-zinc-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             {submitLabel}
           </button>
@@ -220,7 +220,7 @@ function GoalCard({
   const left = formatTL(Math.max(goal.target - saved, 0));
 
   return (
-    <li data-goal={goal.name} className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-4 dark:bg-zinc-900">
+    <li data-goal={goal.name} className="rounded-2xl bg-white p-4 dark:bg-zinc-900">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium">{goal.name}</p>
@@ -300,7 +300,7 @@ function GoalCard({
       <button
         type="button"
         onClick={onDeposit}
-        className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-marka-600 text-sm font-semibold text-white transition active:scale-[0.99]"
+        className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-marka-600 text-sm font-semibold text-white transition active:scale-[0.99]"
       >
         <Plus className="size-[18px]" />
         Para ekle
@@ -355,14 +355,14 @@ export function SavingsGoals({ goals, today }: { goals: SavingsGoal[]; today: st
           ))}
         </ul>
       ) : (
-        <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 p-5 text-center dark:bg-zinc-900">
+        <div className="rounded-2xl bg-white p-5 text-center dark:bg-zinc-900">
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Tatil, telefon… Bir hedef koy.
           </p>
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-marka-600 text-sm font-semibold text-white"
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-marka-600 text-sm font-semibold text-white"
           >
             <PiggyBank className="size-5" />
             Hedef oluştur
