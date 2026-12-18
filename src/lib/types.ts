@@ -24,8 +24,6 @@ export interface Transaction {
   /** Tekrarlayan bir kuraldan onaylanarak oluştuysa */
   recurringRuleId?: string | null;
   recurringMonth?: string | null;
-  /** Hangi karttan yapıldı; boşsa nakit / kartsız */
-  cardId?: string | null;
 }
 
 export interface BudgetLimit {

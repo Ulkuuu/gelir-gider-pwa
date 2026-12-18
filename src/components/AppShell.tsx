@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChartPie, CreditCard, House, List, PiggyBank, UserRound } from "lucide-react";
+import { ChartPie, House, List, PiggyBank, UserRound } from "lucide-react";
 import { AcilisEkrani } from "./AcilisEkrani";
 import { AddTransactionSheet } from "./AddTransactionSheet";
 import { needsOnboarding } from "@/lib/onboarding";
@@ -34,7 +34,6 @@ export function useAddTransaction() {
 const BARE_PATHS = ["/giris", "/kurulum", "/tanisalim"];
 
 const TABS = [
-  { href: "/kartlar", label: "Kartlar", icon: CreditCard },
   { href: "/", label: "Özet", icon: House },
   { href: "/islemler", label: "İşlemler", icon: List },
   { href: "/birikim", label: "Birikim", icon: PiggyBank },
@@ -196,7 +195,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Ana menü"
-          className="pointer-events-auto grid grid-cols-6 items-center border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/95"
+          className="pointer-events-auto grid grid-cols-5 items-center border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/95"
         >
           {TABS.map((tab) => (
             <TabLink key={tab.href} tab={tab} pathname={pathname} />

@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useToast } from "./AppShell";
 import { getCategory } from "@/lib/categories";
-import { useCards } from "@/lib/cards";
 import { formatDate, formatTL } from "@/lib/format";
 import { removeTransaction, restoreTransaction } from "@/lib/store";
 import type { Transaction } from "@/lib/types";
@@ -14,7 +13,6 @@ const DELETE_THRESHOLD = 110;
 function RowContent({ t, showDate = true }: { t: Transaction; showDate?: boolean }) {
   const category = getCategory(t.category);
   const Icon = category.icon;
-  const cardName = useCards()?.find((c) => c.id === t.cardId)?.name;
   return (
     <>
       <span className={`grid size-10 shrink-0 place-items-center rounded-full ${category.badge}`}>
@@ -27,7 +25,6 @@ function RowContent({ t, showDate = true }: { t: Transaction; showDate?: boolean
         <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
           {category.label}
           {showDate && ` · ${formatDate(t.date)}`}
-          {cardName && ` · ${cardName}`}
         </span>
       </span>
       <span

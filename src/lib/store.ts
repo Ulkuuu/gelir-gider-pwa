@@ -116,7 +116,6 @@ interface TransactionRow {
   created_at: string;
   recurring_rule_id: string | null;
   recurring_month: string | null;
-  card_id: string | null;
 }
 
 const PAGE_SIZE = 1000; // Supabase tek istekte varsayılan olarak en fazla 1000 satır döner.
@@ -126,7 +125,7 @@ const transactions = createResource<Transaction[]>(async () => {
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await getSupabase()
       .from("transactions")
-      .select("id, type, amount, category, date, description, created_at, recurring_rule_id, recurring_month, card_id")
+      .select("id, type, amount, category, date, description, created_at, recurring_rule_id, recurring_month")
       .order("date", { ascending: false })
       .order("id")
       .range(from, from + PAGE_SIZE - 1);
@@ -144,25 +143,16 @@ const transactions = createResource<Transaction[]>(async () => {
     createdAt: Date.parse(r.created_at),
     recurringRuleId: r.recurring_rule_id,
     recurringMonth: r.recurring_month,
-    cardId: r.card_id,
   }));
 });
 
 export const useTransactions = transactions.use;
 export const useTransactionsError = () => transactions.useSnapshot().error;
 
-/** Kart silinince bağlı işlemlerin kart bilgisi değişir; kart ekranları bunu çağırır. */
-export const refreshTransactions = () => transactions.refresh();
-
 export async function addTransaction(
-  t: Pick<Transaction, "type" | "amount" | "category" | "date" | "description"> & {
-    cardId?: string | null;
-  },
+  t: Pick<Transaction, "type" | "amount" | "category" | "date" | "description">,
 ): Promise<boolean> {
-  const { cardId, ...fields } = t;
-  const ok = await mutate(() =>
-    getSupabase().from("transactions").insert({ ...fields, card_id: cardId ?? null }),
-  );
+  const ok = await mutate(() => getSupabase().from("transactions").insert(t));
   if (ok) await transactions.refresh();
   return ok;
 }
@@ -189,9 +179,8 @@ export async function restoreTransaction(t: Transaction): Promise<boolean> {
       ...row,
       recurring_rule_id: t.recurringRuleId ?? null,
       recurring_month: t.recurringMonth ?? null,
-      card_id: t.cardId ?? null,
     });
-    // 23503: bağlı olduğu tekrar kuralı ya da kart bu arada silinmiş; işlemi bağsız geri koy.
+    // 23503: bağlı olduğu tekrar kuralı bu arada silinmiş; işlemi bağsız geri koy.
     return result.error?.code === "23503" ? await table.insert(row) : result;
   });
   if (ok) await transactions.refresh();
